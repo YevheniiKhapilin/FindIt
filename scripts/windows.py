@@ -82,5 +82,11 @@ for edition in sys.argv[1:]:
             path = Path(f)
             for p in path.rglob("*") if path.is_dir() else [path]:
                 if p.is_file() and "__pycache__" not in p.parts:
-                    z.write(p, prefix + "app/" + p.as_posix())
+                    # The quantized text encoder produces different vectors on x64.
+                    src = (
+                        Path("scripts/windows/clip_vocab.npz")
+                        if p == Path("models/clip_vocab.npz")
+                        else p
+                    )
+                    z.write(src, prefix + "app/" + p.as_posix())
     print(dest, dest.stat().st_size)

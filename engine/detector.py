@@ -342,7 +342,10 @@ class Detector:
                     if (
                         not self.photo
                         and deficit > 0
-                        and not self.verifier.related(best)
+                        and best
+                        not in self.verifier.synonyms.get(
+                            self.query.name, (self.query.name,)
+                        )
                     ):
                         item["alternative"] = best
                     item["rank"] = (

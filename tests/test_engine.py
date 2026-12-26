@@ -11,6 +11,18 @@ from engine.state import SearchState, compete
 
 
 class EngineTests(unittest.TestCase):
+    def test_competing_part(self):
+        from engine.detector import part_of_other
+
+        region = [0.2, 0.2, 0.9, 0.9]
+        part = [0.25, 0.25, 0.5, 0.5]
+        self.assertTrue(part_of_other(part, "headphone", [(region, "headphone")]))
+        self.assertFalse(part_of_other(part, "cup", [(region, "headphone")]))
+        self.assertFalse(part_of_other(part, "headphone", [(part, "headphone")]))
+        self.assertFalse(
+            part_of_other(part, "headphone", [([0.6, 0.6, 1, 1], "headphone")])
+        )
+
     def test_confirm(self):
         st = SearchState()
         self.assertEqual(

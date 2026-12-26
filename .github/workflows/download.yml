@@ -6,7 +6,7 @@ on:
     inputs:
       rebuild:
         type: boolean
-        description: Rebuild the text embeddings on Windows using the bundled encoder
+        description: Test the current engine and Windows vocabulary against the release runtime
         default: false
 permissions:
   contents: read
@@ -32,10 +32,7 @@ jobs:
           if ($LASTEXITCODE) { throw 'Launcher toolkit failed' }
           if ($env:REBUILD -eq 'true') {
             Copy-Item engine/*.py FindIt/app/engine/ -Force
-            Push-Location FindIt/app
-            & $python -E -s -B -m engine.verifier
-            if ($LASTEXITCODE) { throw 'Text encoder failed' }
-            Pop-Location
+            Copy-Item scripts/windows/clip_vocab.npz FindIt/app/models/ -Force
           }
           & $python -E -s -B tests/inspect_samples.py FindIt/app
           $process = Start-Process $python -ArgumentList '-E -s -B FindIt/app/server.py' -RedirectStandardOutput boot.log -PassThru
@@ -52,9 +49,3 @@ jobs:
           } finally {
             if (!$process.HasExited) { $process.Kill() }
           }
-      - uses: actions/upload-artifact@v4
-        if: always() && inputs.rebuild
-        with:
-          name: windows-text-embeddings
-          path: FindIt/app/models/clip_vocab.npz
-          retention-days: 3
