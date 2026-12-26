@@ -348,10 +348,12 @@ class Detector:
                         )
                     ):
                         item["alternative"] = best
+                    # Whole objects often carry a stronger proposal than their parts.
+                    # Include that evidence when two crop scores are close.
                     item["rank"] = (
                         fg
                         if self.photo
-                        else sim - 0.65 * deficit + (0.04 if direct else 0)
+                        else sim - 0.65 * deficit + 0.16 * fg + (0.04 if direct else 0)
                     )
                 (hits if target else others).append(item)
                 if len(seen) >= 30:

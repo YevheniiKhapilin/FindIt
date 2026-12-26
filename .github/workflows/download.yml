@@ -4,6 +4,10 @@ on:
     types: [published]
   workflow_dispatch:
     inputs:
+      tag:
+        type: string
+        description: Release to check
+        default: v0.1.1
       rebuild:
         type: boolean
         description: Test the current engine and Windows vocabulary against the release runtime
@@ -21,7 +25,7 @@ jobs:
         env:
           REBUILD: ${{ inputs.rebuild }}
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event.release.tag_name || 'v0.1.1' }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
         run: |
           gh release download "$env:RELEASE_TAG" -p FindIt-Windows-CPU.zip -p SHA256SUMS
           $expected = ((Select-String ' FindIt-Windows-CPU.zip$' SHA256SUMS).Line -split ' ')[0]
