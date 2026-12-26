@@ -66,6 +66,8 @@ The developer Docker image runs an isolated encrypted streaming smoke test. Buil
 
 On Apple silicon with the command line tools and uv installed, run `bash scripts/build.sh` from a clean Git checkout. It creates a portable Python runtime, compiles the desktop launchers, archives the source, signs the Mac app ad hoc and builds both ZIPs under `dist/`. The Windows build uses Windows wheels and a cross-compiled x64 launcher. Use `--nvidia` to build the optional CUDA edition locally. Start from a clean build directory when changing dependency versions.
 
+The Windows package uses a separate vocabulary in `scripts/windows/clip_vocab.npz`. To regenerate it, run `python -m engine.verifier` in the app directory with the Windows x64 runtime and copy the resulting `models/clip_vocab.npz` to that path. The quantized encoder can return different embeddings on Apple silicon and x64. Keep the two vocabularies separate.
+
 ## License and dependencies
 
 FindIt is released under [AGPL-3.0](LICENSE). The app includes source for the running version. External dependencies retain their own licenses.

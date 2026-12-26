@@ -2,6 +2,8 @@
 
 ## Mac on battery power
 
+These timings were recorded on 0.1.0. Version 0.1.1 adds a check for ambiguous regions inside larger objects.
+
 The Apple GPU processed a repeated JPEG of the headphones scene over a local WebSocket. The test ran from source, after warm-up, with other labels off. At each resolution the headphones were detected and the mouse search on that scene was empty in the separate scale check.
 
 | Camera mode | Long side | Frames timed | Processed fps |
@@ -12,7 +14,7 @@ The Apple GPU processed a repeated JPEG of the headphones scene over a local Web
 
 This measures detection and the local round trip. It excludes camera exposure, browser encoding and display time. Results vary with hardware, power mode, target and movement. Still frames benefit from reusing recent crop checks.
 
-The twelve unit tests cover search state, label competition, frame validation, stale frames, a simulated one-second detector, segmentation colours, shape and relative size. An encrypted loopback probe decoded the QR code, checked the certificate, rejected an invalid token and a second client, and received ten results. Local median time was 85 ms. This does not measure phone latency.
+The thirteen unit tests cover search state, label competition, frame validation, stale frames, a simulated one-second detector, segmentation colours, shape and relative size. An encrypted loopback probe decoded the QR code, checked the certificate, rejected an invalid token and a second client, and received ten results. Local median time was 85 ms. This does not measure phone latency.
 
 A browser test with a simulated webcam located a blue square alongside a red square and blue circle. It cleared the box when the square disappeared, found it on return, and switched targets during capture. Cancellation, rapid scene switching, freezing a frame, expanded stop, track loss and a stalled feed were also exercised. Simulated camera denial, no device, a busy camera and an expired link produced recovery messages. The photo test used the sample headphones as both reference and target. New angles and look-alike copies still need testing.
 
