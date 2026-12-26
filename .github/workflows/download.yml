@@ -24,6 +24,7 @@ jobs:
           $python = (Resolve-Path FindIt/runtime/python.exe).Path
           & $python -E -s -B -c "import tkinter as tk; tk.Tk().destroy()"
           if ($LASTEXITCODE) { throw 'Launcher toolkit failed' }
+          & $python -E -s -B tests/inspect_samples.py FindIt/app
           $process = Start-Process $python -ArgumentList '-E -s -B FindIt/app/server.py' -RedirectStandardOutput boot.log -PassThru
           try {
             for ($i=0; $i -lt 90; $i++) {

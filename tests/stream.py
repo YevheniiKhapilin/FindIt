@@ -62,7 +62,7 @@ with connect(endpoint, origin=origin, proxy=None) as ws:
         set_target(name, **args)
         results = [send(i) for i in range(3)]
         found = results[-1]["state"] == "found"
-        assert (name not in ("bottle", "mouse")) == found, results[-1]
+        assert (name not in ("bottle", "mouse")) == found, (name, results[-1])
         if name == "headphones":
             box = results[-1]["detections"][0]["box"]
             assert 0.25 < box[0] < 0.36 and 0.62 < box[2] < 0.76, box
