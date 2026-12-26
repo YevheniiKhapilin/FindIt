@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101112" />
+    <title>FindIt</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="apple-touch-icon" href="touch.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <img src="mark.svg" width="38" height="38" alt="" />FindIt
+        </div>
+        <button id="phone" class="outline" hidden>
+          <i data-icon="qr"></i>Connect phone
+        </button>
+        <button id="help" class="icon" aria-label="Help and about">
+          <i data-icon="help"></i>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="viewer">
+        <div id="stage">
+          <div id="scene">
+            <img
+              src="desk.png"
+              id="sample"
+              alt="Sample desk with headphones, cup, pen, notebook, laptop and sunglasses"
+            />
+            <video id="video" muted playsinline autoplay hidden></video>
+            <div id="overlay"></div>
+          </div>
+          <span class="badge" id="badge"
+            ><i data-icon="image"></i><span id="mode">Sample scene</span></span
+          >
+          <button id="expand" class="icon" aria-label="Expand view">
+            <i data-icon="expand"></i>
+          </button>
+        </div>
+        <div id="readout">
+          <span id="status" role="status">Loading detector…</span>
+          <button id="choose" class="quiet">
+            <i data-icon="upload"></i>Open image
+          </button>
+          <button id="restore" class="quiet" hidden>Sample scene</button>
+          <input type="file" accept="image/*" id="still" hidden />
+        </div>
+      </section>
+      <aside>
+        <form id="form">
+          <h1>Find an object</h1>
+          <div class="tabs">
+            <button type="button" aria-pressed="true" id="nameTab">
+              <i data-icon="text"></i>By name
+            </button>
+            <button type="button" aria-pressed="false" id="photoTab">
+              <i data-icon="image"></i>By photo
+            </button>
+          </div>
+          <div id="names">
+            <div class="field">
+              <i data-icon="search"></i
+              ><input
+                id="label"
+                maxlength="120"
+                autocomplete="off"
+                placeholder="Try “red car”"
+                aria-label="Object name"
+                value="Headphones"
+              />
+              <button
+                class="icon"
+                id="apply"
+                aria-label="Search for this object"
+                type="submit"
+              >
+                <i data-icon="arrow"></i>
+              </button>
+            </div>
+            <div class="chips">
+              <button type="button">Notebook</button
+              ><button type="button">Cup</button
+              ><button type="button">Laptop</button
+              ><button type="button">Sunglasses</button>
+            </div>
+            <div id="parsed" hidden></div>
+          </div>
+          <div id="photos" hidden>
+            <div id="thumbs"></div>
+            <input type="file" id="reference" accept="image/*" hidden />
+            <button id="add" class="outline" type="button">
+              <i data-icon="plus"></i>Add reference photo
+            </button>
+            <p>
+              Draw a box around your item. Use several angles for a closer
+              match.
+            </p>
+            <label class="row"
+              >Match appearance<input type="checkbox" id="strict" checked
+            /></label>
+          </div>
+        </form>
+        <div class="camera">
+          <label for="devices" class="title">Camera</label>
+          <div class="field">
+            <i data-icon="camera"></i
+            ><select id="devices" aria-label="Camera">
+              <option value="">Default camera</option></select
+            ><i data-icon="chevron"></i>
+          </div>
+          <button id="start" class="primary" disabled>
+            <i data-icon="play"></i>Start camera
+          </button>
+        </div>
+        <div class="options">
+          <label class="row" for="confidence"
+            >Minimum score <output id="pct">25%</output></label
+          >
+          <input
+            type="range"
+            min="10"
+            max="90"
+            value="25"
+            step="5"
+            id="confidence"
+          />
+          <label class="row"
+            >Label other objects<input type="checkbox" id="others"
+          /></label>
+          <label class="row"
+            >Play a sound when found<input type="checkbox" id="sound"
+          /></label>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <span
+        ><i data-icon="shield"></i
+        ><span id="privacy">On this computer only. No video saved.</span></span
+      ><button id="source" class="quiet">
+        Source code<i data-icon="code"></i>
+      </button>
+    </footer>
+    <dialog id="dialog">
+      <button class="icon close" aria-label="Close dialog">
+        <i data-icon="close"></i>
+      </button>
+      <div id="helpText" hidden>
+        <h2>Using FindIt</h2>
+        <p>
+          Choose an English object name or add a photo. Press Enter or tap the
+          arrow to try a search on the preview. Start the camera when you’re
+          ready.
+        </p>
+        <p>
+          A green box appears after three matches in five frames. The percentage
+          is a detection score, not a guarantee. Scanning continues when the
+          object leaves.
+        </p>
+        <p>
+          For a small object, move closer and hold still. Try another name or
+          add up to ten photos. Appearance checks can still confuse look-alikes.
+        </p>
+        <p>
+          Frames stay in memory on the connected computer. Stop the camera
+          before leaving. FindIt is open source under AGPL-3.0.
+        </p>
+      </div>
+      <div id="cropText" hidden>
+        <h2>Outline your item</h2>
+        <p>Drag across the photo to select your object.</p>
+        <canvas id="crop"></canvas
+        ><button id="save" class="primary">Use selection</button>
+      </div>
+      <div id="pairText" hidden>
+        <h2>Connect your iPhone</h2>
+        <p>Use the same private Wi-Fi. Only one camera can search at a time.</p>
+        <ol>
+          <li>
+            Send <b>FindIt.cer</b> to your phone by AirDrop or a local file
+            transfer. Only use the file from this computer.
+          </li>
+          <li>
+            Install it in Settings → Profile Downloaded. Then open General →
+            About → Certificate Trust Settings and enable the matching FindIt
+            certificate.
+          </li>
+          <li>
+            Scan this private QR code with the Camera app. Keep FindIt open on
+            this computer.
+          </li>
+        </ol>
+        <button id="certificate" class="outline">Show certificate</button>
+        <img id="qr" alt="Phone pairing QR code" hidden />
+        <p id="address"></p>
+        <button id="unpair" class="outline">Stop phone sharing</button>
+      </div>
+    </dialog>
+    <div id="notice" role="alert" hidden></div>
+  </body>
+</html>

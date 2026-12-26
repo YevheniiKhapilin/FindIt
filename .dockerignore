@@ -1,0 +1,10 @@
+.git
+.build
+.venv
+dist
+tmp
+__pycache__
+*.key
+*.pem
+models/*
+!models/SHA256SUMS
