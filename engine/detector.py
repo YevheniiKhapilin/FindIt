@@ -38,12 +38,21 @@ def crop(image, box):
     return image[y : max(b, y + 1), x : max(r, x + 1)]
 
 
-def nested(a, b):
-    def area(t):
-        return max(0, t[2] - t[0]) * max(0, t[3] - t[1])
+def area(box):
+    return max(0, box[2] - box[0]) * max(0, box[3] - box[1])
 
+
+def nested(a, b):
     inter = area((max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])))
     return inter > 0.86 * min(area(a), area(b)) or inter > 0.35 * (area(a) + area(b))
+
+
+def part_of_other(box, alternative, regions):
+    """Reject an ambiguous part when the whole supports the same competing name."""
+    return any(
+        label == alternative and area(outer) > 1.8 * area(box) and nested(box, outer)
+        for outer, label in regions
+    )
 
 
 class Identity:
@@ -201,6 +210,7 @@ class Detector:
         )
         proposals = compact[indices]
         hits, others, seen = [], [], []
+        competing_regions = []
         if len(proposals):
             xywh = proposals[:, :4].copy()
             xywh[:, :2] -= xywh[:, 2:] / 2
@@ -281,6 +291,8 @@ class Detector:
                         target = (
                             sim >= (0.20 if direct else 0.251) and deficit <= margin
                         )
+                        if not target and deficit > 0.025 and sim + deficit >= 0.26:
+                            competing_regions.append((box, best))
                         if not direct and target:
                             # For a known class, require some detector evidence in the
                             # same region as the image-text match.
@@ -327,6 +339,12 @@ class Detector:
                     is_target=target,
                 )
                 if target:
+                    if (
+                        not self.photo
+                        and deficit > 0
+                        and not self.verifier.related(best)
+                    ):
+                        item["alternative"] = best
                     item["rank"] = (
                         fg
                         if self.photo
@@ -335,6 +353,13 @@ class Detector:
                 (hits if target else others).append(item)
                 if len(seen) >= 30:
                     break
+        hits = [
+            hit
+            for hit in hits
+            if not part_of_other(
+                hit["box"], hit.pop("alternative", None), competing_regions
+            )
+        ]
         if len(hits) > 1:
             # Drop duplicate boxes around the same item, preserving adjacent instances.
             kept = []
