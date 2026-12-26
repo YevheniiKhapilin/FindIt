@@ -1,8 +1,8 @@
 """Loopback launcher and opt-in private HTTPS endpoint."""
 
 import os
-from pathlib import Path
 import sys
+from pathlib import Path
 
 if sys.stdout is None:
     sys.stdout = open(os.devnull, "w")
@@ -22,18 +22,19 @@ os.environ.update(
 os.chdir(ROOT / "models")
 
 import asyncio
-from concurrent.futures import ThreadPoolExecutor
 import json
 import secrets
 import socket
 import threading
 import time
 import traceback
+from concurrent.futures import ThreadPoolExecutor
 
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Request, HTTPException
-from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 import uvicorn
+from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
+from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+
 from phone import Phone
 
 web = ROOT / "web"
@@ -54,8 +55,8 @@ def load():
 
 
 def configure(data):
-    from engine.protocol import target
     from engine.details import parse
+    from engine.protocol import target
 
     config = target(data)
     q = parse(config[0], config[4] or bool(config[2]))
@@ -207,7 +208,7 @@ async def stream(ws: WebSocket):
         )
     except Exception:
         traceback.print_exc()
-        await ws.send_json(dict(error="The detector stopped. Try restarting Findit."))
+        await ws.send_json(dict(error="The detector stopped. Try restarting FindIt."))
     finally:
         if claimed:
             if detector.done() and detector.exception() is None:
@@ -221,6 +222,8 @@ async def stream(ws: WebSocket):
 
 @app.get("/source.zip")
 def source():
+    if not (ROOT / "source.zip").is_file():
+        return RedirectResponse("https://github.com/YevheniiKhapilin/FindIt")
     return FileResponse(ROOT / "source.zip", filename="FindIt-source.zip")
 
 
@@ -276,6 +279,7 @@ if __name__ == "__main__":
             app,
             log_level="error",
             proxy_headers=False,
+            ws_per_message_deflate=False,
             ws_max_size=8_000_000,
             ws_max_queue=1,
         )

@@ -1,7 +1,9 @@
 import unittest
+
 import cv2
 import numpy as np
-from engine.details import parse, flat_shapes, colors_ok, palette, size_ok
+
+from engine.details import colors_ok, flat_shapes, palette, parse, size_ok
 
 
 class DetailsTests(unittest.TestCase):
@@ -15,6 +17,10 @@ class DetailsTests(unittest.TestCase):
         self.assertEqual(q.colors, ["red", "white"])
         self.assertIn("striped", q.unsupported)
         self.assertTrue(parse("10 cm object").unsupported)
+
+    def test_colour_noun(self):
+        self.assertEqual(parse("orange").name, "orange")
+        self.assertEqual(parse("orange bag").colors, ["orange"])
 
     def test_mask(self):
         scene = np.full((120, 120, 3), (10, 10, 205), np.uint8)

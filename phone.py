@@ -5,18 +5,18 @@ import datetime as dt
 import io
 import ipaddress
 import os
-from pathlib import Path
 import secrets
 import socket
 import threading
 import time
+from pathlib import Path
 
 import qrcode
 import uvicorn
 from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec
-from cryptography.x509.oid import NameOID, ExtendedKeyUsageOID
+from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
 DATA = Path(os.getenv("FINDIT_DATA", Path.home() / ".findit")) / "phone"
 

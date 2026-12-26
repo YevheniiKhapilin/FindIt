@@ -135,25 +135,28 @@ main {
   grid-template-columns: minmax(0, 1fr) clamp(338px, 28vw, 372px);
   gap: 24px;
   margin-top: clamp(24px, 4vh, 52px);
-  align-items: stretch;
+  align-items: start;
 }
 .viewer,
 aside {
   background: var(--panel);
   border: 1px solid #2e3033;
-  border-radius: 22px;
+  border-radius: 17px;
   overflow: hidden;
 }
 .viewer {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  width: 100%;
 }
 #stage {
   position: relative;
-  flex: 1;
   background: #08090a;
-  min-height: 320px;
+  min-height: 0;
+  aspect-ratio: 1.5;
+  width: 100%;
+  flex: auto;
   display: grid;
   place-items: center;
   isolation: isolate;
@@ -206,6 +209,7 @@ body.expanded #stage {
   position: fixed;
   inset: 0;
   z-index: 3;
+  aspect-ratio: auto;
 }
 .box {
   position: absolute;
@@ -387,7 +391,7 @@ h2 {
   color: black;
 }
 .chips {
-  gap: 6px;
+  gap: 5px;
   flex-wrap: wrap;
   margin: 12px 0 0;
 }
@@ -396,7 +400,7 @@ h2 {
   font-size: 12px;
   color: #c6c8ca;
   border-radius: 20px;
-  padding: 5px 9px;
+  padding: 5px 8px;
   font-weight: 490;
 }
 .chips button.active {
@@ -508,7 +512,7 @@ li {
 dialog {
   background: var(--panel);
   border: 1px solid #444;
-  border-radius: 22px;
+  border-radius: 17px;
   width: min(92%, 470px);
   padding: 28px;
   max-height: 92dvh;
@@ -585,11 +589,6 @@ li {
   max-width: 90vw;
   box-shadow: 0 5px 45px #0008;
   z-index: 5;
-}
-@media (min-width: 1600px) {
-  #stage {
-    min-height: 620px;
-  }
 }
 @media (max-width: 1100px) {
   main {
@@ -759,12 +758,6 @@ li {
 #parsed.warn {
   color: #ffd697;
 }
-.chips {
-  gap: 5px;
-}
-.chips button {
-  padding: 5px 8px;
-}
 #scene {
   width: 100%;
   height: 100%;
@@ -784,8 +777,184 @@ li {
     padding: 0 12px;
   }
 }
-@media (min-width: 1101px) {
-  #stage {
-    min-height: clamp(420px, 39vw, 620px);
+
+#readout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  container-type: inline-size;
+}
+#choose,
+#restore {
+  grid-column: 3;
+  justify-self: end;
+}
+#samples {
+  display: flex;
+  gap: 7px;
+}
+#readout:has(#choose[hidden]) {
+  grid-template-columns: 1fr auto auto;
+}
+#readout:has(#choose[hidden]) #samples {
+  display: none;
+}
+#samples button {
+  width: 52px;
+  height: 36px;
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  opacity: 0.72;
+}
+#samples img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#samples button:hover,
+#samples button[aria-pressed="true"] {
+  opacity: 1;
+}
+#samples button[aria-pressed="true"] {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+#samples button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+@container (max-width: 555px) {
+  #samples button {
+    width: 38px;
+    height: 28px;
+    border-radius: 5px;
+  }
+  #choose span {
+    display: none;
+  }
+  #choose {
+    padding: 8px;
+  }
+  #status {
+    font-size: 12px;
+    line-height: 1.2;
+    gap: 7px;
+  }
+}
+@media (max-width: 555px) {
+  #readout {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+}
+
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 550;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #d4d7da;
+  padding: 5px 0;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  margin-right: 7px;
+}
+details[open] summary:after {
+  transform: rotate(225deg);
+}
+details[open] summary {
+  margin-bottom: 14px;
+}
+summary:focus-visible,
+#crop:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+#speed {
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: #303235;
+  font-size: 14px;
+}
+#speedInfo {
+  font-size: 13px;
+  margin: 6px 0 18px;
+  color: #b1b5b9;
+}
+#fps {
+  color: #bfc3c7;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+#exitLive {
+  display: none;
+}
+.expanded .cameraOn #exitLive {
+  display: flex;
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #191a1bea;
+  border: 1px solid #ffffff50;
+}
+body.expanded {
+  overflow: hidden;
+}
+#freeze {
+  color: var(--green);
+}
+.field select {
+  padding-right: 22px;
+  text-overflow: ellipsis;
+}
+@media (max-width: 420px) {
+  #fps {
+    font-size: 11px;
+  }
+  #freeze {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+  #readout {
+    gap: 7px;
+  }
+  .camera .primary {
+    padding: 8px 10px;
+  }
+  .camera .field select {
+    padding-right: 18px;
+  }
+  #source {
+    font-size: 12px;
+    padding: 5px 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+@media (forced-colors: active) {
+  input[type="checkbox"],
+  input[type="range"] {
+    appearance: auto;
+  }
+  input[type="checkbox"]:before {
+    display: none;
+  }
+  .box {
+    border-color: Highlight;
   }
 }

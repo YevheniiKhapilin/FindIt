@@ -8,7 +8,7 @@ Find an object in a live camera view by typing its name or selecting it in a pho
 
 ## Run the app
 
-- **Mac with Apple silicon** · Unzip and open FindIt.app. If macOS blocks this unnotarized build, check [Apple’s instructions](https://support.apple.com/en-us/102445) for approving an individual app.
+- **Apple silicon with macOS 14 or newer** · Unzip and open FindIt.app. If macOS blocks this unnotarized build, check [Apple’s instructions](https://support.apple.com/en-us/102445) for approving an individual app.
 - **Windows x64** · Extract the whole ZIP and start FindIt.exe. Keep the launcher open. Windows uses the default browser for the camera.
 - **iPhone** · Open Connect phone on the computer. Follow the certificate steps in the included [guide](Guide.html), then scan the private QR code in Camera. Both devices must be on the same trusted Wi-Fi.
 
@@ -16,9 +16,20 @@ The downloads include Python, model weights and text embeddings. No installation
 
 ## Search
 
+Try the three thumbnails below the picture before starting the camera. Each scene opens with a search and four suggestions. Use **Open image** to search a picture of your own.
+
 Enter an English name and press Return. Try a colour, relative size or shape. For example, “large white mug” checks the colour inside the segmented object and the size of its box. “Blue square” uses OpenCV contours. Small covers less than 5% of the frame, large covers at least 20%. These are apparent sizes, not physical measurements.
 
 For your own item, outline it in one or more reference photos. Match appearance compares DINOv2 features. It can confuse copies of the same item. Pattern, brand, material and text recognition are not supported. The interface flags known unsupported details and warns when several words are treated as a single name. Open vocabulary does not guarantee every name or description will work.
+
+## Camera controls
+
+1. Choose a camera, then press **Start camera** and allow access. You can cancel while it opens.
+2. Open **Search settings** to adjust the speed. Balanced works at 512 pixels. Fast uses 416 for quicker feedback. Detail uses 640 to give smaller objects more pixels. The preview keeps its own resolution. The fps indicator counts detector responses per second.
+3. Raise **Minimum score** if unrelated objects light up. Lower it if you miss a target. Leave other labels off for better performance.
+4. **Freeze frame** stops the camera and holds a picture in memory for further searches. Select **Sample scene** to discard it or **Start camera** to go live. Escape exits expanded view. **Stop camera** releases the device.
+
+If the view is blank, check permissions, close other camera apps and try a different camera. The desktop app can search an image without camera access. See the [quick start guide](Guide.html) for pairing and troubleshooting.
 
 ## How it works
 
@@ -44,6 +55,8 @@ Open the loopback address printed by the server, including its private fragment.
 python cli.py "red car" 0
 python cli.py "blue square" recording.mp4 --eval
 ```
+
+For browser tests, install Chrome and run `npm install --no-save --no-package-lock playwright-core` followed by `node tests/camera.cjs` with the Python environment active. This launches a local test server and uses a simulated camera. To run the streaming checks directly, start the server and pass its complete private address in quotes to `python tests/stream.py`.
 
 Set `FINDIT_DEVICE` to `cpu`, `mps` or `cuda` to override hardware selection. The CLI uses OpenCV capture. The desktop interface uses WebKit on Mac and the browser on Windows for device selection and permissions.
 

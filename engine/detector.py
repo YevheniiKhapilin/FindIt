@@ -12,9 +12,9 @@ from ultralytics import YOLOE
 from ultralytics.engine.results import Boxes
 from ultralytics.trackers.byte_tracker import BYTETracker
 
-from .details import parse, flat_shapes, verify
-from .verifier import Verifier
+from .details import flat_shapes, parse, verify
 from .state import SearchState, compete
+from .verifier import Verifier
 
 MODELS = Path(__file__).resolve().parents[1] / "models"
 
@@ -79,9 +79,9 @@ class Detector:
                 else "cpu"
             )
         self.device = device
-        self.size = int(os.getenv("FINDIT_IMGSZ", 640))
+        self.default_size = int(os.getenv("FINDIT_IMGSZ", "640"))
         path = MODELS / "yoloe-26s-seg.pt"
-        self.encoder = YOLOE(path).model.eval()
+        self.encoder = None
         self.model = YOLOE(path).model.eval().fuse(verbose=False)
         with np.load(MODELS / "vocab.npz") as data:
             self.names = data["names"].tolist()
@@ -124,8 +124,19 @@ class Detector:
         )
 
     @torch.inference_mode()
-    def configure(self, label, threshold=0.25, photos=(), strict=False, literal=False):
+    def configure(
+        self,
+        label,
+        threshold=0.25,
+        photos=(),
+        strict=False,
+        literal=False,
+        size=None,
+        others=False,
+    ):
         self.clear()
+        self.size = size or self.default_size
+        self.others = others
         self.threshold = threshold
         self.label = label
         self.photo = bool(photos)
@@ -135,6 +146,8 @@ class Detector:
         if self.query.flat and not photos:
             return
         if photos:
+            if self.encoder is None:
+                self.encoder = YOLOE(MODELS / "yoloe-26s-seg.pt").model.eval()
             embeddings, refs = [], []
             if strict and not self.identity:
                 self.identity = Identity()
@@ -220,19 +233,33 @@ class Detector:
                     and fg + 0.17 >= bg
                 ):
                     target = True
-                if not target and bg < 0.40:
+                other_label = self.names[int(idx)]
+                # A closely related proposal may use a more specific name.
+                related = not self.photo and self.verifier.related(other_label, 0.90)
+                minimum = 0.30 if related else 0.44
+                if not target and bg < minimum:
                     continue
                 if any(np.abs(box - b).max() < 0.035 for b in seen):
                     continue
                 seen.append(box)
-                other_label = self.names[int(idx)]
                 if not self.photo:
                     # An isolated part can score above the requested object's name.
                     # Compare the padded region against independently encoded alternatives.
                     direct = target and self.exact
                     if not direct and (box[2] - box[0]) * (box[3] - box[1]) > 0.80:
                         continue
-                    if direct or (len(seen) <= 12 and bg >= max(self.threshold, 0.44)):
+                    # Avoid a CLIP pass for regions that cannot meet the class gate.
+                    if (
+                        not self.others
+                        and self.exact
+                        and not direct
+                        and fg < 0.025
+                        and not related
+                    ):
+                        continue
+                    if direct or (
+                        len(seen) <= 12 and bg >= max(self.threshold, minimum)
+                    ):
                         sim, deficit, best = self.verifier.check(image, box, now)
                         # Prefer independent evidence over the appearance of an isolated part.
                         margin = (
@@ -247,13 +274,23 @@ class Detector:
                             or self.query.colors
                         ):
                             margin = 0.065
+                        if self.query.name in best.split():
+                            margin = max(margin, 0.045)
+                        if (direct or fg > 0.15) and bg > 0.80:
+                            margin = max(margin, 0.028)
                         target = (
                             sim >= (0.20 if direct else 0.251) and deficit <= margin
                         )
                         if not direct and target:
                             # For a known class, require some detector evidence in the
                             # same region as the image-text match.
-                            if self.exact and fg < 0.025:
+                            if (
+                                self.exact
+                                and fg < 0.025
+                                and not (
+                                    related and sim > 0.28 and best == self.query.name
+                                )
+                            ):
                                 continue
                             fg = float(bg)
                         if not target:
@@ -276,7 +313,7 @@ class Detector:
                         )
                         if not verify(self.query, image, box, proto, coeffs, pad, dims):
                             continue
-                if not target and bg < 0.53:
+                if not target and (not self.others or bg < 0.53):
                     continue
                 if target and self.references is not None:
                     if (

@@ -2,8 +2,10 @@ import base64
 import io
 import math
 import struct
-from PIL import Image, UnidentifiedImageError
+
+import cv2
 import numpy as np
+from PIL import Image
 
 
 def decode(data):
@@ -13,8 +15,16 @@ def decode(data):
         with Image.open(io.BytesIO(data), formats=["JPEG"]) as image:
             if min(image.size) < 12 or max(image.size) > 1536:
                 raise ValueError("Invalid image dimensions.")
-            return np.asarray(image.convert("RGB"))[:, :, ::-1].copy()
-    except (OSError, UnidentifiedImageError, Image.DecompressionBombError) as err:
+            # Reject oversized inputs from the header before allocating the frame.
+            width, height = image.size
+        decoded = cv2.imdecode(
+            np.frombuffer(data, np.uint8),
+            cv2.IMREAD_COLOR | cv2.IMREAD_IGNORE_ORIENTATION,
+        )
+        if decoded is None or decoded.shape[:2] != (height, width):
+            raise ValueError("Invalid image data.")
+        return decoded
+    except (OSError, cv2.error, Image.DecompressionBombError) as err:
         raise ValueError("Invalid JPEG image.") from err
 
 
@@ -28,6 +38,9 @@ def frame(packet):
 
 
 def target(data):
+    size = data.get("size")
+    if size is not None and (type(size) is not int or size not in (416, 512, 640)):
+        raise ValueError("Invalid detector size.")
     label = data["label"].strip().lower()
     threshold = float(data["threshold"])
     if (
@@ -49,4 +62,12 @@ def target(data):
         photos.append(
             (decode(base64.b64decode(item["jpeg"], validate=True)), (x, y, r, b))
         )
-    return label, threshold, photos, bool(data.get("strict")), bool(data.get("literal"))
+    return (
+        label,
+        threshold,
+        photos,
+        bool(data.get("strict")),
+        bool(data.get("literal")),
+        size,
+        bool(data.get("others")),
+    )

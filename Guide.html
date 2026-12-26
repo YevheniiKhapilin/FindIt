@@ -1,31 +1,212 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FindIt · Quick start</title>
-<style>
-*{box-sizing:border-box}body{max-width:760px;margin:auto;padding:36px 5%;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#242b28;background:#f7f8f6}h1{font-size:38px;letter-spacing:-1.6px;line-height:1.1}h2{font-size:22px;letter-spacing:-.6px;margin:32px 0 8px}a{color:#16673b}li{margin:8px 0}section{display:flex;align-items:center;gap:12px;padding:15px 20px;background:#1a1e1c;color:white;border-radius:14px;flex-wrap:wrap}section span{padding:7px 12px;border:1px solid #656968;border-radius:8px;font-size:14px}section b{background:#7cf79b;color:#102714;padding:8px 14px;border-radius:8px;font-size:14px}svg{vertical-align:middle}small{display:block;color:#546258;margin:32px 0}p{margin-top:8px}
-</style>
-<h1>FindIt</h1>
-<p>Choose an object, start your camera and look for the green box. Try the sample on the first screen before granting camera access.</p>
-<section><span>Black headphones</span> → <b>▶ Start camera</b>
-<svg width="100" height="70" viewBox="0 0 100 70" fill="none" stroke="#7cf79b" stroke-width="2"><rect x="14" y="3" width="72" height="64" rx="6"/><path d="M29 43V31a21 21 0 0 1 42 0v12" stroke="white" stroke-width="5"/><path stroke="white" stroke-width="12" stroke-linecap="round" d="M33 40v10M67 40v10"/></svg>
-</section>
-<h2>Open the app</h2>
-<p><strong>Mac with Apple silicon</strong> · Unzip the download, move FindIt to Applications and double-click it. If macOS blocks the first launch, verify the download came from the project release. Only if you trust that copy, open System Settings → Privacy &amp; Security → Open Anyway for FindIt. This build is ad hoc signed and has no Apple notarization. <a href="https://support.apple.com/en-us/102445">Apple’s guide</a></p>
-<p><strong>Windows x64</strong> · Choose Extract All, then open FindIt.exe inside the extracted folder. Keep the small FindIt window open while you search in your browser. The app is unsigned. If SmartScreen warns you, check the source and file hash first. Use More info → Run anyway only for a trusted copy if your computer allows it. Leave security protections enabled. <a href="https://support.microsoft.com/en-us/windows/security/windows-security/app-browser-control-in-the-windows-security-app">Windows security help</a></p>
-<h2>Search by name or photo</h2>
-<p>Type an English name, such as “red car” or “small blue square”. Press Enter or click the arrow. The sample and Open image use the same search as the camera. Review the details below the search field. Small means less than 5% of the frame by box area. Large means 20% or more.</p>
-<p>For a particular item, choose By photo → Add reference photo. Drag a tight box around the item and select Use selection. Repeat with other angles. Match appearance helps reject look-alikes. Identical copies can still look the same.</p>
-<p>Choose a camera and press Start camera. Allow access when asked. Enter another name at any time. The score estimates detection strength. For flat shapes it measures how closely the outline fits. Move closer or try a photo if the result is wrong. Stop camera releases the camera.</p>
-<h2>Use your iPhone</h2>
-<section><span>Connect phone</span> → <span>FindIt.cer</span> → <b>Scan QR code</b></section>
-<ol>
-<li>Connect both devices to the same trusted private Wi-Fi. On your computer, click Connect phone. Allow local network access if prompted. The computer must stay awake.</li>
-<li>Use Show certificate in Finder or Save certificate. Transfer only the public FindIt.cer file from your own computer, for example by AirDrop. Never share server.key. Installing a trusted root affects your device’s security. Skip this step and use the desktop camera if you cannot verify the file.</li>
-<li>Open the certificate on iPhone. Install it under Settings → Profile Downloaded. Then go to Settings → General → About → Certificate Trust Settings and enable the matching FindIt root. <a href="https://support.apple.com/en-us/102390">Apple’s instructions</a></li>
-<li>Scan the QR code with Camera and open the link in Safari. Press Start camera and allow access. Keep the code private. One camera can search at a time. If you see a certificate warning, stop and check the profile and Wi-Fi network.</li>
-<li>When finished, select Stop phone sharing. Remove the profile under General → VPN &amp; Device Management. The certificate lasts up to 90 days. If the computer’s address changes, pair again with the new file.</li>
-</ol>
-<h2>If the picture stays blank</h2>
-<p>Close other apps using the camera. Check camera permissions for FindIt or your browser, then reopen the app. If the phone disconnects, reopen Connect phone and scan the current code. Use Open image if no camera is available.</p>
-<small>FindIt 0.1 · The computer processes images in memory. Camera footage and reference photos are never recorded by FindIt.</small>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>FindIt · Quick start</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 760px;
+      margin: auto;
+      padding: 36px 5%;
+      font:
+        16px/1.6 -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      color: #242b28;
+      background: #f7f8f6;
+    }
+    h1 {
+      font-size: 38px;
+      letter-spacing: -1.6px;
+      line-height: 1.1;
+    }
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.6px;
+      margin: 32px 0 8px;
+    }
+    a {
+      color: #16673b;
+    }
+    li {
+      margin: 8px 0;
+    }
+    section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 20px;
+      background: #1a1e1c;
+      color: white;
+      border-radius: 14px;
+      flex-wrap: wrap;
+    }
+    section span {
+      padding: 7px 12px;
+      border: 1px solid #656968;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    section b {
+      background: #7cf79b;
+      color: #102714;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    svg {
+      vertical-align: middle;
+    }
+    small {
+      display: block;
+      color: #546258;
+      margin: 32px 0;
+    }
+    p {
+      margin-top: 8px;
+    }
+  </style>
+  <h1>FindIt</h1>
+  <p>
+    Choose an object, start your camera and look for the green box. Select a
+    thumbnail below the picture to try the headphones, coffee cup or camera
+    before granting camera access.
+  </p>
+  <section>
+    <span>Black headphones</span> → <b>▶ Start camera</b>
+    <svg
+      width="100"
+      height="70"
+      viewBox="0 0 100 70"
+      fill="none"
+      stroke="#7cf79b"
+      stroke-width="2"
+    >
+      <rect x="14" y="3" width="72" height="64" rx="6" />
+      <path d="M29 43V31a21 21 0 0 1 42 0v12" stroke="white" stroke-width="5" />
+      <path
+        stroke="white"
+        stroke-width="12"
+        stroke-linecap="round"
+        d="M33 40v10M67 40v10"
+      />
+    </svg>
+  </section>
+  <h2>Open the app</h2>
+  <p>
+    <strong>Apple silicon with macOS 14 or newer</strong> · Unzip the download,
+    move FindIt to Applications and double-click it. If macOS blocks the first
+    launch, verify the download came from the project release. Only if you trust
+    that copy, open System Settings → Privacy &amp; Security → Open Anyway for
+    FindIt. This build is ad hoc signed and has no Apple notarization.
+    <a href="https://support.apple.com/en-us/102445">Apple’s guide</a>
+  </p>
+  <p>
+    <strong>Windows x64</strong> · Choose Extract All, then open FindIt.exe
+    inside the extracted folder. Keep the small FindIt window open while you
+    search in your browser. The app is unsigned. If SmartScreen warns you, check
+    the source and file hash first. Use More info → Run anyway only for a
+    trusted copy if your computer allows it. Leave security protections enabled.
+    <a
+      href="https://support.microsoft.com/en-us/windows/security/windows-security/app-browser-control-in-the-windows-security-app"
+      >Windows security help</a
+    >
+  </p>
+  <h2>Search by name or photo</h2>
+  <p>
+    Type an English name, such as “red car” or “small blue square”. Press Enter
+    or click the arrow. The sample and Open image use the same search as the
+    camera. Review the details below the search field. Small means less than 5%
+    of the frame by box area. Large means 20% or more.
+  </p>
+  <p>
+    For a particular item, choose By photo → Add reference photo. Drag a tight
+    box around the item and select Use selection. Repeat with other angles.
+    Match appearance helps reject look-alikes. Identical copies can still look
+    the same.
+  </p>
+  <p>
+    Choose a camera and press Start camera. Allow access when asked. Enter
+    another name at any time. The score estimates detection strength. For flat
+    shapes it measures how closely the outline fits. Move closer or try a photo
+    if the result is wrong. Stop camera releases the camera.
+  </p>
+  <h2>Speed and controls</h2>
+  <ul>
+    <li>
+      Open <b>Search settings</b> and try Balanced first. Switch to Fast for
+      movement or Detail for small objects. The fps number counts frames
+      processed by the detector. The preview may move faster.
+    </li>
+    <li>
+      Raise Minimum score to reduce false matches. Try better lighting or move
+      closer if you miss an object. Leave other labels off for the fastest
+      search.
+    </li>
+    <li>
+      Freeze frame stops the camera and keeps one picture in memory for
+      searching. Select Sample scene to discard it or Start camera to resume.
+    </li>
+    <li>
+      Press Escape to leave the expanded view. When selecting a reference, use
+      the arrows to move the box or Shift and arrows to resize it.
+    </li>
+  </ul>
+  <h2>Use your iPhone</h2>
+  <section>
+    <span>Connect phone</span> → <span>FindIt.cer</span> → <b>Scan QR code</b>
+  </section>
+  <ol>
+    <li>
+      Connect both devices to the same trusted private Wi-Fi. On your computer,
+      click Connect phone. Allow local network access if prompted. The computer
+      must stay awake.
+    </li>
+    <li>
+      Use Show certificate in Finder or Save certificate. Transfer only the
+      public FindIt.cer file from your own computer, for example by AirDrop.
+      Never share server.key. Installing a trusted root affects your device’s
+      security. Skip this step and use the desktop camera if you cannot verify
+      the file.
+    </li>
+    <li>
+      Open the certificate on iPhone. Install it under Settings → Profile
+      Downloaded. Then go to Settings → General → About → Certificate Trust
+      Settings and enable the matching FindIt root.
+      <a href="https://support.apple.com/en-us/102390">Apple’s instructions</a>
+    </li>
+    <li>
+      Scan the QR code with Camera and open the link in Safari. Press Start
+      camera and allow access. Keep the code private. One camera can search at a
+      time. If you see a certificate warning, stop and check the profile and
+      Wi-Fi network.
+    </li>
+    <li>
+      When finished, select Stop phone sharing. Remove the profile under General
+      → VPN &amp; Device Management. The certificate lasts up to 90 days. If the
+      computer’s address changes, pair again with the new file.
+    </li>
+  </ol>
+  <h2>If the picture stays blank</h2>
+  <p>
+    Close other apps using the camera. Check camera permissions for FindIt or
+    your browser, then reopen the app. If the phone disconnects, reopen Connect
+    phone and scan the current code. Use Open image if no camera is available.
+  </p>
+  <p>
+    If the camera stops sending frames, FindIt releases it. Reconnect the device
+    and press Start camera. A hidden tab pauses searching and releases the
+    camera after 30 seconds if the browser allows the timer to run. Use Stop
+    camera before switching away for an immediate stop.
+  </p>
+  <small
+    >FindIt 0.1 · The computer processes images in memory. Camera footage and
+    reference photos are never recorded by FindIt.</small
+  >
 </html>

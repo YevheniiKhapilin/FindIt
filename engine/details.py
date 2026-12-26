@@ -1,7 +1,8 @@
 """Parse English visual attributes and verify them on segmented pixels."""
 
-from dataclasses import dataclass
 import re
+from dataclasses import dataclass
+
 import cv2
 import numpy as np
 
@@ -97,6 +98,10 @@ def parse(text, literal=False):
             unknown.append(word)
         else:
             names.append(word)
+    if not names and not shape and len(colors) == 1 and not unknown:
+        # A standalone colour word can be a noun.
+        names = colors
+        colors = []
     if not names and shape:
         names = [shape]
     return Query(" ".join(names), colors, size, shape, unknown)
@@ -147,7 +152,19 @@ def colors_ok(ids, mask, colors):
             if counts[k] < 0.12:
                 return False
         elif k < 9:
-            if counts[k] < 0.17 or counts[k] < 0.55 * chroma.sum():
+            if counts[k] < 0.17:
+                return False
+            if counts[k] < 0.55 * chroma.sum():
+                # On filled containers the contents can dominate the centre.
+                # Require strong support around the inside of the silhouette.
+                width = max(1, round(np.sqrt(len(pixels)) * 0.08))
+                inner = cv2.erode(
+                    mask.astype(np.uint8),
+                    np.ones((2 * width + 1, 2 * width + 1), np.uint8),
+                )
+                rim = ids[(mask > 0) & (inner == 0)]
+                if len(rim) >= 24 and (rim == k).mean() >= 0.48:
+                    continue
                 return False
         elif (
             counts[k] < 0.38 or counts[k] < chroma.max() or counts[k] < counts[9:].max()

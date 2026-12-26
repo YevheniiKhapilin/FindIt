@@ -1,0 +1,40 @@
+name: Check Windows download
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the archive and run the bundled detector
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || 'v0.1.0' }}
+        run: |
+          gh release download "$env:RELEASE_TAG" -p FindIt-Windows-CPU.zip -p SHA256SUMS
+          $expected = ((Select-String ' FindIt-Windows-CPU.zip$' SHA256SUMS).Line -split ' ')[0]
+          if ((Get-FileHash FindIt-Windows-CPU.zip).Hash -ne $expected) { throw 'Unexpected checksum' }
+          tar -xf FindIt-Windows-CPU.zip
+          $python = (Resolve-Path FindIt/runtime/python.exe).Path
+          & $python -E -s -B -c "import tkinter as tk; tk.Tk().destroy()"
+          if ($LASTEXITCODE) { throw 'Launcher toolkit failed' }
+          $process = Start-Process $python -ArgumentList '-E -s -B FindIt/app/server.py' -RedirectStandardOutput boot.log -PassThru
+          try {
+            for ($i=0; $i -lt 90; $i++) {
+              if ($process.HasExited) { throw 'Server exited' }
+              $line = Select-String '^FINDIT ' boot.log
+              if ($line) { break }
+              Start-Sleep 1
+            }
+            if (!$line) { throw 'Server did not start' }
+            & $python -E -s -B tests/stream.py ($line.Line -split ' ')[1]
+            if ($LASTEXITCODE) { throw 'Stream test failed' }
+          } finally {
+            if (!$process.HasExited) { $process.Kill() }
+          }

@@ -2,11 +2,12 @@
 
 import base64
 import json
-from pathlib import Path
 import struct
 import sys
 import time
+from pathlib import Path
 from urllib.parse import urlsplit
+
 import cv2
 from websockets.sync.client import connect
 
@@ -71,11 +72,52 @@ with connect(endpoint, origin=origin, proxy=None) as ws:
             results[-1]["state"],
             [r["score"] for r in results[-1]["detections"] if r["is_target"]],
         )
+    for scene, targets in {
+        "coffee": {
+            "cup": (0.50, 0.49),
+            "banana": (0.20, 0.74),
+            "book": (0.84, 0.27),
+            "croissant": (0.15, 0.27),
+            "glasses": (0.81, 0.75),
+        },
+        "camera": {
+            "camera": (0.51, 0.46),
+            "phone": (0.22, 0.76),
+            "orange": (0.83, 0.69),
+            "bag": (0.12, 0.35),
+            "sunglasses": (0.79, 0.20),
+        },
+    }.items():
+        frame = cv2.resize(cv2.imread(str(root / f"web/{scene}.png")), (640, 427))
+        data = cv2.imencode(".jpg", frame, [1, 78])[1].tobytes()
+        for name, (x, y) in targets.items():
+            set_target(name)
+            result = [send(i, data) for i in range(3)][-1]
+            boxes = [d["box"] for d in result["detections"] if d["is_target"]]
+            assert len(boxes) == 1, (name, boxes)
+            left, top, right, bottom = boxes[0]
+            assert left < x < right and top < y < bottom, (name, boxes)
+        print(scene, "locations OK")
+    for size in (416, 512):
+        frame = cv2.resize(
+            cv2.imread(str(root / "web/desk.png")), (size, round(size * 2 / 3))
+        )
+        data = cv2.imencode(".jpg", frame, [1, 78])[1].tobytes()
+        set_target("headphones", size=size)
+        for i in range(3):
+            result = send(i, data)
+        assert result["state"] == "found", result
+        start = time.monotonic()
+        for i in range(30):
+            send(i + 3, data)
+        print(size, "processed fps", round(30 / (time.monotonic() - start), 1))
     set_target("headphones")
+    for i in range(3):
+        send(i)
     start = time.monotonic()
     for i in range(50):
         res = send(i)
-    print("50 sequential frames/s", round(50 / (time.monotonic() - start), 1))
+    print("640 processed fps", round(50 / (time.monotonic() - start), 1))
     assert not send(51, empty)["detections"]
     time.sleep(2.05)
     assert send(52, empty)["state"] == "lost"

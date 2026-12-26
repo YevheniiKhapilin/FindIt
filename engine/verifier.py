@@ -1,10 +1,11 @@
 """Independent validation of candidate regions with a CLIP ViT-B/32 encoder."""
 
 from pathlib import Path
+
+import clip
 import cv2
 import numpy as np
 import onnxruntime as rt
-import clip
 
 ROOT = Path(__file__).resolve().parents[1] / "models"
 
@@ -32,7 +33,8 @@ def embed(model, words):
 
 
 def cache_background():
-    from ultralytics.utils import ROOT as ULTRA, YAML
+    from ultralytics.utils import ROOT as ULTRA
+    from ultralytics.utils import YAML
 
     names = YAML.load(ULTRA / "cfg/datasets/lvis.yaml")["names"].values()
     words = list(
@@ -64,6 +66,13 @@ class Verifier:
         with np.load(ROOT / "clip_vocab.npz") as data:
             self.words = data["names"].tolist()
             self.bg = data["vectors"]
+        from ultralytics.utils import ROOT as ULTRA
+        from ultralytics.utils import YAML
+
+        groups = YAML.load(ULTRA / "cfg/datasets/lvis.yaml")["names"].values()
+        self.synonyms = {
+            word: group.split("/") for group in groups for word in group.split("/")
+        }
         self.cache = []
 
     def encode(self, rgb):
@@ -78,14 +87,10 @@ class Verifier:
         )[0]
 
     def configure(self, name):
-        from ultralytics.utils import ROOT as ULTRA, YAML
-
-        entries = YAML.load(ULTRA / "cfg/datasets/lvis.yaml")["names"].values()
-        synonyms = next(
-            (group.split("/") for group in entries if name in group.split("/")), [name]
-        )
-        self.prompts = embed(self.text, synonyms)
-        self.cache = []
+        self.prompts = embed(self.text, self.synonyms.get(name, [name]))
+        scores = (self.bg @ self.prompts.T).max(axis=1)
+        self.affinities = dict(zip(self.words, scores))
+        self.cache.clear()
 
     def nearest(self, aliases):
         similarities = self.bg @ self.prompts[0]
@@ -94,8 +99,8 @@ class Verifier:
                 return aliases[self.words[j]]
         raise RuntimeError("Missing vocabulary")
 
-    def related(self, word):
-        return float((self.prompts @ self.bg[self.words.index(word)]).max()) > 0.81
+    def related(self, word, threshold=0.81):
+        return self.affinities.get(word, 0) > threshold
 
     def check(self, image, box, now):
         rgb = patch(image, box, 0.14)

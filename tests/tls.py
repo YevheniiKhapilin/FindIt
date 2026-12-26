@@ -4,12 +4,12 @@ import base64
 import ipaddress
 import json
 import os
-from pathlib import Path
 import ssl
 import struct
 import sys
 import tempfile
 import time
+from pathlib import Path
 
 import cv2
 import numpy as np

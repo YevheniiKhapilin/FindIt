@@ -52,11 +52,15 @@ let camera = null,
   ws = null;
 let literal = false,
   alerted = false,
-  lastResult = [],
   alertTimer,
   audio,
   watchdog,
-  starting = false;
+  starting = false,
+  cameraGeneration = 0,
+  openTimer,
+  backgroundTimer,
+  presented = 0,
+  lastFrameAt = 0;
 const canvas = document.createElement("canvas"),
   ctx = canvas.getContext("2d", { willReadFrequently: true });
 const tiny = document.createElement("canvas"),
@@ -75,7 +79,7 @@ function notice(msg) {
   alertTimer = setTimeout(() => ($("notice").hidden = true), 7000);
 }
 function status(text, good = false) {
-  $("status").textContent = text;
+  if ($("status").textContent !== text) $("status").textContent = text;
   $("status").classList.toggle("good", good);
 }
 function fit() {
@@ -161,9 +165,8 @@ function draw(detections) {
 }
 let previous = null;
 
-let attempts = 0;
 function refreshBoxes() {
-  if (!camera || !previous) return;
+  if (!camera || !previous || document.hidden) return;
   if (
     !video.videoWidth ||
     video.readyState < 2 ||
@@ -174,6 +177,7 @@ function refreshBoxes() {
     status("Scanning…");
     return;
   }
+  if (!previous.boxes.length) return;
   const current = snapshot(video);
   const valid = previous.boxes.filter((d) =>
     unchanged(previous.pixels, current, d.box),
@@ -185,14 +189,36 @@ function refreshBoxes() {
   }
 }
 setInterval(refreshBoxes, 60);
-$("others").onchange = () => draw(camera ? previous?.boxes || [] : lastResult);
+$("others").onchange = () => search();
+$("speed").onchange = () => {
+  if (camera) search();
+};
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && camera) {
-    previous = null;
-    draw([]);
+  clearTimeout(backgroundTimer);
+  if (!camera || starting) return;
+  if (document.hidden) {
+    reset();
     status("Paused");
-  } else if (camera && ws?.readyState === WebSocket.CLOSED) search();
+    backgroundTimer = setTimeout(() => {
+      if (camera && document.hidden) {
+        closeCamera();
+        status("Camera stopped");
+      }
+    }, 30000);
+  } else {
+    lastFrameAt = performance.now();
+    search();
+  }
 });
+function expand(on) {
+  document.body.classList.toggle("expanded", on);
+  $("expand").setAttribute(
+    "aria-label",
+    on ? "Exit expanded view" : "Expand view",
+  );
+  for (const el of document.querySelectorAll("header,aside,footer,#readout"))
+    el.inert = on;
+}
 function reset() {
   generation++;
   clearTimeout(watchdog);
@@ -201,7 +227,7 @@ function reset() {
     ws.close();
     ws = null;
   }
-  lastResult = [];
+  $("fps").textContent = "";
   previous = null;
   alerted = false;
   draw([]);
@@ -209,7 +235,13 @@ function reset() {
 function closeCamera() {
   const stream = camera;
   camera = null;
-  document.body.classList.remove("expanded");
+  expand(false);
+  cameraGeneration++;
+  clearTimeout(openTimer);
+  clearTimeout(backgroundTimer);
+  starting = false;
+  devices.disabled = false;
+  $("freeze").hidden = $("fps").hidden = true;
   stream?.getTracks().forEach((t) => {
     t.onended = null;
     t.stop();
@@ -295,10 +327,10 @@ function describe(info) {
     }
   }
 }
-async function search() {
+async function search(attempt = 0) {
   reset();
   const id = generation;
-  if (!ready) return;
+  if (!ready || starting || (camera && document.hidden)) return;
   if (!token) {
     failure("This link is incomplete. Scan the QR code again.");
     return;
@@ -342,32 +374,54 @@ async function search() {
   let at,
     pixels,
     sent,
-    count = 0;
+    count = 0,
+    rateStart = 0,
+    measured = 0,
+    lastSentFrame = -1;
+  function nextFrame() {
+    if (!fresh()) return;
+    if (video.requestVideoFrameCallback) {
+      video.requestVideoFrameCallback(capture);
+    } else requestAnimationFrame(capture);
+  }
   function capture() {
     if (!fresh() || socket.readyState !== 1) return;
-    if (document.hidden && camera) {
-      setTimeout(capture, 250);
-      clearTimeout(watchdog);
+    const frame = video.requestVideoFrameCallback
+      ? presented
+      : video.currentTime;
+    if (
+      camera &&
+      (document.hidden || frame === lastSentFrame || video.readyState < 2)
+    ) {
+      if (!document.hidden) nextFrame();
       return;
     }
     const src = camera ? video : sample;
     const w = camera ? video.videoWidth : sample.naturalWidth,
       h = camera ? video.videoHeight : sample.naturalHeight;
-    if (!w || !h || (camera && video.readyState < 2)) {
+    if (!w || !h) {
       setTimeout(capture, 60);
       return;
     }
     at = performance.now();
+    if (camera) {
+      lastSentFrame = frame;
+
+      if (!rateStart) rateStart = at;
+    }
     sent = ++seq;
     watch();
-    canvas.width = Math.round((w * 640) / Math.max(w, h));
-    canvas.height = Math.round((h * 640) / Math.max(w, h));
+    const size = camera ? Number($("speed").value) : 640;
+    const width = Math.round((w * size) / Math.max(w, h)),
+      height = Math.round((h * size) / Math.max(w, h));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
     if (Math.min(canvas.width, canvas.height) < 12) {
       failure("This image is too narrow. Choose another image.");
       return;
     }
     ctx.drawImage(src, 0, 0, canvas.width, canvas.height);
-    pixels = snapshot(canvas);
+    if (camera) pixels = snapshot(canvas);
     canvas.toBlob(
       (blob) => {
         if (!fresh() || socket.readyState !== 1) return;
@@ -394,16 +448,17 @@ async function search() {
     if (!fresh()) return;
     const data = JSON.parse(event.data);
     if (data.error) {
-      if (data.error.startsWith("Another camera") && attempts < 3) {
-        attempts++;
+      if (data.error.startsWith("Another camera") && attempt < 8) {
         socket.onclose = null;
         clearTimeout(watchdog);
-        setTimeout(() => {
-          if (fresh()) search();
-        }, 180);
+        setTimeout(
+          () => {
+            if (fresh()) search(attempt + 1);
+          },
+          Math.min(120 * (attempt + 1), 500),
+        );
         return;
       }
-      attempts = 0;
       failure(data.error);
       return;
     }
@@ -415,6 +470,8 @@ async function search() {
           literal,
           photos: photoMode ? photos : [],
           strict: $("strict").checked,
+          size: camera ? Number($("speed").value) : 640,
+          others: $("others").checked,
         }),
       );
       return;
@@ -426,7 +483,6 @@ async function search() {
       return;
     }
     if (data.configured) {
-      attempts = 0;
       capture();
       return;
     }
@@ -437,15 +493,29 @@ async function search() {
       capture();
       return;
     }
-    const current = live ? snapshot(video) : null;
+    if (live) {
+      measured++;
+      const elapsed = performance.now() - rateStart;
+      if (elapsed >= 1000) {
+        $("fps").textContent =
+          ((1000 * measured) / elapsed).toFixed(1) + " fps";
+        rateStart = performance.now();
+        measured = 0;
+      }
+    }
+    const current =
+      live && video.readyState >= 2 && data.detections.length
+        ? snapshot(video)
+        : null;
     const valid = live
       ? data.detections.filter(
           (d) =>
-            performance.now() - at < 500 && unchanged(pixels, current, d.box),
+            current &&
+            performance.now() - at < 500 &&
+            unchanged(pixels, current, d.box),
         )
       : data.detections;
-    previous = { at, pixels, boxes: valid };
-    lastResult = valid;
+    previous = live ? { at, pixels, boxes: valid } : null;
     draw(valid);
     const hits = valid.filter((d) => d.is_target).length;
     if (hits) {
@@ -456,11 +526,8 @@ async function search() {
       status(live ? "Scanning…" : "No match in this image");
       if (data.state !== "found") alerted = false;
     }
-    if (live)
-      setTimeout(
-        capture,
-        Math.max(0, (mobile ? 75 : 33) - (performance.now() - at)),
-      );
+    // Take the newest available frame without waiting another frame interval.
+    if (live) capture();
     else {
       clearTimeout(watchdog);
       socket.onclose = null;
@@ -492,8 +559,8 @@ $("confidence").oninput = (e) => {
   $("pct").value = e.target.value + "%";
   e.target.style.setProperty("--pct", (e.target.value - 10) * 1.25 + "%");
 };
-$("confidence").onchange = search;
-$("strict").onchange = search;
+$("confidence").onchange = () => search();
+$("strict").onchange = () => search();
 function tab(photo) {
   photoMode = photo;
   $("nameTab").setAttribute("aria-pressed", !photo);
@@ -538,30 +605,77 @@ async function start() {
     );
     return;
   }
-  starting = true;
   reset();
   closeCamera();
+  starting = true;
+  const session = cameraGeneration;
   status("Opening camera…");
-  $("start").disabled = true;
+  devices.disabled = true;
+  $("start").textContent = "Cancel";
+  openTimer = setTimeout(() => {
+    if (session === cameraGeneration && starting)
+      failure("Camera timed out. Check permission and try again.");
+  }, 20000);
   const id = devices.value;
   try {
     const constraints = {
       width: { ideal: 1280 },
-      height: { ideal: 960 },
+      height: { ideal: 720 },
+      frameRate: { ideal: 60 },
       ...(id && id !== "front"
         ? { deviceId: { exact: id } }
         : { facingMode: { ideal: id === "front" ? "user" : "environment" } }),
     };
-    camera = await navigator.mediaDevices.getUserMedia({
+    const stream = await navigator.mediaDevices.getUserMedia({
       video: constraints,
       audio: false,
     });
-    video.srcObject = camera;
+    if (session !== cameraGeneration || document.hidden) {
+      stream.getTracks().forEach((track) => track.stop());
+      if (session === cameraGeneration) {
+        closeCamera();
+        status("Camera stopped");
+      }
+      return;
+    }
+    camera = stream;
+    const track = stream.getVideoTracks()[0];
+    if (!track || track.readyState === "ended")
+      throw new Error("Missing video");
+    track.onended = () => {
+      if (session === cameraGeneration)
+        failure("Camera disconnected. Select another camera and start again.");
+    };
+    video.srcObject = stream;
     video.hidden = false;
     sample.hidden = true;
     await video.play();
-    camera.getVideoTracks()[0].onended = () =>
-      failure("Camera disconnected. Select another camera and start again.");
+    if (session !== cameraGeneration) return;
+    if (document.hidden) {
+      closeCamera();
+      status("Camera stopped");
+      return;
+    }
+    clearTimeout(openTimer);
+    starting = false;
+    devices.disabled = false;
+    // Count presented frames. A running playback clock can advance between exposures.
+    presented = 0;
+    lastFrameAt = performance.now();
+    function onFrame(now, info) {
+      if (session !== cameraGeneration) return;
+      if (
+        !track.muted &&
+        video.readyState >= 2 &&
+        info.presentedFrames !== presented
+      ) {
+        presented = info.presentedFrames;
+        lastFrameAt = now;
+      }
+      video.requestVideoFrameCallback(onFrame);
+    }
+    video.requestVideoFrameCallback?.(onFrame);
+    $("freeze").hidden = $("fps").hidden = false;
     $("start").innerHTML = icon("stop") + "Stop camera";
     $("start").classList.add("stop");
     $("badge").classList.add("live");
@@ -572,27 +686,45 @@ async function start() {
     listCameras();
     search();
   } catch (e) {
+    if (session !== cameraGeneration) return;
+    listCameras();
     failure(
-      e.name === "NotAllowedError"
+      e.name === "NotAllowedError" || e.name === "SecurityError"
         ? "Camera access denied. Allow camera access in system or browser settings and retry."
-        : e.name === "NotFoundError"
-          ? "No camera found. Connect a camera or open an image."
-          : "Camera unavailable. Close other camera apps or select another camera.",
+        : e.name === "OverconstrainedError"
+          ? "Selected camera unavailable. Choose a different camera."
+          : e.name === "NotFoundError"
+            ? "No camera found. Connect a camera or open an image."
+            : "Camera unavailable. Close other camera apps or select another camera.",
     );
-  } finally {
-    starting = false;
-    $("start").disabled = false;
   }
 }
+navigator.mediaDevices?.addEventListener?.("devicechange", listCameras);
+let videoClock = -1;
+setInterval(() => {
+  if (!camera || starting || document.hidden) return;
+  const now = performance.now();
+  if (
+    !video.requestVideoFrameCallback &&
+    video.currentTime !== videoClock &&
+    video.readyState >= 2 &&
+    !camera.getVideoTracks()[0]?.muted
+  ) {
+    videoClock = video.currentTime;
+    lastFrameAt = now;
+  } else if (now - lastFrameAt > 5500) {
+    failure(
+      "The camera stopped sending frames. Reconnect it or select another camera.",
+    );
+  }
+}, 1000);
 devices.onchange = () => {
   if (camera) start();
 };
 $("start").onclick = () => {
-  if (camera) {
+  if (camera || starting) {
     reset();
     closeCamera();
-    $("restore").hidden = !sample.src.startsWith("blob:");
-    $("choose").hidden = !$("restore").hidden;
     search();
   } else start();
 };
@@ -600,39 +732,114 @@ window.addEventListener("pagehide", () => {
   reset();
   closeCamera();
   photos = [];
+  $("thumbs").replaceChildren();
 });
-$("expand").onclick = () => document.body.classList.toggle("expanded");
+$("expand").onclick = () =>
+  expand(!document.body.classList.contains("expanded"));
+$("exitLive").onclick = () => $("start").click();
+$("freeze").onclick = () => {
+  if (!camera || video.readyState < 2) return;
+  const session = cameraGeneration;
+  const still = document.createElement("canvas");
+  still.width = video.videoWidth;
+  still.height = video.videoHeight;
+  still.getContext("2d").drawImage(video, 0, 0);
+  still.toBlob(
+    (blob) => {
+      if (session !== cameraGeneration) return;
+      if (!blob) {
+        notice("Frame unavailable. Try again.");
+        return;
+      }
+      reset();
+      closeCamera();
+      loadStill(URL.createObjectURL(blob));
+    },
+    "image/jpeg",
+    0.95,
+  );
+};
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") document.body.classList.remove("expanded");
+  if (e.key === "Escape") expand(false);
 });
 function show(id) {
   for (const el of $("dialog").querySelectorAll(":scope > div"))
     el.hidden = el.id !== id;
+  $("dialog").setAttribute("aria-label", $(id).querySelector("h2").textContent);
   $("dialog").showModal();
 }
 document.querySelector(".close").onclick = () => $("dialog").close();
 $("help").onclick = () => show("helpText");
 $("choose").onclick = () => $("still").click();
-function loadStill(url) {
+const scenes = [
+  {
+    file: "desk.png",
+    name: "Headphones",
+    alt: sample.alt,
+    suggestions: ["Notebook", "Cup", "Laptop", "Sunglasses"],
+  },
+  {
+    file: "coffee.png",
+    name: "Cup",
+    alt: "Red coffee cup surrounded by a croissant, book, banana and glasses",
+    suggestions: ["Banana", "Book", "Croissant", "Glasses"],
+  },
+  {
+    file: "camera.png",
+    name: "Camera",
+    alt: "Camera with a phone, bag, sunglasses and an orange",
+    suggestions: ["Phone", "Bag", "Orange", "Sunglasses"],
+  },
+];
+let selected = scenes[0];
+const chips = document.querySelectorAll(".chips button");
+for (const scene of scenes) {
+  const button = document.createElement("button");
+  button.title = "Try " + scene.name.toLowerCase();
+  button.setAttribute("aria-label", button.title);
+  button.setAttribute("aria-pressed", scene === selected);
+  const preview = new Image();
+  preview.alt = "";
+  preview.src = scene.file;
+  button.append(preview);
+  button.onclick = () => {
+    selected = scene;
+    for (const other of $("samples").children)
+      other.setAttribute("aria-pressed", other === button);
+    chips.forEach((chip, i) => (chip.textContent = scene.suggestions[i]));
+    $("label").value = scene.name;
+    literal = false;
+    loadStill(scene.file);
+  };
+  $("samples").append(button);
+}
+async function loadStill(url) {
   reset();
+  const id = generation;
+  const custom = url.startsWith("blob:");
   if (sample.src.startsWith("blob:")) URL.revokeObjectURL(sample.src);
   sample.src = url;
-  $("mode").textContent = url === "desk.png" ? "Sample scene" : "Your image";
-  $("restore").hidden = url === "desk.png";
-  $("choose").hidden = !$("restore").hidden;
-  sample
-    .decode()
-    .then(search)
-    .catch(() => {
+  sample.alt = custom ? "Your image" : selected.alt;
+  $("mode").textContent = custom ? "Your image" : "Sample scene";
+  $("restore").hidden = !custom;
+  $("choose").hidden = custom;
+  try {
+    await sample.decode();
+  } catch {
+    if (generation !== id) return;
+    if (custom) {
       notice("Try a JPEG or PNG image.");
-      if (url !== "desk.png") loadStill("desk.png");
-    });
+      loadStill(selected.file);
+    } else status("Sample unavailable. Choose another image.");
+    return;
+  }
+  if (generation === id) search();
 }
 $("still").onchange = (e) => {
   if (e.target.files[0]) loadStill(URL.createObjectURL(e.target.files[0]));
   e.target.value = "";
 };
-$("restore").onclick = () => loadStill("desk.png");
+$("restore").onclick = () => loadStill(selected.file);
 let box, anchor, ref;
 const crop = $("crop"),
   cc = crop.getContext("2d");
@@ -655,6 +862,20 @@ function point(e) {
     (e.clientY - rect.y) / rect.height,
   ].map((n) => Math.max(0, Math.min(1, n)));
 }
+crop.onkeydown = (e) => {
+  if (!e.key.startsWith("Arrow")) return;
+  e.preventDefault();
+  const i = ["ArrowUp", "ArrowDown"].includes(e.key) ? 1 : 0;
+  let amount = ["ArrowLeft", "ArrowUp"].includes(e.key) ? -0.02 : 0.02;
+  amount = Math.min(1 - box[i + 2], amount);
+  if (e.shiftKey) box[i + 2] = Math.max(box[i] + 0.04, box[i + 2] + amount);
+  else {
+    amount = Math.max(-box[i], amount);
+    box[i] += amount;
+    box[i + 2] += amount;
+  }
+  renderCrop();
+};
 crop.onpointerdown = (e) => {
   anchor = point(e);
   crop.setPointerCapture(e.pointerId);
@@ -676,8 +897,12 @@ $("reference").onchange = async (e) => {
   image.src = URL.createObjectURL(file);
   try {
     await image.decode();
+    $("cropText").querySelector("p").textContent =
+      "Drag to select your item. Use arrow keys to move the box or Shift and arrows to resize it.";
     ref = document.createElement("canvas");
     const ratio = 800 / Math.max(image.width, image.height);
+    if (Math.min(image.width, image.height) * ratio < 12)
+      throw new Error("Too narrow");
     crop.width = ref.width = Math.round(image.width * ratio);
     crop.height = ref.height = Math.round(image.height * ratio);
     ref.getContext("2d").drawImage(image, 0, 0, ref.width, ref.height);
@@ -697,8 +922,10 @@ function thumbs() {
     const b = document.createElement("button");
     b.type = "button";
     b.title = "Remove photo " + (i + 1);
+    b.setAttribute("aria-label", b.title);
     b.innerHTML = icon("close");
     const img = new Image();
+    img.alt = "";
     img.src = "data:image/jpeg;base64," + p.jpeg;
     b.append(img);
     b.onclick = () => {
@@ -739,7 +966,7 @@ async function sharing(action) {
 }
 $("phone").onclick = async () => {
   reset();
-  if (camera) closeCamera();
+  if (camera || starting) closeCamera();
   status("Ready for phone");
   try {
     const data = await sharing("start");
@@ -760,18 +987,28 @@ $("certificate").onclick = async () => {
     bridge.postMessage("certificate");
     return;
   }
-  const response = await fetch("/phone/certificate", {
-    method: "POST",
-    headers: { "X-Findit": token },
-  });
-  if (!response.ok) return;
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(await response.blob());
-  a.download = "FindIt.cer";
-  a.click();
+  try {
+    const response = await fetch("/phone/certificate", {
+      method: "POST",
+      headers: { "X-Findit": token },
+    });
+    if (!response.ok) throw Error();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(await response.blob());
+    a.download = "FindIt.cer";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  } catch {
+    notice("Could not save the certificate. Reconnect your phone.");
+  }
 };
 $("unpair").onclick = async () => {
-  await sharing("stop");
+  try {
+    await sharing("stop");
+  } catch {
+    notice("Could not stop sharing. Quit FindIt to disconnect.");
+    return;
+  }
   $("phone").innerHTML = icon("qr") + "Connect phone";
   $("dialog").close();
 };

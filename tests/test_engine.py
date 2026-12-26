@@ -1,10 +1,12 @@
 import struct
-import unittest
 import time
+import unittest
+
 import cv2
 import numpy as np
-from engine.protocol import frame, target
+
 from engine.pipeline import Latest, similar
+from engine.protocol import frame, target
 from engine.state import SearchState, compete
 
 
@@ -41,6 +43,15 @@ class EngineTests(unittest.TestCase):
             target(
                 dict(label="object", threshold=0.25, photos=[dict(box=[0, 0, 2, 2])])
             )
+
+    def test_camera_profiles(self):
+        for size in (416, 512, 640):
+            self.assertEqual(
+                target(dict(label="book", threshold=0.25, size=size))[-2], size
+            )
+        for size in ("416", [], 0, 416.0, 99999):
+            with self.assertRaises(ValueError):
+                target(dict(label="book", threshold=0.25, size=size))
 
     def test_scene_change(self):
         image = np.zeros((100, 100, 3), np.uint8)

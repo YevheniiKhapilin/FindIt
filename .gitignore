@@ -19,3 +19,4 @@ __pycache__/
 .env*
 *.p12
 *.pfx
+node_modules/

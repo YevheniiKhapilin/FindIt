@@ -43,14 +43,27 @@
           <span class="badge" id="badge"
             ><i data-icon="image"></i><span id="mode">Sample scene</span></span
           >
+          <button id="exitLive">Stop camera</button>
           <button id="expand" class="icon" aria-label="Expand view">
             <i data-icon="expand"></i>
           </button>
         </div>
         <div id="readout">
           <span id="status" role="status">Loading detector…</span>
-          <button id="choose" class="quiet">
-            <i data-icon="upload"></i>Open image
+          <span
+            id="fps"
+            title="Camera frames processed per second"
+            hidden
+          ></span>
+          <button class="quiet" id="freeze" hidden>Freeze frame</button>
+          <div id="samples" role="group" aria-label="Sample scenes"></div>
+          <button
+            id="choose"
+            class="quiet"
+            aria-label="Open image"
+            title="Open image"
+          >
+            <i data-icon="upload"></i><span>Open image</span>
           </button>
           <button id="restore" class="quiet" hidden>Sample scene</button>
           <input type="file" accept="image/*" id="still" hidden />
@@ -122,7 +135,17 @@
             <i data-icon="play"></i>Start camera
           </button>
         </div>
-        <div class="options">
+        <details class="options">
+          <summary>Search settings</summary>
+          <label class="row" for="speed"
+            >Camera mode
+            <select id="speed" aria-describedby="speedInfo">
+              <option value="416">Fast</option>
+              <option value="512" selected>Balanced</option>
+              <option value="640">Detail</option>
+            </select>
+          </label>
+          <p id="speedInfo">Use Fast for motion and Detail for small items.</p>
           <label class="row" for="confidence"
             >Minimum score <output id="pct">25%</output></label
           >
@@ -140,7 +163,7 @@
           <label class="row"
             >Play a sound when found<input type="checkbox" id="sound"
           /></label>
-        </div>
+        </details>
       </aside>
     </main>
     <footer>
@@ -164,12 +187,17 @@
         </p>
         <p>
           A green box appears after three matches in five frames. The percentage
-          is a detection score, not a guarantee. Scanning continues when the
-          object leaves.
+          shows detection strength. Similar objects can be mistaken for each
+          other. Scanning continues when the object leaves.
         </p>
         <p>
           For a small object, move closer and hold still. Try another name or
           add up to ten photos. Appearance checks can still confuse look-alikes.
+        </p>
+        <p>
+          In Search settings, choose Fast for motion or Detail for small items.
+          FPS counts processed frames. Freeze frame releases the camera so you
+          can search a still. Press Escape to leave the expanded view.
         </p>
         <p>
           Frames stay in memory on the connected computer. Stop the camera
@@ -178,8 +206,15 @@
       </div>
       <div id="cropText" hidden>
         <h2>Outline your item</h2>
-        <p>Drag across the photo to select your object.</p>
-        <canvas id="crop"></canvas
+        <p>
+          Drag to select your item. Use arrow keys to move the box or Shift and
+          arrows to resize it.
+        </p>
+        <canvas
+          id="crop"
+          tabindex="0"
+          aria-label="Crop selection. Arrow keys move. Shift and arrows resize."
+        ></canvas
         ><button id="save" class="primary">Use selection</button>
       </div>
       <div id="pairText" hidden>
