@@ -3,6 +3,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      rebuild:
+        type: boolean
+        description: Rebuild the text embeddings on Windows using the bundled encoder
+        default: false
 permissions:
   contents: read
 jobs:
@@ -14,6 +19,7 @@ jobs:
       - name: Verify the archive and run the bundled detector
         shell: pwsh
         env:
+          REBUILD: ${{ inputs.rebuild }}
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name || 'v0.1.0' }}
         run: |
@@ -24,6 +30,12 @@ jobs:
           $python = (Resolve-Path FindIt/runtime/python.exe).Path
           & $python -E -s -B -c "import tkinter as tk; tk.Tk().destroy()"
           if ($LASTEXITCODE) { throw 'Launcher toolkit failed' }
+          if ($env:REBUILD -eq 'true') {
+            Push-Location FindIt/app
+            & $python -E -s -B -m engine.verifier
+            if ($LASTEXITCODE) { throw 'Text encoder failed' }
+            Pop-Location
+          }
           & $python -E -s -B tests/inspect_samples.py FindIt/app
           $process = Start-Process $python -ArgumentList '-E -s -B FindIt/app/server.py' -RedirectStandardOutput boot.log -PassThru
           try {
@@ -39,3 +51,9 @@ jobs:
           } finally {
             if (!$process.HasExited) { $process.Kill() }
           }
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.rebuild
+        with:
+          name: windows-text-embeddings
+          path: FindIt/app/models/clip_vocab.npz
+          retention-days: 3
