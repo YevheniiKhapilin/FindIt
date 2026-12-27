@@ -3,51 +3,48 @@ on:
   workflow_dispatch:
     inputs:
       release_id:
-        description: Numeric ID of an empty draft release pointing at this commit
         required: true
         type: string
 permissions:
   contents: read
 jobs:
-  package:
-    if: github.ref == 'refs/heads/main'
-    runs-on: macos-15
-    timeout-minutes: 30
+  transfer:
+    if: github.ref == 'refs/heads/release/transfer-0.2.0' && inputs.release_id == '499993088'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v6
-      - run: bash scripts/build.sh
-      - name: Check signed Mac bundle and bundled models
-        run: |
-          codesign --verify --strict dist/FindIt.app
-          runtime="$PWD/dist/FindIt.app/Contents/Resources"
-          export YOLO_OFFLINE=true YOLO_AUTOINSTALL=false
-          "$runtime/runtime/bin/python3.12" -E -s -B "$runtime/app/server.py" > boot.log 2>&1 &
-          pid=$!
-          trap 'kill "$pid" || true' EXIT
-          for i in {1..120}; do
-            if grep -q '^FINDIT ' boot.log; then break; fi
-            sleep 1
-          done
-          url=$(awk '/^FINDIT /{print $2}' boot.log)
-          test -n "$url"
-          .build/python/cpython-3.12.16-macos-aarch64-none/bin/python3 tests/stream.py "$url"
-          (cd dist && shasum -a 256 -c SHA256SUMS)
-      - name: Upload verified archives to the draft
+      - name: Fetch changed blocks from the private draft
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_ID: ${{ inputs.release_id }}
         run: |
-          [[ "$RELEASE_ID" =~ ^[0-9]+$ ]]
-          path="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID"
-          gh api "$path" | jq -e --arg sha "$GITHUB_SHA" '.draft and .target_commitish == $sha and (.assets | length == 0)'
+          path="repos/$GITHUB_REPOSITORY/releases/499993088"
+          gh api "$path" > draft.json
+          jq -e '.draft and .target_commitish == "363b46793f90d51f0e1900187343a64dc8b10b61" and .tag_name == "v0.2.0"' draft.json
+          for name in FindIt-Mac.zip.patch.zip FindIt-Windows-CPU.zip.patch.zip; do
+            id=$(jq -er --arg name "$name" '.assets[]|select(.name==$name)|.id' draft.json)
+            gh api "repos/$GITHUB_REPOSITORY/releases/assets/$id" -H "Accept: application/octet-stream" > "$name"
+          done
+          gh release download v0.1.1 -D previous -p FindIt-Mac.zip -p FindIt-Windows-CPU.zip
+      - name: Verify identical archives
+        run: |
+          mkdir dist
+          python3 scripts/transfer.py
+          cp scripts/preview-checksums.txt dist/SHA256SUMS
+          (cd dist && sha256sum -c SHA256SUMS)
+      - name: Upload to the unpublished draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          path="repos/$GITHUB_REPOSITORY/releases/499993088"
+          gh api "$path" | jq -e '.draft'
           for file in dist/FindIt-Mac.zip dist/FindIt-Windows-CPU.zip dist/SHA256SUMS; do
             name=$(basename "$file")
-            digest="sha256:$(shasum -a 256 "$file" | cut -d" " -f1)"
+            digest="sha256:$(sha256sum "$file" | cut -d" " -f1)"
             curl --fail-with-body --silent --show-error \
               -H "Authorization: Bearer $GH_TOKEN" \
               -H "Content-Type: application/octet-stream" \
