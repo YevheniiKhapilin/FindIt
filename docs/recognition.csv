@@ -1,0 +1,2342 @@
+test,category_id,target,image_id,previous_predictions,current_predictions,previous_best_iou,current_best_iou
+category,1,aerosol can,252193,0,0,0,0
+category,2,air conditioner,36488,0,0,0,0
+category,3,airplane,242153,1,1,0.97931,0.97931
+category,4,alarm clock,461878,0,0,0,0
+category,5,alcohol,275120,0,0,0,0
+category,6,alligator,178874,0,0,0,0
+category,7,almond,428414,1,1,0.05323,0.05323
+category,8,ambulance,378747,1,1,0.84122,0.84122
+category,9,amplifier,405108,1,1,0.80305,0.80305
+category,10,anklet,327601,1,1,0.94959,0.94959
+category,11,antenna,540486,0,0,0,0
+category,12,apple,7934,1,1,0.98778,0.98778
+category,13,applesauce,120018,0,0,0,0
+category,15,apron,489305,1,1,0.96731,0.96731
+category,16,aquarium,437604,1,1,0.9855,0.9855
+category,18,armband,523151,1,1,0.90551,0.90551
+category,19,armchair,517832,1,1,0.98048,0.98048
+category,20,armoire,560332,0,0,0,0
+category,21,armor,4535,1,1,0.05243,0.05243
+category,22,artichoke,338988,0,0,0,0
+category,23,trash can,441432,0,0,0,0
+category,24,ashtray,66056,0,0,0,0
+category,25,asparagus,66737,0,0,0,0
+category,26,atomizer,439364,0,0,0,0
+category,27,avocado,30785,0,0,0,0
+category,28,award,420313,0,0,0,0
+category,29,awning,75621,1,1,0.97651,0.97651
+category,30,ax,153527,0,0,0,0
+category,32,baby buggy,298473,0,0,0,0
+category,33,basketball backboard,491823,1,1,0.14689,0.14689
+category,34,backpack,433110,1,1,0.92851,0.92851
+category,35,handbag,489467,0,0,0,0
+category,36,suitcase,304545,0,0,0,0
+category,37,bagel,157980,1,1,0.51937,0.51937
+category,41,ball,382030,0,0,0,0
+category,43,balloon,428,2,2,0.9879,0.9879
+category,44,bamboo,298738,0,0,0,0
+category,45,banana,119452,1,1,0.98233,0.98233
+category,47,bandage,377620,1,1,0.97339,0.97339
+category,48,bandanna,420313,0,0,0,0
+category,50,banner,19789,0,0,0,0
+category,51,barbell,428039,0,0,0,0
+category,53,barrel,188920,2,2,0.97561,0.97561
+category,54,barrette,347823,1,1,0.90389,0.90389
+category,55,barrow,317323,0,0,0,0
+category,56,baseball base,98190,1,1,0.93797,0.93797
+category,57,baseball,547637,1,1,0.97811,0.97811
+category,58,baseball bat,332219,0,0,0,0
+category,59,baseball cap,266517,0,0,0,0
+category,60,baseball glove,547637,2,2,0.98465,0.98465
+category,61,basket,234147,0,0,0,0
+category,62,basketball,134586,1,1,0.98619,0.98619
+category,63,bass horn,22487,0,0,0,0
+category,64,bat,106823,0,0,0,0
+category,65,bath mat,178378,0,0,0,0
+category,66,bath towel,62398,0,0,0,0
+category,67,bathrobe,254368,0,0,0,0
+category,68,bathtub,558073,0,0,0,0
+category,69,batter,529528,0,0,0,0
+category,70,battery,543992,0,0,0,0
+category,71,beachball,517656,0,0,0,0
+category,72,bead,367106,0,0,0,0
+category,73,bean curd,72485,3,3,0.967,0.967
+category,74,beanbag,533129,0,0,0,0
+category,75,beanie,138217,1,1,0.94078,0.94078
+category,76,bear,139892,1,1,0.9869,0.9869
+category,77,bed,498397,1,1,0.98532,0.98532
+category,79,bedspread,539562,0,0,0,0
+category,80,cow,412887,0,0,0,0
+category,81,beef,408182,1,1,0.50822,0.50822
+category,83,beer bottle,302716,1,1,0.95113,0.95113
+category,84,beer can,479617,0,0,0,0
+category,86,bell,217919,0,0,0,0
+category,87,bell pepper,571437,1,1,0.98963,0.98963
+category,88,belt,67315,0,0,0,0
+category,89,belt buckle,142357,0,0,0,0
+category,90,bench,452891,0,1,0,0.97967
+category,91,beret,238086,0,0,0,0
+category,92,bib,353237,0,0,0,0
+category,93,Bible,473219,1,1,0.1155,0.1155
+category,94,bicycle,109055,1,1,0.97153,0.97153
+category,95,visor,146162,1,1,0.85309,0.85309
+category,96,billboard,575164,0,0,0,0
+category,97,binder,543183,0,0,0,0
+category,98,binoculars,438500,0,0,0,0
+category,99,bird,536248,1,1,0.97704,0.97704
+category,100,birdfeeder,284279,1,1,0.70713,0.70713
+category,101,birdbath,304580,1,1,0.89479,0.89479
+category,102,birdcage,463618,1,1,0.96121,0.96121
+category,103,birdhouse,189045,0,0,0,0
+category,104,birthday cake,67431,1,1,0.95526,0.95526
+category,106,pirate flag,486034,1,1,0.10717,0.10717
+category,107,black sheep,93171,0,0,0,0
+category,108,blackberry,189446,0,0,0,0
+category,109,blackboard,17182,1,1,0.97034,0.97034
+category,110,blanket,403231,0,0,0,0
+category,111,blazer,244496,1,1,0.98098,0.98098
+category,112,blender,413120,0,0,0,0
+category,114,blinker,327819,0,0,0,0
+category,115,blouse,321866,0,0,0,0
+category,116,blueberry,257529,0,0,0,0
+category,117,gameboard,338104,0,0,0,0
+category,118,boat,29080,0,0,0,0
+category,120,bobbin,204721,1,1,0.95414,0.95414
+category,121,bobby pin,550338,0,0,0,0
+category,122,boiled egg,221872,1,1,0.9704,0.9704
+category,123,bolo tie,106344,0,0,0,0
+category,124,deadbolt,508669,0,0,0,0
+category,125,bolt,122766,0,0,0,0
+category,126,bonnet,484346,0,0,0,0
+category,127,book,115481,1,1,0.96352,0.96352
+category,128,bookcase,10136,1,1,0.91052,0.91052
+category,129,booklet,379842,1,1,0.9389,0.9389
+category,130,bookmark,105388,0,0,0,0
+category,131,boom microphone,232840,0,0,0,0
+category,132,boot,167874,0,0,0,0
+category,133,bottle,493991,0,1,0,0.97645
+category,134,bottle opener,501191,0,0,0,0
+category,135,bouquet,200231,0,1,0,0.7713
+category,136,bow,103746,0,0,0,0
+category,137,bow,982,0,0,0,0
+category,138,bow-tie,171103,0,0,0,0
+category,139,bowl,294080,0,1,0,0.98714
+category,141,bowler hat,55184,1,1,0.97659,0.97659
+category,142,bowling ball,135410,0,0,0,0
+category,143,box,490509,0,1,0,0.99037
+category,145,suspenders,223198,0,0,0,0
+category,146,bracelet,6771,0,0,0,0
+category,147,brass plaque,384794,0,0,0,0
+category,148,brassiere,346806,1,1,0.89503,0.89503
+category,149,bread-bin,17409,0,0,0,0
+category,150,bread,513136,0,0,0,0
+category,152,bridal gown,24305,1,1,0.74873,0.74873
+category,153,briefcase,488033,1,1,0.72366,0.72366
+category,154,broccoli,541456,1,1,0.97465,0.97465
+category,155,broach,123633,0,0,0,0
+category,156,broom,356349,1,1,0.89094,0.89094
+category,157,brownie,216510,0,0,0,0
+category,158,brussels sprouts,227960,2,2,0.97274,0.97274
+category,159,bubble gum,170877,0,0,0,0
+category,160,bucket,481609,0,0,0,0
+category,161,horse buggy,227898,0,0,0,0
+category,162,horned cow,569849,1,1,0.98351,0.98351
+category,164,bulldozer,471136,0,0,0,0
+category,165,bullet train,534639,0,0,0,0
+category,166,bulletin board,514241,0,0,0,0
+category,167,bulletproof vest,103873,2,2,0.94475,0.94475
+category,168,bullhorn,117300,1,1,0.96314,0.96314
+category,169,bun,93353,0,0,0,0
+category,170,bunk bed,393569,1,1,0.9907,0.9907
+category,171,buoy,56562,0,0,0,0
+category,172,burrito,449190,1,1,0.66023,0.66023
+category,173,bus,319534,1,1,0.9896,0.9896
+category,174,business card,432686,0,0,0,0
+category,175,butter,165299,0,0,0,0
+category,176,butterfly,191761,1,1,0.50707,0.50707
+category,177,button,236068,0,0,0,0
+category,178,cab,115400,0,0,0,0
+category,180,cabin car,434279,0,0,0,0
+category,181,cabinet,370818,1,1,0.13604,0.13604
+category,183,cake,131379,0,0,0,0
+category,184,calculator,561366,0,0,0,0
+category,185,calendar,387748,0,0,0,0
+category,186,calf,120007,0,0,0,0
+category,187,camcorder,56344,0,0,0,0
+category,188,camel,375043,0,0,0,0
+category,189,camera,329542,0,0,0,0
+category,190,camera lens,449770,0,0,0,0
+category,191,camper,515682,1,1,0.92818,0.92818
+category,192,can,399353,0,0,0,0
+category,193,can opener,488303,0,0,0,0
+category,194,candle,121249,0,0,0,0
+category,195,candle holder,184791,0,0,0,0
+category,196,candy bar,505493,0,0,0,0
+category,197,candy cane,117525,0,0,0,0
+category,198,walking cane,488033,0,0,0,0
+category,199,canister,156042,0,0,0,0
+category,200,canoe,385877,1,1,0.76755,0.76755
+category,201,cantaloup,553586,1,1,0.19951,0.19951
+category,203,cap,542475,0,0,0,0
+category,204,bottle cap,173091,0,0,0,0
+category,205,cape,529179,0,0,0,0
+category,206,cappuccino,272694,1,1,0.9884,0.9884
+category,207,car,107087,0,0,0,0
+category,208,railcar,517910,1,1,0.93186,0.93186
+category,209,elevator car,123053,0,0,0,0
+category,211,identity card,339355,0,0,0,0
+category,212,card,407825,0,0,0,0
+category,213,cardigan,355480,0,0,0,0
+category,214,cargo ship,437970,0,0,0,0
+category,216,horse carriage,96420,1,1,0.33123,0.33123
+category,217,carrot,196009,2,2,0.98702,0.98702
+category,218,tote bag,284042,0,0,0,0
+category,219,cart,454452,0,1,0,0.6307
+category,220,carton,477273,0,0,0,0
+category,221,cash register,150646,0,0,0,0
+category,222,casserole,249536,1,1,0.93852,0.93852
+category,223,cassette,168061,0,0,0,0
+category,224,cast,377620,3,3,0.97812,0.97812
+category,225,cat,429476,1,1,0.98266,0.98266
+category,226,cauliflower,389731,1,1,0.95982,0.95982
+category,227,cayenne,43581,0,0,0,0
+category,228,CD player,368663,0,0,0,0
+category,229,celery,365517,0,0,0,0
+category,230,cellular telephone,231099,1,1,0.97858,0.97858
+category,232,chair,82180,0,0,0,0
+category,235,chandelier,529568,2,2,0.9904,0.9904
+category,236,chap,183675,0,0,0,0
+category,238,checkerboard,344621,0,0,0,0
+category,239,cherry,476321,1,1,0.77013,0.77013
+category,240,chessboard,190753,0,0,0,0
+category,241,chicken,104119,1,1,0.93174,0.93174
+category,242,chickpea,567390,0,0,0,0
+category,243,chili,173833,0,0,0,0
+category,246,crisp,248018,1,1,0.98226,0.98226
+category,248,chocolate bar,312406,0,0,0,0
+category,249,chocolate cake,488522,1,1,0.55482,0.55482
+category,251,chocolate mousse,157345,0,0,0,0
+category,252,choker,16905,0,0,0,0
+category,253,chopping board,213881,0,0,0,0
+category,254,chopstick,91654,0,0,0,0
+category,255,Christmas tree,466567,1,1,0.10222,0.10222
+category,256,slide,389197,0,0,0,0
+category,259,cigarette,503478,0,0,0,0
+category,260,cigarette case,359220,0,0,0,0
+category,261,cistern,372560,0,0,0,0
+category,263,clasp,339355,0,0,0,0
+category,264,cleansing agent,32817,0,0,0,0
+category,266,clementine,446117,1,1,0.98376,0.98376
+category,267,clip,503935,1,1,0.93035,0.93035
+category,268,clipboard,415727,0,0,0,0
+category,271,clock,326925,0,0,0,0
+category,272,clock tower,417055,0,0,0,0
+category,273,clothes hamper,466007,1,1,0.96828,0.96828
+category,274,clothespin,3737,0,0,0,0
+category,276,coaster,125603,0,0,0,0
+category,277,coat,528705,0,0,0,0
+category,278,coat hanger,37326,1,1,0.44065,0.44065
+category,279,coatrack,384527,0,0,0,0
+category,280,cock,6914,2,2,0.96746,0.96746
+category,282,cocoa,461488,1,1,0.92226,0.92226
+category,283,coconut,461172,0,0,0,0
+category,284,coffee maker,478922,1,1,0.40694,0.40694
+category,285,coffee table,306030,0,0,0,0
+category,286,coffeepot,176945,0,0,0,0
+category,288,coin,370999,1,2,0.92488,0.92488
+category,289,colander,492810,1,1,0.95162,0.95162
+category,290,coleslaw,110431,2,2,0.9219,0.9219
+category,291,coloring material,69884,0,0,0,0
+category,293,pacifier,317365,0,0,0,0
+category,294,comic book,520077,0,0,0,0
+category,295,compass,202070,0,0,0,0
+category,296,computer keyboard,406366,0,0,0,0
+category,297,condiment,485506,1,1,0.95912,0.95912
+category,298,cone,439423,3,3,0.97828,0.97828
+category,299,control,402765,1,1,0.99454,0.99454
+category,303,cookie,430925,0,0,0,0
+category,305,cooler,554838,0,0,0,0
+category,306,cork,355325,0,0,0,0
+category,307,corkboard,454203,0,0,0,0
+category,308,corkscrew,340259,0,0,0,0
+category,309,edible corn,573479,1,1,0.96869,0.96869
+category,310,cornbread,57551,2,2,0.75113,0.75113
+category,311,cornet,453549,0,0,0,0
+category,312,cornice,149079,0,0,0,0
+category,314,corset,491017,1,1,0.92311,0.92311
+category,315,costume,285353,0,0,0,0
+category,316,cougar,285588,0,0,0,0
+category,317,coverall,193047,0,0,0,0
+category,318,cowbell,82933,0,0,0,0
+category,319,cowboy hat,84324,1,1,0.98449,0.98449
+category,320,crab,21036,0,0,0,0
+category,322,cracker,522156,0,0,0,0
+category,323,crape,344875,3,3,0.98193,0.98193
+category,324,crate,405662,0,0,0,0
+category,325,crayon,80932,0,0,0,0
+category,326,cream pitcher,47873,0,0,0,0
+category,327,crescent roll,426146,1,1,0.57058,0.57058
+category,328,crib,239757,0,0,0,0
+category,329,crock pot,73326,0,1,0,0.95996
+category,330,crossbar,49402,0,0,0,0
+category,331,crouton,251262,0,0,0,0
+category,332,crow,73461,1,1,0.97715,0.97715
+category,334,crown,370900,1,1,0.94299,0.94299
+category,335,crucifix,4535,0,0,0,0
+category,336,cruise ship,464130,0,0,0,0
+category,337,police cruiser,20629,0,0,0,0
+category,338,crumb,102469,0,0,0,0
+category,339,crutch,535898,0,1,0,0.80751
+category,340,cub,475465,0,0,0,0
+category,341,cube,289152,2,2,0.97038,0.97038
+category,342,cucumber,525432,1,0,0.97995,0
+category,343,cufflink,307292,0,0,0,0
+category,344,cup,357700,0,0,0,0
+category,345,trophy cup,349725,4,4,0.97649,0.97649
+category,346,cupboard,284155,0,0,0,0
+category,347,cupcake,251344,3,3,0.93376,0.93376
+category,348,hair curler,539041,0,0,0,0
+category,349,curling iron,234161,0,0,0,0
+category,350,curtain,479467,1,1,0.97352,0.97352
+category,351,cushion,89430,0,0,0,0
+category,352,cylinder,511204,0,0,0,0
+category,356,dartboard,186412,1,1,0.92933,0.92933
+category,357,date,371280,0,0,0,0
+category,358,deck chair,135772,2,2,0.98825,0.98825
+category,359,deer,253742,0,0,0,0
+category,360,dental floss,473500,0,0,0,0
+category,361,desk,409630,0,0,0,0
+category,362,detergent,443969,0,0,0,0
+category,363,diaper,566704,0,0,0,0
+category,364,diary,222075,0,0,0,0
+category,365,die,338104,1,1,0.98087,0.98087
+category,366,dinghy,67802,2,2,0.99042,0.99042
+category,367,dining table,88040,1,1,0.92183,0.92183
+category,368,tux,239347,0,0,0,0
+category,369,dish,307263,0,0,0,0
+category,370,dish antenna,395364,0,0,0,0
+category,372,dishtowel,466125,0,0,0,0
+category,373,dishwasher,26445,0,0,0,0
+category,375,dispenser,243495,1,1,0.9291,0.9291
+category,377,Dixie cup,257615,2,2,0.79486,0.79486
+category,378,dog,498286,1,1,0.98374,0.98374
+category,379,dog collar,36345,0,0,0,0
+category,380,doll,499130,1,1,0.3505,0.3505
+category,381,dollar,152482,0,0,0,0
+category,383,dolphin,190307,0,0,0,0
+category,384,domestic ass,108871,0,0,0,0
+category,385,doorknob,170116,0,0,0,0
+category,386,doormat,401292,0,0,0,0
+category,387,donut,205338,1,1,0.98064,0.98064
+category,389,dragonfly,132317,1,1,0.97106,0.97106
+category,390,drawer,365819,0,0,0,0
+category,391,underdrawers,72704,0,0,0,0
+category,392,dress,357975,0,0,0,0
+category,393,dress hat,89839,1,1,0.98073,0.98073
+category,394,dress suit,113890,0,0,0,0
+category,395,dresser,293723,0,0,0,0
+category,396,drill,170513,0,0,0,0
+category,398,dropper,222075,0,0,0,0
+category,399,drum,302715,1,1,0.95149,0.95149
+category,400,drumstick,543992,0,0,0,0
+category,401,duck,361484,1,1,0.95821,0.95821
+category,403,duct tape,548672,0,0,0,0
+category,404,duffel bag,84324,0,0,0,0
+category,405,dumbbell,420515,0,0,0,0
+category,406,dumpster,220310,1,1,0.96645,0.96645
+category,407,dustpan,30357,0,0,0,0
+category,408,eagle,191014,1,1,0.9782,0.9782
+category,409,earphone,163692,1,1,0.006,0.006
+category,410,earplug,514241,0,0,0,0
+category,411,earring,473237,0,0,0,0
+category,412,easel,545826,0,0,0,0
+category,413,eclair,255824,1,1,0.96679,0.96679
+category,415,egg,307980,1,1,0.17356,0.17356
+category,416,egg roll,466035,1,1,0.84519,0.84519
+category,417,egg yolk,357903,1,2,0.38032,0.48598
+category,418,eggbeater,138284,0,0,0,0
+category,419,eggplant,95097,0,0,0,0
+category,421,refrigerator,298698,0,0,0,0
+category,422,elephant,92905,0,0,0,0
+category,423,elk,75760,1,1,0.92591,0.92591
+category,424,envelope,1674,2,2,0.15535,0.15535
+category,425,eraser,402199,0,0,0,0
+category,427,eyepatch,78517,0,0,0,0
+category,428,falcon,440529,2,2,0.91417,0.91417
+category,429,fan,424220,1,1,0.85949,0.85949
+category,430,faucet,38213,1,1,0.97795,0.97795
+category,432,ferret,106835,0,0,0,0
+category,433,Ferris wheel,332502,0,0,0,0
+category,434,ferry,4555,1,1,0.94439,0.94439
+category,435,fig,505111,0,0,0,0
+category,436,fighter jet,464706,0,0,0,0
+category,437,figurine,565962,1,1,0.96591,0.96591
+category,438,file cabinet,36450,1,1,0.97939,0.97939
+category,440,fire alarm,329030,0,0,0,0
+category,441,fire engine,369576,1,1,0.98395,0.98395
+category,442,fire extinguisher,345844,0,0,0,0
+category,443,fire hose,251591,0,0,0,0
+category,444,fireplace,406557,1,1,0.9634,0.9634
+category,445,fireplug,376811,1,1,0.76486,0.76486
+category,447,fish,2964,0,0,0,0
+category,448,fish,326903,0,0,0,0
+category,449,fishbowl,301421,1,1,0.90184,0.90184
+category,450,fishing rod,133295,0,0,0,0
+category,451,flag,344268,0,0,0,0
+category,452,flagpole,507037,0,0,0,0
+category,453,flamingo,427965,0,0,0,0
+category,454,flannel,298276,0,0,0,0
+category,455,flap,220213,0,0,0,0
+category,456,flash,128002,0,0,0,0
+category,457,flashlight,163951,0,0,0,0
+category,459,flip-flop,511854,0,0,0,0
+category,460,flipper,121827,0,1,0,0.85496
+category,461,flower arrangement,578922,1,1,0.9021,0.9021
+category,462,flute glass,242789,0,0,0,0
+category,463,foal,30843,1,1,0.43271,0.43271
+category,464,folding chair,430101,0,0,0,0
+category,465,food processor,430711,0,0,0,0
+category,466,football,21983,1,1,0.841,0.841
+category,468,footstool,427965,2,2,0.98308,0.98308
+category,469,fork,563730,0,0,0,0
+category,470,forklift,545753,1,1,0.91299,0.91299
+category,471,freight car,537139,3,3,0.97959,0.97959
+category,472,French toast,326056,3,3,0.96917,0.96917
+category,473,freshener,76588,0,0,0,0
+category,474,frisbee,203107,1,1,0.82284,0.82284
+category,475,frog,61217,0,0,0,0
+category,476,fruit juice,122962,0,0,0,0
+category,477,frying pan,96070,0,0,0,0
+category,479,funnel,102707,0,0,0,0
+category,480,futon,345782,0,0,0,0
+category,482,garbage,279024,0,0,0,0
+category,483,garbage truck,161251,1,1,0.94222,0.94222
+category,484,garden hose,270211,0,0,0,0
+category,485,gargle,321866,0,0,0,0
+category,486,gargoyle,388854,0,0,0,0
+category,487,garlic,56486,0,0,0,0
+category,488,gasmask,16084,1,1,0.83819,0.83819
+category,489,gazelle,572028,5,5,0.9367,0.9367
+category,490,gelatin,256518,0,0,0,0
+category,493,giant panda,517851,1,1,0.94543,0.94543
+category,494,gift wrap,432547,1,1,0.75795,0.75795
+category,495,ginger,325545,0,0,0,0
+category,496,giraffe,73916,1,1,0.99457,0.99457
+category,497,cincture,11051,0,0,0,0
+category,498,glass,365431,2,2,0.95793,0.95793
+category,499,globe,560431,0,0,0,0
+category,500,glove,440529,1,1,0.97699,0.97699
+category,501,goat,121762,0,0,0,0
+category,502,goggles,48564,0,0,0,0
+category,504,golf club,182637,0,0,0,0
+category,505,golfcart,497878,1,1,0.62289,0.62289
+category,506,gondola,219472,0,0,0,0
+category,507,goose,436551,2,2,0.96861,0.96861
+category,509,gourd,11172,0,0,0,0
+category,510,grape,6614,1,1,0.10859,0.10859
+category,511,grater,468095,1,1,0.9592,0.9592
+category,512,gravestone,118838,1,1,0.97181,0.97181
+category,513,gravy boat,535934,0,0,0,0
+category,514,green bean,354261,0,0,0,0
+category,515,green onion,203095,0,0,0,0
+category,516,griddle,120044,1,1,0.94655,0.94655
+category,517,grill,286348,1,1,0.93241,0.93241
+category,519,grizzly,295197,1,1,0.92747,0.92747
+category,520,grocery bag,142324,1,1,0.928,0.928
+category,521,guitar,448236,0,0,0,0
+category,522,gull,404568,1,1,0.96361,0.96361
+category,523,gun,238212,0,0,0,0
+category,524,hairbrush,408576,0,0,0,0
+category,525,hairnet,406518,0,0,0,0
+category,526,hairpin,64574,0,0,0,0
+category,528,ham,518773,0,0,0,0
+category,529,hamburger,61562,1,1,0.93131,0.93131
+category,530,hammer,510150,0,0,0,0
+category,531,hammock,78372,0,0,0,0
+category,532,hamper,44039,0,0,0,0
+category,534,hair dryer,315219,0,0,0,0
+category,535,hand glass,578492,1,1,0.89116,0.89116
+category,536,hand towel,7796,0,0,0,0
+category,537,handcart,417249,0,0,0,0
+category,538,handcuff,241963,0,0,0,0
+category,539,handkerchief,131444,0,0,0,0
+category,540,handle,245642,0,0,0,0
+category,541,handsaw,177817,0,0,0,0
+category,543,harmonium,72549,0,0,0,0
+category,544,hat,181815,0,0,0,0
+category,546,veil,473219,0,0,0,0
+category,547,headband,110087,1,1,0.97114,0.97114
+category,548,headboard,466305,0,0,0,0
+category,549,headlight,555687,0,0,0,0
+category,550,headscarf,527711,0,0,0,0
+category,551,headset,507575,0,0,0,0
+category,552,headstall,528713,0,0,0,0
+category,553,heart,276218,0,0,0,0
+category,554,heater,535226,0,0,0,0
+category,555,helicopter,150181,0,0,0,0
+category,556,helmet,339738,0,0,0,0
+category,557,heron,438269,1,1,0.70042,0.70042
+category,558,highchair,545673,1,1,0.52844,0.52844
+category,559,hinge,480464,0,0,0,0
+category,560,hippopotamus,276015,0,0,0,0
+category,561,hockey stick,328030,0,0,0,0
+category,562,hog,127135,0,0,0,0
+category,563,home plate,259690,1,1,0.92099,0.92099
+category,564,honey,236914,1,1,0.98559,0.98559
+category,565,fume hood,378276,2,2,0.93564,0.93564
+category,566,hook,342478,0,0,0,0
+category,569,horse,252048,1,1,0.9689,0.9689
+category,570,hose,378867,0,0,0,0
+category,572,hotplate,397104,3,3,0.91145,0.91145
+category,573,hot sauce,206027,0,0,0,0
+category,576,hummingbird,255974,1,1,0.95997,0.95997
+category,578,polar bear,525834,0,0,0,0
+category,579,icecream,480676,1,1,0.90557,0.90557
+category,580,popsicle,580304,0,0,0,0
+category,581,ice maker,77858,0,0,0,0
+category,584,igniter,507992,1,1,0.0,0.0
+category,586,iPod,409027,1,1,0.85728,0.85728
+category,587,iron,106100,0,0,0,0
+category,588,ironing board,526892,0,0,0,0
+category,589,jacket,64531,0,0,0,0
+category,590,jam,326056,0,1,0,0.0
+category,591,jar,373036,1,1,0.9725,0.9725
+category,592,jean,344814,0,0,0,0
+category,593,jeep,565391,0,0,0,0
+category,595,jersey,196748,0,0,0,0
+category,596,jet plane,179085,0,0,0,0
+category,598,jewelry,564091,1,1,0.07063,0.07063
+category,599,joystick,570179,1,1,0.77251,0.77251
+category,600,jumpsuit,352760,0,0,0,0
+category,601,kayak,490084,1,1,0.1833,0.1833
+category,602,keg,150638,0,0,0,0
+category,603,kennel,485489,0,0,0,0
+category,604,kettle,104395,0,0,0,0
+category,605,key,339355,0,0,0,0
+category,608,kimono,484504,0,0,0,0
+category,609,kitchen sink,239627,0,0,0,0
+category,610,kitchen table,298396,1,1,0.91183,0.91183
+category,611,kite,56521,1,1,0.97654,0.97654
+category,612,kitten,26733,1,1,0.9696,0.9696
+category,613,kiwi fruit,114807,1,1,0.98519,0.98519
+category,614,knee pad,472282,0,0,0,0
+category,615,knife,121249,0,0,0,0
+category,617,knob,562989,0,0,0,0
+category,618,knocker,479808,0,0,0,0
+category,619,koala,266880,0,0,0,0
+category,620,lab coat,289229,0,0,0,0
+category,621,ladder,269445,0,0,0,0
+category,622,ladle,527822,1,1,0.0033,0.0033
+category,623,ladybug,247068,1,1,0.74294,0.74294
+category,624,lamb,363499,3,3,0.98729,0.98729
+category,625,lamb-chop,67832,1,1,0.41178,0.41178
+category,626,lamp,211905,1,1,0.0,0.0
+category,627,lamppost,430871,0,0,0,0
+category,628,lampshade,528470,0,0,0,0
+category,629,lantern,302094,1,1,0.4227,0.4227
+category,630,lanyard,134807,0,0,0,0
+category,631,laptop computer,188648,1,1,0.95536,0.95536
+category,632,lasagna,433446,1,1,0.90052,0.90052
+category,633,latch,425945,0,0,0,0
+category,634,lawn mower,281217,0,0,0,0
+category,635,leather,1006,0,0,0,0
+category,636,legging,261787,0,0,0,0
+category,637,Lego,93965,0,0,0,0
+category,638,legume,267770,0,0,0,0
+category,639,lemon,127623,1,1,0.96892,0.96892
+category,641,lettuce,352478,0,0,0,0
+category,642,license plate,174357,1,1,0.98488,0.98488
+category,643,life buoy,303908,1,1,0.8617,0.8617
+category,644,life jacket,67331,0,0,0,0
+category,645,lightbulb,281028,0,0,0,0
+category,647,lime,347370,1,1,0.19213,0.19213
+category,648,limousine,22154,0,0,0,0
+category,649,lion,35361,0,0,0,0
+category,650,lip balm,222075,0,1,0,0.90616
+category,651,liquor,180751,3,3,0.93677,0.93677
+category,652,lizard,578236,1,1,0.97267,0.97267
+category,653,log,550099,0,0,0,0
+category,654,lollipop,285562,0,0,0,0
+category,655,speaker,416256,0,0,0,0
+category,656,loveseat,279122,2,2,0.95891,0.95891
+category,657,machine gun,482954,0,0,0,0
+category,658,magazine,66706,0,0,0,0
+category,659,magnet,432686,0,0,0,0
+category,660,mail slot,337222,0,0,0,0
+category,661,mailbox,496722,2,2,0.96061,0.96061
+category,663,mallet,570169,0,0,0,0
+category,666,mandarin orange,119452,0,0,0,0
+category,667,manger,1224,0,0,0,0
+category,668,manhole,190885,0,0,0,0
+category,669,map,338104,0,0,0,0
+category,670,marker,281564,0,0,0,0
+category,671,martini,21167,1,1,0.92523,0.92523
+category,673,mashed potato,192891,1,1,0.98912,0.98912
+category,675,mask,530383,1,1,0.91884,0.91884
+category,676,mast,298468,0,0,0,0
+category,677,mat,295134,0,0,0,0
+category,678,matchbox,544329,0,0,0,0
+category,679,mattress,430286,0,0,0,0
+category,680,measuring cup,446266,0,0,0,0
+category,681,measuring stick,543814,0,0,0,0
+category,682,meatball,9,0,0,0,0
+category,683,medicine,147415,0,0,0,0
+category,684,melon,418155,0,0,0,0
+category,685,microphone,120566,0,0,0,0
+category,686,microscope,211905,1,1,0.97906,0.97906
+category,687,microwave oven,199681,0,0,0,0
+category,688,milestone,32054,1,1,0.93987,0.93987
+category,689,milk,558690,0,0,0,0
+category,691,milkshake,303429,0,0,0,0
+category,692,minivan,196759,1,1,0.98717,0.98717
+category,693,mint candy,222075,0,0,0,0
+category,694,mirror,144269,0,0,0,0
+category,695,mitten,118299,0,0,0,0
+category,696,mixer,2964,0,0,0,0
+category,697,money,282900,0,0,0,0
+category,698,monitor,443649,0,0,0,0
+category,699,monkey,136111,1,1,0.83713,0.83713
+category,700,motor,180350,0,0,0,0
+category,701,motor scooter,555687,1,1,0.96556,0.96556
+category,703,motorcycle,210052,1,1,0.97406,0.97406
+category,704,mound,548802,1,1,0.97929,0.97929
+category,705,mouse,61025,1,1,0.95363,0.95363
+category,706,mousepad,485044,1,1,0.94759,0.94759
+category,707,muffin,173211,0,0,0,0
+category,708,mug,521601,0,0,0,0
+category,709,mushroom,339634,0,0,0,0
+category,711,musical instrument,472376,0,0,0,0
+category,713,napkin,316482,0,0,0,0
+category,715,necklace,75393,0,0,0,0
+category,716,necktie,165550,1,1,0.99124,0.99124
+category,717,needle,244582,0,0,0,0
+category,718,nest,152823,0,0,0,0
+category,719,newspaper,134542,0,0,0,0
+category,720,newsstand,213932,0,0,0,0
+category,721,nightshirt,116861,0,0,0,0
+category,722,nosebag,378293,0,0,0,0
+category,723,noseband,245326,0,0,0,0
+category,724,notebook,176446,1,1,0.9496,0.9496
+category,725,notepad,546826,0,0,0,0
+category,726,nut,539390,0,0,0,0
+category,728,oar,228320,0,0,0,0
+category,731,oil lamp,16958,0,0,0,0
+category,732,olive oil,92660,1,1,0.97348,0.97348
+category,733,omelet,63848,1,1,0.96675,0.96675
+category,734,onion,569436,0,0,0,0
+category,735,orange,185599,4,4,0.9862,0.9862
+category,736,orange juice,318114,0,0,0,0
+category,737,ostrich,522871,0,0,0,0
+category,738,ottoman,348046,0,1,0,0.92589
+category,739,oven,211526,1,1,0.98684,0.98684
+category,740,overalls,293891,0,0,0,0
+category,741,owl,304580,1,1,0.95581,0.95581
+category,742,packet,383620,0,1,0,0.95802
+category,744,pad,417854,0,0,0,0
+category,745,paddle,490084,1,1,0.68485,0.68485
+category,746,padlock,453626,0,0,0,0
+category,747,paintbrush,233539,0,0,0,0
+category,748,painting,320503,0,0,0,0
+category,749,pajamas,272666,0,0,0,0
+category,750,palette,244215,0,0,0,0
+category,751,pan,266562,0,0,0,0
+category,752,pan,447363,0,0,0,0
+category,753,pancake,550414,1,1,0.88098,0.88098
+category,754,pantyhose,563882,0,0,0,0
+category,755,papaya,491018,1,1,0.96873,0.96873
+category,756,paper plate,106823,1,1,0.99321,0.99321
+category,757,paper towel,126719,0,0,0,0
+category,758,paperback book,389315,2,2,0.94799,0.94799
+category,759,paperweight,209041,1,1,0.91734,0.91734
+category,760,parachute,357238,1,1,0.96933,0.96933
+category,761,parakeet,503951,2,2,0.97276,0.97276
+category,762,parasail,7784,1,1,0.98564,0.98564
+category,763,parasol,421825,1,1,0.65798,0.65798
+category,764,parchment,233539,0,0,0,0
+category,765,parka,173772,0,0,0,0
+category,766,parking meter,223650,2,2,0.52852,0.52852
+category,767,parrot,69805,0,0,0,0
+category,768,passenger car,30418,0,0,0,0
+category,770,passport,366683,1,1,0.96388,0.96388
+category,771,pastry,205338,0,0,0,0
+category,773,pea,140664,0,0,0,0
+category,774,peach,106266,0,0,0,0
+category,775,peanut butter,430160,1,1,0.49797,0.49797
+category,776,pear,548506,2,2,0.61683,0.61683
+category,777,peeler,7991,0,0,0,0
+category,780,pelican,95123,1,1,0.965,0.965
+category,781,pen,76731,0,0,0,0
+category,782,pencil,227453,0,0,0,0
+category,783,pencil box,93288,1,1,0.92656,0.92656
+category,784,pencil sharpener,287285,0,0,0,0
+category,785,pendulum,185265,0,0,0,0
+category,786,penguin,390201,0,0,0,0
+category,787,pennant,30418,0,0,0,0
+category,788,penny,422705,0,0,0,0
+category,789,pepper,120853,0,0,0,0
+category,790,pepper mill,422998,0,0,0,0
+category,791,perfume,578922,0,0,0,0
+category,793,person,333983,0,0,0,0
+category,794,pet,353594,0,0,0,0
+category,795,pew,162557,0,0,0,0
+category,796,phonebook,146439,1,1,0.92427,0.92427
+category,797,phonograph record,168061,1,1,0.22927,0.22927
+category,798,piano,89045,0,0,0,0
+category,799,pickle,85098,2,2,0.95323,0.95323
+category,800,pickup truck,154259,1,1,0.98427,0.98427
+category,801,pie,154213,0,0,0,0
+category,802,pigeon,123585,4,4,0.94817,0.94817
+category,803,piggy bank,556193,0,0,0,0
+category,804,pillow,477439,0,1,0,0.9793
+category,805,pin,263288,0,0,0,0
+category,806,pineapple,281924,0,0,0,0
+category,807,pinecone,175443,0,0,0,0
+category,810,tobacco pipe,342128,0,0,0,0
+category,811,pipe,154339,0,0,0,0
+category,812,pistol,86216,0,0,0,0
+category,813,pita,154107,1,1,0.58725,0.58725
+category,814,pitcher,300138,0,0,0,0
+category,816,pizza,340015,1,1,0.99703,0.99703
+category,817,place mat,129113,0,0,0,0
+category,818,plate,93506,1,1,0.98797,0.98797
+category,819,platter,369757,0,0,0,0
+category,820,playpen,419653,0,0,0,0
+category,821,pliers,528119,0,0,0,0
+category,822,plow,132408,0,0,0,0
+category,825,pocketknife,233539,0,0,0,0
+category,826,poker,526737,0,0,0,0
+category,827,pole,216963,0,0,0,0
+category,828,polo shirt,24567,0,0,0,0
+category,829,poncho,213922,0,0,0,0
+category,830,pony,350051,1,1,0.98233,0.98233
+category,831,pool table,302536,0,0,0,0
+category,832,pop,399353,1,1,0.98293,0.98293
+category,833,postbox,38301,0,0,0,0
+category,835,poster,457078,0,0,0,0
+category,836,pot,393838,0,0,0,0
+category,837,flowerpot,432570,2,2,0.94926,0.94926
+category,838,potato,347335,0,0,0,0
+category,839,potholder,249536,0,0,0,0
+category,840,pottery,531406,0,0,0,0
+category,841,pouch,58658,0,0,0,0
+category,842,power shovel,20182,1,1,0.53943,0.53943
+category,843,prawn,433285,1,1,0.93913,0.93913
+category,844,pretzel,188723,0,0,0,0
+category,845,printer,284282,1,1,0.75995,0.75995
+category,846,projectile,335323,0,0,0,0
+category,847,projector,574697,0,0,0,0
+category,848,propeller,131427,0,0,0,0
+category,852,puffin,496578,2,2,0.93226,0.93226
+category,854,pumpkin,51326,3,3,0.96764,0.96764
+category,857,puppy,181969,0,0,0,0
+category,859,quiche,535993,0,0,0,0
+category,860,quilt,293276,0,0,0,0
+category,861,rabbit,261202,0,0,0,0
+category,863,racket,96427,1,1,0.66471,0.66471
+category,865,radiator,494486,1,1,0.94444,0.94444
+category,866,radio receiver,167955,1,1,0.98755,0.98755
+category,867,radish,384523,3,3,0.97623,0.97623
+category,868,raft,522146,0,0,0,0
+category,870,raincoat,443681,0,0,0,0
+category,871,ram,197461,1,1,0.97373,0.97373
+category,872,raspberry,257529,3,3,0.95289,0.95289
+category,873,rat,274529,0,0,0,0
+category,874,razorblade,254100,0,0,0,0
+category,875,reamer,386092,0,0,0,0
+category,876,rearview mirror,151962,1,1,0.98117,0.98117
+category,877,receipt,19579,0,0,0,0
+category,878,recliner,441205,2,2,0.95994,0.95994
+category,879,record player,168061,1,1,0.71333,0.71333
+category,880,reflector,446409,0,0,0,0
+category,881,remote control,6422,1,1,0.77748,0.77748
+category,882,rhinoceros,225213,1,1,0.99057,0.99057
+category,885,ring,134586,0,0,0,0
+category,886,river boat,294635,0,0,0,0
+category,887,road map,123053,0,0,0,0
+category,888,robe,76970,0,0,0,0
+category,889,rocking chair,540928,0,0,0,0
+category,891,roller skate,18519,0,0,0,0
+category,892,Rollerblade,121929,4,4,0.08925,0.08925
+category,893,rolling pin,244461,0,0,0,0
+category,895,router,32610,0,0,0,0
+category,896,rubber band,307683,0,0,0,0
+category,897,runner,415151,0,0,0,0
+category,898,plastic bag,2587,0,0,0,0
+category,899,saddle,45070,1,1,0.65679,0.65679
+category,900,saddle blanket,446898,1,1,0.85974,0.85974
+category,901,saddlebag,472160,1,1,0.76218,0.76218
+category,903,sail,514529,0,0,0,0
+category,904,salad,255912,2,2,0.95169,0.95169
+category,906,salami,16188,0,0,0,0
+category,907,salmon,280678,2,2,0.949,0.949
+category,908,salmon,72628,1,1,0.9879,0.9879
+category,909,salsa,562197,1,1,0.93397,0.93397
+category,910,saltshaker,294353,1,1,0.91485,0.91485
+category,911,sandal,534252,2,2,0.75908,0.75908
+category,912,sandwich,518773,1,1,0.99936,0.99936
+category,913,satchel,370486,0,0,0,0
+category,914,saucepan,143510,0,0,0,0
+category,915,saucer,471634,1,1,0.94865,0.94865
+category,916,sausage,307980,1,1,0.7422,0.7422
+category,917,sawhorse,577976,0,0,0,0
+category,919,scale,118065,1,1,0.90924,0.90924
+category,920,scarecrow,218917,0,0,0,0
+category,921,scarf,539259,0,0,0,0
+category,922,school bus,509008,1,1,0.98169,0.98169
+category,923,scissors,340930,0,0,0,0
+category,924,scoreboard,261732,0,0,0,0
+category,926,screwdriver,507992,0,0,0,0
+category,927,scrubbing brush,239627,0,0,0,0
+category,928,sculpture,306437,0,0,0,0
+category,929,seabird,505333,0,0,0,0
+category,930,seahorse,186345,3,3,0.98792,0.98792
+category,932,seashell,323202,1,1,0.96294,0.96294
+category,933,sewing machine,375004,0,0,0,0
+category,934,shaker,89521,0,0,0,0
+category,935,shampoo,144798,0,0,0,0
+category,936,shark,73946,0,0,0,0
+category,937,sharpener,35097,0,0,0,0
+category,938,Sharpie,422998,1,1,0.55361,0.55361
+category,939,shaver,227866,0,0,0,0
+category,940,shaving cream,51598,0,0,0,0
+category,941,shawl,219558,0,0,0,0
+category,942,shears,500477,0,0,0,0
+category,943,sheep,302728,2,2,0.86325,0.86325
+category,944,shepherd dog,564301,1,1,0.86034,0.86034
+category,946,shield,541664,0,0,0,0
+category,947,shirt,138878,0,0,0,0
+category,948,shoe,18833,2,2,0.98629,0.98629
+category,949,shopping bag,7873,1,1,0.94692,0.94692
+category,950,shopping cart,351404,1,1,0.78795,0.78795
+category,951,short pants,132573,0,0,0,0
+category,952,shot glass,114788,1,1,0.90809,0.90809
+category,953,shoulder bag,306030,1,1,0.98109,0.98109
+category,954,shovel,171413,0,0,0,0
+category,955,shower head,303592,0,0,0,0
+category,957,shower curtain,357567,1,1,0.95328,0.95328
+category,959,signboard,355169,0,0,0,0
+category,960,silo,220782,1,1,0.59583,0.59583
+category,961,sink,7722,1,1,0.98482,0.98482
+category,962,skateboard,481573,0,0,0,0
+category,963,skewer,210643,1,1,0.91226,0.91226
+category,964,ski,429991,0,0,0,0
+category,965,ski boot,42276,0,0,0,0
+category,966,ski parka,543202,0,0,0,0
+category,967,ski pole,308793,0,0,0,0
+category,968,skirt,420487,1,1,0.95382,0.95382
+category,970,sled,537802,0,0,0,0
+category,971,sleeping bag,486777,0,0,0,0
+category,973,slipper,237897,0,0,0,0
+category,974,smoothie,296892,1,1,0.91363,0.91363
+category,976,snowboard,526133,1,1,0.81307,0.81307
+category,977,snowman,50844,0,0,0,0
+category,978,snowmobile,47226,5,5,0.969,0.969
+category,979,soap,501523,0,0,0,0
+category,980,soccer ball,26374,1,1,0.98251,0.98251
+category,981,sock,536038,1,1,0.66551,0.66551
+category,982,sofa,340923,0,0,0,0
+category,983,softball,257943,1,1,0.92478,0.92478
+category,984,solar array,11294,1,1,0.9758,0.9758
+category,985,sombrero,581542,3,3,0.92487,0.92487
+category,986,soup,123321,1,1,0.96469,0.96469
+category,988,soupspoon,91654,1,1,0.88503,0.88503
+category,989,sour cream,314182,1,1,0.95096,0.95096
+category,991,space shuttle,148620,0,0,0,0
+category,992,sparkler,215428,0,0,0,0
+category,993,spatula,58338,0,0,0,0
+category,994,spear,300814,0,0,0,0
+category,995,spectacles,111996,0,0,0,0
+category,996,spice rack,35326,1,1,0.93069,0.93069
+category,997,spider,54083,0,0,0,0
+category,999,sponge,239627,0,0,0,0
+category,1000,spoon,574605,0,0,0,0
+category,1001,sportswear,142742,0,0,0,0
+category,1002,spotlight,545263,0,0,0,0
+category,1004,squirrel,195885,1,1,0.95979,0.95979
+category,1006,stapler,285548,0,0,0,0
+category,1007,starfish,483849,0,0,0,0
+category,1008,statue,507667,0,0,0,0
+category,1009,steak,402057,2,2,0.97355,0.97355
+category,1011,steering wheel,196002,0,0,0,0
+category,1012,stepladder,570664,0,0,0,0
+category,1013,step stool,324598,0,1,0,0.93338
+category,1014,stereo,534456,1,1,0.97782,0.97782
+category,1016,stirrer,232093,0,0,0,0
+category,1017,stirrup,124760,0,0,0,0
+category,1018,stool,232649,1,1,0.98181,0.98181
+category,1019,stop sign,426976,1,1,0.98784,0.98784
+category,1020,brake light,138979,0,0,0,0
+category,1021,stove,180479,0,0,0,0
+category,1022,strainer,563999,1,1,0.44939,0.44939
+category,1023,strap,449770,0,0,0,0
+category,1024,straw,503478,0,0,0,0
+category,1025,strawberry,136772,5,5,0.9697,0.9697
+category,1026,street sign,37458,1,1,0.86736,0.86736
+category,1027,streetlight,153782,2,2,0.96947,0.96947
+category,1028,string cheese,28452,0,0,0,0
+category,1030,subwoofer,406303,0,0,0,0
+category,1031,sugar bowl,528664,0,0,0,0
+category,1033,suit,242789,0,0,0,0
+category,1034,sunflower,377651,1,1,0.81505,0.81505
+category,1035,sunglasses,311922,0,0,0,0
+category,1036,sunhat,491857,3,3,0.96154,0.96154
+category,1037,surfboard,489339,1,1,0.99636,0.99636
+category,1038,sushi,470121,4,8,0.92924,0.96544
+category,1039,mop,437392,0,0,0,0
+category,1040,sweat pants,435377,0,0,0,0
+category,1041,sweatband,94518,0,0,0,0
+category,1042,sweater,403080,0,0,0,0
+category,1043,sweatshirt,125527,0,0,0,0
+category,1044,sweet potato,72485,4,4,0.94192,0.94192
+category,1045,swimsuit,170613,0,0,0,0
+category,1046,sword,183014,0,0,0,0
+category,1047,syringe,12429,0,0,0,0
+category,1048,Tabasco sauce,129166,1,1,0.57932,0.57932
+category,1049,table-tennis table,96306,4,4,0.56989,0.56989
+category,1050,table,567616,0,0,0,0
+category,1051,table lamp,339966,1,1,0.95546,0.95546
+category,1052,tablecloth,40893,0,0,0,0
+category,1053,tachometer,116031,0,0,0,0
+category,1055,tag,422705,0,0,0,0
+category,1056,taillight,383445,0,0,0,0
+category,1057,tambourine,509260,0,0,0,0
+category,1059,tank,356298,1,1,0.97823,0.97823
+category,1060,tank top,508750,0,0,0,0
+category,1061,tape,287285,0,0,0,0
+category,1062,tape measure,239882,0,0,0,0
+category,1063,tapestry,512116,0,0,0,0
+category,1064,tarp,484279,0,0,0,0
+category,1065,tartan,487665,0,0,0,0
+category,1066,tassel,446898,0,0,0,0
+category,1067,tea bag,108431,0,0,0,0
+category,1068,teacup,323291,1,1,0.86359,0.86359
+category,1069,teakettle,173211,1,1,0.959,0.959
+category,1070,teapot,187454,1,1,0.88341,0.88341
+category,1071,teddy bear,62957,1,1,0.98497,0.98497
+category,1072,telephone,499913,1,1,0.98027,0.98027
+category,1073,telephone booth,222016,1,1,0.96425,0.96425
+category,1074,telephone pole,216963,0,0,0,0
+category,1076,television camera,15644,0,0,0,0
+category,1077,television set,38439,0,0,0,0
+category,1078,tennis ball,36051,1,1,0.93717,0.93717
+category,1079,tennis racket,179285,0,0,0,0
+category,1081,thermometer,418215,0,0,0,0
+category,1082,thermos bottle,194940,0,0,0,0
+category,1083,thermostat,475856,0,0,0,0
+category,1085,thread,46591,0,0,0,0
+category,1086,thumbtack,23575,0,0,0,0
+category,1087,tiara,370900,1,1,0.96219,0.96219
+category,1088,tiger,46591,0,0,0,0
+category,1089,tights,378482,0,0,0,0
+category,1090,timer,17936,0,0,0,0
+category,1091,tinfoil,340706,0,0,0,0
+category,1092,tinsel,15930,1,1,0.05257,0.05257
+category,1093,tissue paper,151458,0,0,0,0
+category,1094,toast,300705,1,1,0.9092,0.9092
+category,1095,toaster,66841,0,0,0,0
+category,1096,toaster oven,205193,0,0,0,0
+category,1097,toilet,332455,1,1,0.90067,0.90067
+category,1098,toilet tissue,298395,0,0,0,0
+category,1099,tomato,288836,2,2,0.96498,0.96498
+category,1100,tongs,3234,0,0,0,0
+category,1101,toolbox,575822,0,0,0,0
+category,1102,toothbrush,481747,1,1,0.94738,0.94738
+category,1103,toothpaste,160666,2,2,0.97724,0.97724
+category,1104,toothpick,478005,0,0,0,0
+category,1105,cover,447985,0,0,0,0
+category,1106,tortilla,565201,1,1,0.5577,0.5577
+category,1107,tow truck,431363,1,1,0.94207,0.94207
+category,1108,towel,257169,2,2,0.98003,0.98003
+category,1109,towel rack,339943,0,0,0,0
+category,1110,toy,451854,0,0,0,0
+category,1111,tractor,155505,1,1,0.46074,0.46074
+category,1112,traffic light,83331,0,0,0,0
+category,1113,dirt bike,504498,0,0,0,0
+category,1114,trailer truck,292209,0,0,0,0
+category,1115,train,482978,1,1,0.98419,0.98419
+category,1116,trampoline,458768,0,0,0,0
+category,1117,tray,201035,0,0,0,0
+category,1118,trench coat,189982,0,0,0,0
+category,1120,tricycle,184611,1,2,0.94851,0.94851
+category,1121,tripod,11813,1,1,0.46277,0.46277
+category,1122,trousers,336397,0,0,0,0
+category,1123,truck,577344,0,0,0,0
+category,1125,trunk,354661,0,0,0,0
+category,1127,turban,327788,1,1,0.9512,0.9512
+category,1128,turkey,419312,0,0,0,0
+category,1129,turnip,122584,5,5,0.89508,0.89508
+category,1130,turtle,363415,0,0,0,0
+category,1131,turtleneck,450684,0,0,0,0
+category,1132,typewriter,483130,0,0,0,0
+category,1133,umbrella,60052,0,0,0,0
+category,1134,underwear,61960,0,1,0,0.0
+category,1136,urinal,356725,2,2,0.98056,0.98056
+category,1137,urn,285200,0,1,0,0.96468
+category,1138,vacuum cleaner,189806,0,0,0,0
+category,1139,vase,285349,0,0,0,0
+category,1140,vending machine,159598,0,0,0,0
+category,1141,vent,18982,0,0,0,0
+category,1142,vest,348279,0,0,0,0
+category,1143,videotape,74001,0,0,0,0
+category,1144,vinegar,109916,0,0,0,0
+category,1145,violin,488033,1,1,0.27953,0.27953
+category,1147,volleyball,70744,0,0,0,0
+category,1148,vulture,229997,2,2,0.88985,0.88985
+category,1149,waffle,479448,1,1,0.90686,0.90686
+category,1150,waffle iron,537422,0,0,0,0
+category,1151,wagon,187978,0,0,0,0
+category,1152,wagon wheel,480275,0,0,0,0
+category,1153,walking stick,67180,1,1,0.97736,0.97736
+category,1154,wall clock,233139,1,1,0.88071,0.88071
+category,1155,wall socket,542611,1,1,0.96589,0.96589
+category,1156,wallet,374743,0,0,0,0
+category,1159,washbasin,100863,1,1,0.97095,0.97095
+category,1160,automatic washer,257894,1,1,0.98371,0.98371
+category,1161,watch,195188,0,0,0,0
+category,1162,water bottle,132646,1,1,0.98384,0.98384
+category,1163,water cooler,447834,0,0,0,0
+category,1164,water faucet,107259,1,1,0.49394,0.49394
+category,1165,water heater,97427,0,0,0,0
+category,1166,water jug,535506,0,0,0,0
+category,1168,water scooter,120185,0,0,0,0
+category,1169,water ski,232692,2,2,0.89291,0.89291
+category,1170,water tower,78416,1,1,0.93268,0.93268
+category,1171,watering can,69795,1,1,0.85375,0.85375
+category,1172,watermelon,125687,0,0,0,0
+category,1173,weathervane,295797,1,1,0.58147,0.58147
+category,1174,webcam,308117,1,1,0.0,0.0
+category,1175,wedding cake,531362,1,1,0.92285,0.92285
+category,1176,wedding ring,405873,0,0,0,0
+category,1177,wet suit,403078,0,0,0,0
+category,1178,wheel,491213,0,0,0,0
+category,1179,wheelchair,170529,1,1,0.96444,0.96444
+category,1180,whipped cream,53317,1,1,0.77711,0.77711
+category,1181,whistle,481390,0,0,0,0
+category,1182,wig,382030,0,0,0,0
+category,1183,wind chime,511654,0,0,0,0
+category,1184,windmill,221155,0,0,0,0
+category,1185,window box,159282,0,0,0,0
+category,1186,windshield wiper,389566,0,0,0,0
+category,1187,windsock,470458,1,1,0.96407,0.96407
+category,1188,wine bottle,253171,0,0,0,0
+category,1189,wine bucket,244750,2,2,0.97609,0.97609
+category,1190,wineglass,250350,2,2,0.9799,0.9799
+category,1191,blinder,494637,0,0,0,0
+category,1192,wok,455267,1,1,0.71972,0.71972
+category,1193,wolf,143637,0,0,0,0
+category,1194,wooden spoon,356347,0,0,0,0
+category,1195,wreath,390201,0,0,0,0
+category,1196,wrench,528119,0,0,0,0
+category,1197,wristband,215612,0,0,0,0
+category,1198,wristlet,64574,0,0,0,0
+category,1200,yogurt,171099,0,0,0,0
+category,1201,yoke,317433,0,0,0,0
+category,1202,zebra,294724,1,1,0.99431,0.99431
+category,1203,zucchini,552066,3,3,0.96006,0.96006
+absent,1,aerosol can,370999,0,0,,
+absent,2,air conditioner,430286,0,0,,
+absent,3,airplane,16958,0,0,,
+absent,4,alarm clock,186345,0,0,,
+absent,5,alcohol,144798,0,0,,
+absent,6,alligator,237897,0,0,,
+absent,7,almond,332455,0,0,,
+absent,8,ambulance,491017,0,0,,
+absent,9,amplifier,237897,0,0,,
+absent,10,anklet,578236,0,0,,
+absent,11,antenna,340930,0,0,,
+absent,12,apple,498286,0,0,,
+absent,13,applesauce,197461,0,0,,
+absent,15,apron,176446,0,0,,
+absent,16,aquarium,578922,0,0,,
+absent,18,armband,545826,0,0,,
+absent,19,armchair,140664,0,0,,
+absent,20,armoire,213881,0,0,,
+absent,21,armor,382030,0,0,,
+absent,22,artichoke,56344,0,0,,
+absent,23,trash can,541664,0,0,,
+absent,24,ashtray,370900,0,0,,
+absent,25,asparagus,412887,0,0,,
+absent,26,atomizer,295797,0,0,,
+absent,27,avocado,180751,0,0,,
+absent,28,award,545826,0,0,,
+absent,29,awning,480275,0,0,,
+absent,30,ax,227898,0,0,,
+absent,32,baby buggy,470121,0,0,,
+absent,33,basketball backboard,236914,0,0,,
+absent,34,backpack,93353,0,0,,
+absent,35,handbag,196759,0,0,,
+absent,36,suitcase,480275,0,0,,
+absent,37,bagel,545826,0,0,,
+absent,41,ball,123321,0,0,,
+absent,43,balloon,436551,0,0,,
+absent,44,bamboo,389566,0,0,,
+absent,45,banana,284282,0,0,,
+absent,47,bandage,76731,0,0,,
+absent,48,bandanna,239347,0,0,,
+absent,50,banner,191761,0,0,,
+absent,51,barbell,223198,0,0,,
+absent,53,barrel,340930,0,0,,
+absent,54,barrette,30785,0,0,,
+absent,55,barrow,481573,0,0,,
+absent,56,baseball base,73326,0,0,,
+absent,57,baseball,35326,0,0,,
+absent,58,baseball bat,370900,0,0,,
+absent,59,baseball cap,176446,0,0,,
+absent,60,baseball glove,131379,0,0,,
+absent,61,basket,466125,0,0,,
+absent,62,basketball,69795,0,0,,
+absent,63,bass horn,472376,0,0,,
+absent,64,bat,152482,0,0,,
+absent,65,bath mat,507037,0,0,,
+absent,66,bath towel,144798,0,0,,
+absent,67,bathrobe,232692,0,0,,
+absent,68,bathtub,480275,0,0,,
+absent,69,batter,570169,0,0,,
+absent,70,battery,123321,0,0,,
+absent,71,beachball,67832,0,0,,
+absent,72,bead,529528,0,0,,
+absent,73,bean curd,490084,0,0,,
+absent,74,beanbag,422998,0,0,,
+absent,75,beanie,554838,0,0,,
+absent,76,bear,261732,0,0,,
+absent,77,bed,416256,0,0,,
+absent,79,bedspread,285349,0,0,,
+absent,80,cow,120853,0,0,,
+absent,81,beef,42276,0,0,,
+absent,83,beer bottle,176446,0,0,,
+absent,84,beer can,232692,0,0,,
+absent,86,bell,500477,0,0,,
+absent,87,bell pepper,82180,0,0,,
+absent,88,belt,159282,0,0,,
+absent,89,belt buckle,82180,0,0,,
+absent,90,bench,332455,0,0,,
+absent,91,beret,279024,0,0,,
+absent,92,bib,173091,0,0,,
+absent,93,Bible,51598,0,0,,
+absent,94,bicycle,475856,0,0,,
+absent,95,visor,340930,0,0,,
+absent,96,billboard,448236,0,0,,
+absent,97,binder,21167,0,0,,
+absent,98,binoculars,359220,0,0,,
+absent,99,bird,239347,0,0,,
+absent,100,birdfeeder,541664,0,0,,
+absent,101,birdbath,491017,0,0,,
+absent,102,birdcage,370486,0,0,,
+absent,103,birdhouse,498286,0,0,,
+absent,104,birthday cake,481390,0,0,,
+absent,106,pirate flag,236068,0,0,,
+absent,107,black sheep,481390,0,0,,
+absent,108,blackberry,560332,0,0,,
+absent,109,blackboard,183675,0,0,,
+absent,110,blanket,196759,0,0,,
+absent,111,blazer,2587,0,0,,
+absent,112,blender,558073,0,0,,
+absent,114,blinker,510150,0,0,,
+absent,115,blouse,67832,0,0,,
+absent,116,blueberry,64574,0,0,,
+absent,117,gameboard,303908,0,0,,
+absent,118,boat,479448,0,0,,
+absent,120,bobbin,378482,0,0,,
+absent,121,bobby pin,403078,0,0,,
+absent,122,boiled egg,21167,0,0,,
+absent,123,bolo tie,472376,0,0,,
+absent,124,deadbolt,6771,0,0,,
+absent,125,bolt,67180,0,0,,
+absent,126,bonnet,113890,0,0,,
+absent,127,book,239627,0,0,,
+absent,128,bookcase,545826,0,0,,
+absent,129,booklet,30785,0,0,,
+absent,130,bookmark,23575,0,0,,
+absent,131,boom microphone,443969,0,0,,
+absent,132,boot,512116,0,0,,
+absent,133,bottle,194940,0,0,,
+absent,134,bottle opener,535934,0,0,,
+absent,135,bouquet,315219,0,0,,
+absent,136,bow,412887,0,0,,
+absent,137,bow,419312,0,0,,
+absent,138,bow-tie,91654,0,0,,
+absent,139,bowl,279024,0,0,,
+absent,141,bowler hat,123321,0,0,,
+absent,142,bowling ball,558073,0,0,,
+absent,143,box,279024,0,0,,
+absent,145,suspenders,570664,0,0,,
+absent,146,bracelet,16958,0,0,,
+absent,147,brass plaque,472376,0,0,,
+absent,148,brassiere,106266,0,0,,
+absent,149,bread-bin,496722,0,0,,
+absent,150,bread,511654,0,0,,
+absent,152,bridal gown,357903,0,0,,
+absent,153,briefcase,150638,0,0,,
+absent,154,broccoli,298396,0,0,,
+absent,155,broach,183675,0,0,,
+absent,156,broom,501523,0,0,,
+absent,157,brownie,303908,0,0,,
+absent,158,brussels sprouts,284282,0,0,,
+absent,159,bubble gum,300705,0,0,,
+absent,160,bucket,18833,0,0,,
+absent,161,horse buggy,314182,0,0,,
+absent,162,horned cow,522156,0,0,,
+absent,164,bulldozer,244582,0,0,,
+absent,165,bullet train,21167,0,0,,
+absent,166,bulletin board,315219,0,0,,
+absent,167,bulletproof vest,511204,0,0,,
+absent,168,bullhorn,578492,0,0,,
+absent,169,bun,191761,0,0,,
+absent,170,bunk bed,96427,0,0,,
+absent,171,buoy,344621,0,0,,
+absent,172,burrito,30785,0,0,,
+absent,173,bus,147415,0,0,,
+absent,174,business card,472282,0,0,,
+absent,175,butter,382030,0,0,,
+absent,176,butterfly,148620,0,0,,
+absent,177,button,473237,0,0,,
+absent,178,cab,328030,0,0,,
+absent,180,cabin car,328030,0,0,,
+absent,181,cabinet,109916,0,0,,
+absent,183,cake,160666,0,0,,
+absent,184,calculator,186345,0,0,,
+absent,185,calendar,93965,0,0,,
+absent,186,calf,232692,0,0,,
+absent,187,camcorder,191761,0,0,,
+absent,188,camel,539390,0,0,,
+absent,189,camera,93353,0,0,,
+absent,190,camera lens,147415,0,0,,
+absent,191,camper,415727,0,0,,
+absent,192,can,507667,0,0,,
+absent,193,can opener,446409,0,0,,
+absent,194,candle,492810,0,0,,
+absent,195,candle holder,196759,0,0,,
+absent,196,candy bar,578492,0,0,,
+absent,197,candy cane,91654,0,0,,
+absent,198,walking cane,253742,0,0,,
+absent,199,canister,129113,0,0,,
+absent,200,canoe,175443,0,0,,
+absent,201,cantaloup,206027,0,0,,
+absent,203,cap,136772,0,0,,
+absent,204,bottle cap,412887,0,0,,
+absent,205,cape,295797,0,0,,
+absent,206,cappuccino,109916,0,0,,
+absent,207,car,370999,0,0,,
+absent,208,railcar,136772,0,0,,
+absent,209,elevator car,251344,0,0,,
+absent,211,identity card,466125,0,0,,
+absent,212,card,507037,0,0,,
+absent,213,cardigan,197461,0,0,,
+absent,214,cargo ship,329542,0,0,,
+absent,216,horse carriage,206027,0,0,,
+absent,217,carrot,466567,0,0,,
+absent,218,tote bag,395364,0,0,,
+absent,219,cart,150638,0,0,,
+absent,220,carton,82180,0,0,,
+absent,221,cash register,138979,0,0,,
+absent,222,casserole,266562,0,0,,
+absent,223,cassette,372560,0,0,,
+absent,224,cast,257943,0,0,,
+absent,225,cat,352760,0,0,,
+absent,226,cauliflower,259690,0,0,,
+absent,227,cayenne,314182,0,0,,
+absent,228,CD player,106266,0,0,,
+absent,229,celery,42276,0,0,,
+absent,230,cellular telephone,244496,0,0,,
+absent,232,chair,489305,0,0,,
+absent,235,chandelier,328030,0,0,,
+absent,236,chap,51326,0,0,,
+absent,238,checkerboard,332455,0,0,,
+absent,239,cherry,561366,0,0,,
+absent,240,chessboard,470121,0,0,,
+absent,241,chicken,102707,0,0,,
+absent,242,chickpea,213881,0,0,,
+absent,243,chili,252048,0,0,,
+absent,246,crisp,562197,0,0,,
+absent,248,chocolate bar,563882,0,0,,
+absent,249,chocolate cake,236914,0,0,,
+absent,251,chocolate mousse,135772,0,0,,
+absent,252,choker,184611,0,0,,
+absent,253,chopping board,76731,0,0,,
+absent,254,chopstick,144798,0,0,,
+absent,255,Christmas tree,479448,0,0,,
+absent,256,slide,239627,0,0,,
+absent,259,cigarette,76731,0,0,,
+absent,260,cigarette case,91654,0,0,,
+absent,261,cistern,107087,0,0,,
+absent,264,cleansing agent,440529,0,0,,
+absent,266,clementine,16958,0,0,,
+absent,267,clip,120853,0,0,,
+absent,268,clipboard,232649,0,0,,
+absent,271,clock,11051,0,0,,
+absent,272,clock tower,472282,0,0,,
+absent,273,clothes hamper,409630,0,0,,
+absent,274,clothespin,412887,0,0,,
+absent,276,coaster,180479,0,0,,
+absent,277,coat,11813,0,0,,
+absent,278,coat hanger,150638,0,0,,
+absent,279,coatrack,122962,0,0,,
+absent,280,cock,256518,0,0,,
+absent,282,cocoa,302094,0,0,,
+absent,283,coconut,415727,0,0,,
+absent,284,coffee maker,415727,0,0,,
+absent,285,coffee table,239627,0,0,,
+absent,286,coffeepot,307292,0,0,,
+absent,288,coin,379842,0,0,,
+absent,289,colander,6771,0,0,,
+absent,290,coleslaw,11813,0,0,,
+absent,291,coloring material,567390,0,0,,
+absent,293,pacifier,138979,0,0,,
+absent,294,comic book,329542,0,0,,
+absent,295,compass,266562,0,0,,
+absent,296,computer keyboard,51598,0,0,,
+absent,297,condiment,74001,0,0,,
+absent,298,cone,537802,0,0,,
+absent,299,control,498286,0,0,,
+absent,303,cookie,153782,0,0,,
+absent,305,cooler,546826,0,0,,
+absent,306,cork,357903,0,0,,
+absent,307,corkboard,292209,0,0,,
+absent,308,corkscrew,236068,0,0,,
+absent,309,edible corn,458768,0,0,,
+absent,310,cornbread,337222,0,0,,
+absent,311,cornet,21036,0,0,,
+absent,312,cornice,234147,0,0,,
+absent,314,corset,464706,0,0,,
+absent,315,costume,284042,0,0,,
+absent,316,cougar,472376,0,0,,
+absent,317,coverall,323291,0,0,,
+absent,318,cowbell,88040,0,0,,
+absent,319,cowboy hat,96427,0,0,,
+absent,320,crab,438269,0,0,,
+absent,322,cracker,521601,0,0,,
+absent,323,crape,199681,0,0,,
+absent,324,crate,370999,0,0,,
+absent,325,crayon,323202,0,0,,
+absent,326,cream pitcher,477273,0,0,,
+absent,327,crescent roll,578492,0,0,,
+absent,328,crib,255912,0,0,,
+absent,329,crock pot,481573,0,0,,
+absent,330,crossbar,496722,0,0,,
+absent,331,crouton,300814,0,0,,
+absent,332,crow,176446,0,0,,
+absent,334,crown,67180,0,0,,
+absent,335,crucifix,384523,0,0,,
+absent,336,cruise ship,93965,0,0,,
+absent,337,police cruiser,159282,0,0,,
+absent,338,crumb,170513,0,0,,
+absent,339,crutch,339738,0,0,,
+absent,340,cub,21167,0,0,,
+absent,341,cube,472376,0,0,,
+absent,342,cucumber,329542,0,0,,
+absent,343,cufflink,578492,0,0,,
+absent,344,cup,232692,0,0,,
+absent,345,trophy cup,123585,0,0,,
+absent,346,cupboard,356298,0,0,,
+absent,347,cupcake,530383,0,0,,
+absent,348,hair curler,73326,0,0,,
+absent,349,curling iron,512116,0,0,,
+absent,350,curtain,82180,0,0,,
+absent,351,cushion,93965,0,0,,
+absent,352,cylinder,293891,0,0,,
+absent,356,dartboard,279024,0,0,,
+absent,357,date,167874,0,0,,
+absent,358,deck chair,173211,0,0,,
+absent,359,deer,279024,0,0,,
+absent,360,dental floss,83331,0,0,,
+absent,361,desk,304545,0,0,,
+absent,362,detergent,24567,0,0,,
+absent,363,diaper,481573,0,0,,
+absent,364,diary,251344,0,0,,
+absent,365,die,284282,0,0,,
+absent,366,dinghy,446409,0,0,,
+absent,367,dining table,153782,0,0,,
+absent,368,tux,357903,0,0,,
+absent,369,dish,301421,0,0,,
+absent,370,dish antenna,131379,0,0,,
+absent,372,dishtowel,357975,0,0,,
+absent,373,dishwasher,73946,0,0,,
+absent,375,dispenser,556193,0,0,,
+absent,377,Dixie cup,253742,0,0,,
+absent,378,dog,11813,0,0,,
+absent,379,dog collar,48564,0,0,,
+absent,380,doll,537802,0,0,,
+absent,381,dollar,386092,0,0,,
+absent,383,dolphin,69795,0,0,,
+absent,384,domestic ass,261732,0,0,,
+absent,385,doorknob,190307,0,0,,
+absent,386,doormat,119452,0,0,,
+absent,387,donut,173091,0,0,,
+absent,389,dragonfly,352478,0,0,,
+absent,390,drawer,561366,0,0,,
+absent,391,underdrawers,154339,0,0,,
+absent,392,dress,356347,0,0,,
+absent,393,dress hat,255912,0,0,,
+absent,394,dress suit,11813,0,0,,
+absent,395,dresser,67315,0,0,,
+absent,396,drill,417055,0,0,,
+absent,398,dropper,184791,0,0,,
+absent,399,drum,103873,0,0,,
+absent,400,drumstick,213881,0,0,,
+absent,401,duck,323202,0,0,,
+absent,403,duct tape,266562,0,0,,
+absent,404,duffel bag,479448,0,0,,
+absent,405,dumbbell,21167,0,0,,
+absent,406,dumpster,261732,0,0,,
+absent,407,dustpan,541664,0,0,,
+absent,408,eagle,82180,0,0,,
+absent,409,earphone,323202,0,0,,
+absent,410,earplug,121762,0,0,,
+absent,411,earring,419312,0,0,,
+absent,412,easel,96427,0,0,,
+absent,413,eclair,393569,0,0,,
+absent,415,egg,449190,0,0,,
+absent,416,egg roll,82180,0,0,,
+absent,417,egg yolk,43581,0,0,,
+absent,418,eggbeater,434279,0,0,,
+absent,419,eggplant,479448,0,0,,
+absent,421,refrigerator,415727,0,0,,
+absent,422,elephant,507667,0,0,,
+absent,423,elk,82180,0,0,,
+absent,424,envelope,213881,0,0,,
+absent,425,eraser,500477,0,0,,
+absent,427,eyepatch,513136,0,0,,
+absent,428,falcon,567390,0,0,,
+absent,429,fan,344875,0,0,,
+absent,430,faucet,402765,0,0,,
+absent,432,ferret,417854,0,0,,
+absent,433,Ferris wheel,416256,0,0,,
+absent,434,ferry,489339,0,0,,
+absent,435,fig,109916,0,0,,
+absent,436,fighter jet,151962,0,0,,
+absent,437,figurine,239347,0,0,,
+absent,438,file cabinet,213932,0,0,,
+absent,440,fire alarm,91654,0,0,,
+absent,441,fire engine,383445,0,0,,
+absent,442,fire extinguisher,289229,0,0,,
+absent,443,fire hose,481573,0,0,,
+absent,444,fireplace,473237,0,0,,
+absent,445,fireplug,199681,0,0,,
+absent,447,fish,131379,0,0,,
+absent,448,fish,389566,0,0,,
+absent,449,fishbowl,206027,0,0,,
+absent,450,fishing rod,285349,0,0,,
+absent,451,flag,93353,0,0,,
+absent,452,flagpole,243495,0,0,,
+absent,453,flamingo,481573,0,0,,
+absent,454,flannel,539259,0,0,,
+absent,455,flap,434279,0,0,,
+absent,456,flash,415727,0,0,,
+absent,457,flashlight,135410,0,0,,
+absent,459,flip-flop,285349,0,0,,
+absent,460,flipper,378482,0,0,,
+absent,461,flower arrangement,419312,0,0,,
+absent,462,flute glass,284282,0,0,,
+absent,463,foal,486034,0,0,,
+absent,464,folding chair,498286,0,0,,
+absent,465,food processor,534456,0,0,,
+absent,466,football,51326,0,0,,
+absent,468,footstool,261732,0,0,,
+absent,469,fork,138979,0,0,,
+absent,470,forklift,318114,0,0,,
+absent,471,freight car,11813,0,0,,
+absent,472,French toast,501191,0,0,,
+absent,473,freshener,285349,0,0,,
+absent,474,frisbee,332455,0,0,,
+absent,475,frog,255824,0,0,,
+absent,476,fruit juice,153782,0,0,,
+absent,477,frying pan,479448,0,0,,
+absent,479,funnel,319534,0,0,,
+absent,480,futon,403078,0,0,,
+absent,482,garbage,123321,0,0,,
+absent,483,garbage truck,327601,0,0,,
+absent,484,garden hose,382030,0,0,,
+absent,485,gargle,143510,0,0,,
+absent,486,gargoyle,304545,0,0,,
+absent,487,garlic,466125,0,0,,
+absent,488,gasmask,543992,0,0,,
+absent,489,gazelle,413120,0,0,,
+absent,490,gelatin,148620,0,0,,
+absent,493,giant panda,430286,0,0,,
+absent,494,gift wrap,233139,0,0,,
+absent,495,ginger,227898,0,0,,
+absent,496,giraffe,42276,0,0,,
+absent,497,cincture,259690,0,0,,
+absent,498,glass,183675,0,0,,
+absent,499,globe,21167,0,0,,
+absent,500,glove,570664,0,0,,
+absent,501,goat,473237,0,0,,
+absent,502,goggles,73946,0,0,,
+absent,504,golf club,213881,0,0,,
+absent,505,golfcart,481573,0,0,,
+absent,506,gondola,390201,0,0,,
+absent,507,goose,545826,0,0,,
+absent,509,gourd,323291,0,0,,
+absent,510,grape,329542,0,0,,
+absent,511,grater,67180,0,0,,
+absent,512,gravestone,466125,0,0,,
+absent,513,gravy boat,300814,0,0,,
+absent,514,green bean,131379,0,0,,
+absent,515,green onion,261732,0,0,,
+absent,516,griddle,152482,0,0,,
+absent,517,grill,142742,0,0,,
+absent,519,grizzly,56344,0,0,,
+absent,520,grocery bag,284282,0,0,,
+absent,521,guitar,6614,0,0,,
+absent,522,gull,32817,0,0,,
+absent,523,gun,526133,0,0,,
+absent,524,hairbrush,144798,0,0,,
+absent,525,hairnet,570179,0,0,,
+absent,526,hairpin,253742,0,0,,
+absent,528,ham,199681,0,0,,
+absent,529,hamburger,412887,0,0,,
+absent,530,hammer,107087,0,0,,
+absent,531,hammock,578922,0,0,,
+absent,532,hamper,511654,0,0,,
+absent,534,hair dryer,259690,0,0,,
+absent,535,hand glass,432547,0,0,,
+absent,536,hand towel,24567,0,0,,
+absent,537,handcart,236914,0,0,,
+absent,538,handcuff,134542,0,0,,
+absent,539,handkerchief,176446,0,0,,
+absent,540,handle,340015,0,0,,
+absent,541,handsaw,409630,0,0,,
+absent,543,harmonium,261202,0,0,,
+absent,544,hat,315219,0,0,,
+absent,546,veil,542611,0,0,,
+absent,547,headband,229997,0,0,,
+absent,548,headboard,176446,0,0,,
+absent,549,headlight,6614,0,0,,
+absent,550,headscarf,489339,0,0,,
+absent,551,headset,109916,0,0,,
+absent,552,headstall,356725,0,0,,
+absent,553,heart,107087,0,0,,
+absent,554,heater,340930,0,0,,
+absent,555,helicopter,221155,0,0,,
+absent,556,helmet,73326,0,0,,
+absent,557,heron,498286,0,0,,
+absent,558,highchair,342128,0,0,,
+absent,559,hinge,409630,0,0,,
+absent,560,hippopotamus,479448,0,0,,
+absent,561,hockey stick,48564,0,0,,
+absent,562,hog,540928,0,0,,
+absent,563,home plate,540928,0,0,,
+absent,564,honey,76731,0,0,,
+absent,565,fume hood,298396,0,0,,
+absent,566,hook,6771,0,0,,
+absent,569,horse,498286,0,0,,
+absent,570,hose,489339,0,0,,
+absent,572,hotplate,321866,0,0,,
+absent,573,hot sauce,417249,0,0,,
+absent,576,hummingbird,217919,0,0,,
+absent,578,polar bear,184791,0,0,,
+absent,579,icecream,232649,0,0,,
+absent,580,popsicle,69805,0,0,,
+absent,581,ice maker,363415,0,0,,
+absent,584,igniter,298396,0,0,,
+absent,586,iPod,253742,0,0,,
+absent,587,iron,119452,0,0,,
+absent,588,ironing board,340930,0,0,,
+absent,589,jacket,42276,0,0,,
+absent,590,jam,11172,0,0,,
+absent,591,jar,124760,0,0,,
+absent,592,jean,402765,0,0,,
+absent,593,jeep,261732,0,0,,
+absent,595,jersey,151962,0,0,,
+absent,596,jet plane,263288,0,0,,
+absent,598,jewelry,545826,0,0,,
+absent,599,joystick,535506,0,0,,
+absent,600,jumpsuit,199681,0,0,,
+absent,601,kayak,136772,0,0,,
+absent,602,keg,73946,0,0,,
+absent,603,kennel,461172,0,0,,
+absent,604,kettle,153782,0,0,,
+absent,605,key,117525,0,0,,
+absent,608,kimono,535506,0,0,,
+absent,609,kitchen sink,51598,1,1,,
+absent,610,kitchen table,357903,0,0,,
+absent,611,kite,295797,0,0,,
+absent,612,kitten,481390,0,0,,
+absent,613,kiwi fruit,285349,0,0,,
+absent,614,knee pad,284282,0,0,,
+absent,615,knife,82180,0,0,,
+absent,617,knob,567390,0,0,,
+absent,618,knocker,100863,0,0,,
+absent,619,koala,269445,0,0,,
+absent,620,lab coat,422998,0,0,,
+absent,621,ladder,473237,0,0,,
+absent,622,ladle,327601,0,0,,
+absent,623,ladybug,76731,0,0,,
+absent,624,lamb,562197,0,0,,
+absent,625,lamb-chop,257943,0,0,,
+absent,626,lamp,577976,0,0,,
+absent,627,lamppost,21167,0,0,,
+absent,628,lampshade,206027,0,0,,
+absent,629,lantern,184791,0,0,,
+absent,630,lanyard,82180,0,0,,
+absent,631,laptop computer,16905,0,0,,
+absent,632,lasagna,511204,0,0,,
+absent,633,latch,239627,0,0,,
+absent,634,lawn mower,213881,0,0,,
+absent,635,leather,63848,0,0,,
+absent,636,legging,477273,0,0,,
+absent,637,Lego,308793,0,0,,
+absent,638,legume,157345,0,0,,
+absent,639,lemon,138979,0,0,,
+absent,641,lettuce,73946,0,0,,
+absent,642,license plate,355325,0,0,,
+absent,643,life buoy,123633,0,0,,
+absent,644,life jacket,170613,0,0,,
+absent,645,lightbulb,344268,0,0,,
+absent,647,lime,76731,0,0,,
+absent,648,limousine,454203,0,0,,
+absent,649,lion,213932,0,0,,
+absent,650,lip balm,315219,0,0,,
+absent,651,liquor,259690,0,0,,
+absent,652,lizard,21167,0,0,,
+absent,653,log,355325,0,0,,
+absent,654,lollipop,123585,0,0,,
+absent,655,speaker,356347,0,0,,
+absent,656,loveseat,6614,0,0,,
+absent,657,machine gun,511654,0,0,,
+absent,658,magazine,298738,0,0,,
+absent,659,magnet,138979,0,0,,
+absent,660,mail slot,281924,0,0,,
+absent,661,mailbox,481573,0,0,,
+absent,663,mallet,285349,0,0,,
+absent,666,mandarin orange,93353,0,0,,
+absent,667,manger,82180,0,0,,
+absent,668,manhole,415727,0,0,,
+absent,669,map,342128,0,0,,
+absent,670,marker,67431,0,0,,
+absent,671,martini,11813,0,0,,
+absent,673,mashed potato,332455,0,0,,
+absent,675,mask,339738,0,0,,
+absent,676,mast,11813,0,0,,
+absent,677,mat,173091,0,0,,
+absent,678,matchbox,319534,0,0,,
+absent,679,mattress,109916,0,0,,
+absent,680,measuring cup,69795,0,0,,
+absent,681,measuring stick,180479,0,0,,
+absent,682,meatball,363415,0,0,,
+absent,683,medicine,357975,0,0,,
+absent,684,melon,102707,0,0,,
+absent,685,microphone,285349,0,0,,
+absent,686,microscope,213932,0,0,,
+absent,687,microwave oven,356347,0,0,,
+absent,688,milestone,296892,0,0,,
+absent,689,milk,24567,0,0,,
+absent,691,milkshake,448236,0,0,,
+absent,692,minivan,463618,0,0,,
+absent,693,mint candy,176446,0,0,,
+absent,694,mirror,93353,0,0,,
+absent,695,mitten,370818,0,0,,
+absent,696,mixer,541664,1,1,,
+absent,697,money,355325,0,0,,
+absent,698,monitor,284282,0,0,,
+absent,699,monkey,357238,0,0,,
+absent,700,motor,21167,0,0,,
+absent,701,motor scooter,253171,0,0,,
+absent,703,motorcycle,42276,0,0,,
+absent,704,mound,132408,0,0,,
+absent,705,mouse,507667,0,0,,
+absent,706,mousepad,123585,0,0,,
+absent,707,muffin,481573,0,0,,
+absent,708,mug,93353,0,0,,
+absent,709,mushroom,289229,0,0,,
+absent,711,musical instrument,383445,0,0,,
+absent,713,napkin,239627,0,0,,
+absent,715,necklace,481390,0,0,,
+absent,716,necktie,153527,0,0,,
+absent,717,needle,75760,0,0,,
+absent,718,nest,222075,0,0,,
+absent,719,newspaper,543992,0,0,,
+absent,720,newsstand,300138,0,0,,
+absent,721,nightshirt,190753,0,0,,
+absent,722,nosebag,403231,0,0,,
+absent,723,noseband,370900,0,0,,
+absent,724,notebook,430871,0,0,,
+absent,725,notepad,261732,0,0,,
+absent,726,nut,432570,0,0,,
+absent,728,oar,91654,0,0,,
+absent,731,oil lamp,403231,0,0,,
+absent,732,olive oil,76731,0,0,,
+absent,733,omelet,306437,0,0,,
+absent,734,onion,48564,0,0,,
+absent,735,orange,18833,0,0,,
+absent,736,orange juice,93353,0,0,,
+absent,737,ostrich,327601,0,0,,
+absent,738,ottoman,578922,0,0,,
+absent,739,oven,327819,0,0,,
+absent,740,overalls,578922,0,0,,
+absent,741,owl,56344,0,0,,
+absent,742,packet,466567,0,0,,
+absent,744,pad,284282,0,0,,
+absent,745,paddle,314182,0,0,,
+absent,746,padlock,51326,0,0,,
+absent,747,paintbrush,561366,0,0,,
+absent,748,painting,7784,0,0,,
+absent,749,pajamas,415727,0,0,,
+absent,750,palette,415727,0,0,,
+absent,751,pan,73946,0,0,,
+absent,752,pan,363415,0,0,,
+absent,753,pancake,355325,0,0,,
+absent,754,pantyhose,412887,0,0,,
+absent,755,papaya,123585,0,0,,
+absent,756,paper plate,344621,0,0,,
+absent,757,paper towel,329542,0,0,,
+absent,758,paperback book,127135,0,0,,
+absent,759,paperweight,555687,0,0,,
+absent,760,parachute,21167,0,0,,
+absent,761,parakeet,539390,0,0,,
+absent,762,parasail,314182,0,0,,
+absent,763,parasol,539259,0,0,,
+absent,764,parchment,329030,0,0,,
+absent,765,parka,281924,0,0,,
+absent,766,parking meter,558073,0,0,,
+absent,767,parrot,92660,0,0,,
+absent,768,passenger car,197461,0,0,,
+absent,770,passport,440529,0,0,,
+absent,771,pastry,284282,0,0,,
+absent,773,pea,533129,0,0,,
+absent,774,peach,32817,0,0,,
+absent,775,peanut butter,117525,0,0,,
+absent,776,pear,578922,0,0,,
+absent,777,peeler,481573,0,0,,
+absent,780,pelican,206027,0,0,,
+absent,781,pen,501523,0,0,,
+absent,782,pencil,332455,0,0,,
+absent,783,pencil box,307683,0,0,,
+absent,784,pencil sharpener,152482,0,0,,
+absent,785,pendulum,47873,0,0,,
+absent,786,penguin,501191,0,0,,
+absent,787,pennant,120566,0,0,,
+absent,788,penny,511204,0,0,,
+absent,789,pepper,565962,0,0,,
+absent,790,pepper mill,227898,0,0,,
+absent,791,perfume,91654,0,0,,
+absent,793,person,127623,0,0,,
+absent,794,pet,377620,0,0,,
+absent,795,pew,19579,0,0,,
+absent,796,phonebook,11172,0,0,,
+absent,797,phonograph record,93353,0,0,,
+absent,798,piano,466125,0,0,,
+absent,799,pickle,183675,0,0,,
+absent,800,pickup truck,306437,0,0,,
+absent,801,pie,344621,0,0,,
+absent,802,pigeon,357238,0,0,,
+absent,803,piggy bank,430286,0,0,,
+absent,804,pillow,123585,0,0,,
+absent,805,pin,491017,0,0,,
+absent,806,pineapple,479448,0,0,,
+absent,807,pinecone,197461,0,0,,
+absent,810,tobacco pipe,259690,0,0,,
+absent,811,pipe,24567,0,0,,
+absent,812,pistol,21036,0,0,,
+absent,813,pita,356347,0,0,,
+absent,814,pitcher,570169,0,0,,
+absent,816,pizza,415727,0,0,,
+absent,817,place mat,148620,0,0,,
+absent,818,plate,102707,0,0,,
+absent,819,platter,109916,0,0,,
+absent,820,playpen,221155,0,0,,
+absent,821,pliers,120853,0,0,,
+absent,822,plow,342128,0,0,,
+absent,825,pocketknife,125603,0,0,,
+absent,826,poker,236914,0,0,,
+absent,827,pole,352760,0,0,,
+absent,828,polo shirt,481573,0,0,,
+absent,829,poncho,123585,0,0,,
+absent,830,pony,236914,0,0,,
+absent,831,pool table,76731,0,0,,
+absent,832,pop,163951,0,0,,
+absent,833,postbox,236914,0,0,,
+absent,835,poster,196759,0,0,,
+absent,836,pot,554838,0,0,,
+absent,837,flowerpot,244496,0,0,,
+absent,838,potato,131379,0,0,,
+absent,839,potholder,120853,0,0,,
+absent,840,pottery,82180,0,0,,
+absent,841,pouch,266562,0,0,,
+absent,842,power shovel,213881,0,0,,
+absent,843,prawn,196759,0,0,,
+absent,844,pretzel,515682,0,0,,
+absent,845,printer,314182,0,0,,
+absent,846,projectile,356349,0,0,,
+absent,847,projector,221155,0,0,,
+absent,848,propeller,570169,0,0,,
+absent,852,puffin,386092,0,0,,
+absent,854,pumpkin,340930,0,0,,
+absent,857,puppy,153782,0,0,,
+absent,859,quiche,543992,0,0,,
+absent,860,quilt,489305,0,0,,
+absent,861,rabbit,21036,0,0,,
+absent,863,racket,138979,0,0,,
+absent,865,radiator,379842,0,0,,
+absent,866,radio receiver,329542,0,0,,
+absent,867,radish,314182,0,0,,
+absent,868,raft,384523,0,0,,
+absent,870,raincoat,323202,0,0,,
+absent,871,ram,540928,0,0,,
+absent,872,raspberry,355325,0,0,,
+absent,873,rat,245642,0,0,,
+absent,874,razorblade,167874,0,0,,
+absent,875,reamer,243495,0,0,,
+absent,876,rearview mirror,61960,0,0,,
+absent,877,receipt,257169,0,0,,
+absent,878,recliner,261732,0,0,,
+absent,879,record player,535993,0,0,,
+absent,880,reflector,163951,0,0,,
+absent,881,remote control,570664,0,0,,
+absent,882,rhinoceros,159282,0,0,,
+absent,885,ring,344875,0,0,,
+absent,886,river boat,529568,0,0,,
+absent,887,road map,284282,0,0,,
+absent,888,robe,324598,0,0,,
+absent,889,rocking chair,496722,0,0,,
+absent,891,roller skate,35326,0,0,,
+absent,892,Rollerblade,413120,0,0,,
+absent,893,rolling pin,356347,0,0,,
+absent,895,router,236914,0,0,,
+absent,896,rubber band,159282,0,0,,
+absent,897,runner,21036,1,1,,
+absent,898,plastic bag,317433,0,0,,
+absent,899,saddle,470121,0,0,,
+absent,900,saddle blanket,243495,0,0,,
+absent,901,saddlebag,543992,0,0,,
+absent,903,sail,51326,0,0,,
+absent,904,salad,129113,0,0,,
+absent,906,salami,443649,0,0,,
+absent,907,salmon,21036,0,0,,
+absent,908,salmon,32054,0,0,,
+absent,909,salsa,123585,0,0,,
+absent,910,saltshaker,463618,0,0,,
+absent,911,sandal,173091,0,0,,
+absent,912,sandwich,51326,0,0,,
+absent,913,satchel,136772,0,0,,
+absent,914,saucepan,491213,0,0,,
+absent,915,saucer,481390,0,0,,
+absent,916,sausage,500477,0,0,,
+absent,917,sawhorse,48564,0,0,,
+absent,919,scale,479448,0,0,,
+absent,920,scarecrow,26445,0,0,,
+absent,921,scarf,69795,0,0,,
+absent,922,school bus,340930,0,0,,
+absent,923,scissors,236914,0,0,,
+absent,924,scoreboard,284042,0,0,,
+absent,926,screwdriver,82180,0,0,,
+absent,927,scrubbing brush,102707,0,0,,
+absent,928,sculpture,144798,0,0,,
+absent,929,seabird,388854,0,0,,
+absent,930,seahorse,221872,0,0,,
+absent,932,seashell,102707,0,0,,
+absent,933,sewing machine,578922,0,0,,
+absent,934,shaker,324598,0,0,,
+absent,935,shampoo,319534,0,0,,
+absent,936,shark,67180,0,0,,
+absent,937,sharpener,82933,0,0,,
+absent,938,Sharpie,67180,0,0,,
+absent,939,shaver,483130,0,0,,
+absent,940,shaving cream,239347,0,0,,
+absent,941,shawl,216510,0,0,,
+absent,942,shears,332455,0,0,,
+absent,943,sheep,96427,0,0,,
+absent,944,shepherd dog,259690,0,0,,
+absent,946,shield,75393,0,0,,
+absent,947,shirt,76731,0,0,,
+absent,948,shoe,489339,0,0,,
+absent,949,shopping bag,80932,0,0,,
+absent,950,shopping cart,303908,0,0,,
+absent,951,short pants,91654,0,0,,
+absent,952,shot glass,481573,0,0,,
+absent,953,shoulder bag,541664,0,0,,
+absent,954,shovel,93353,0,0,,
+absent,955,shower head,239347,0,0,,
+absent,957,shower curtain,91654,0,0,,
+absent,959,signboard,540928,0,0,,
+absent,960,silo,184791,0,0,,
+absent,961,sink,415727,0,0,,
+absent,962,skateboard,314182,0,0,,
+absent,963,skewer,125527,0,0,,
+absent,964,ski,498286,0,0,,
+absent,965,ski boot,236914,0,0,,
+absent,966,ski parka,490509,0,0,,
+absent,967,ski pole,42276,0,0,,
+absent,968,skirt,285349,0,0,,
+absent,970,sled,163951,0,0,,
+absent,971,sleeping bag,131379,0,0,,
+absent,973,slipper,51598,0,0,,
+absent,974,smoothie,17409,0,0,,
+absent,976,snowboard,546826,0,0,,
+absent,977,snowman,45070,0,0,,
+absent,978,snowmobile,424220,0,0,,
+absent,979,soap,554838,0,0,,
+absent,980,soccer ball,123321,0,0,,
+absent,981,sock,298396,0,0,,
+absent,982,sofa,132408,0,0,,
+absent,983,softball,302094,0,0,,
+absent,984,solar array,48564,0,0,,
+absent,985,sombrero,113890,0,0,,
+absent,986,soup,239347,0,0,,
+absent,988,soupspoon,479448,0,0,,
+absent,989,sour cream,176446,0,0,,
+absent,991,space shuttle,11813,0,0,,
+absent,992,sparkler,21036,0,0,,
+absent,993,spatula,253742,0,0,,
+absent,994,spear,152823,0,0,,
+absent,995,spectacles,382030,0,0,,
+absent,996,spice rack,342128,0,0,,
+absent,997,spider,526892,0,0,,
+absent,999,sponge,151962,0,0,,
+absent,1000,spoon,21167,0,0,,
+absent,1001,sportswear,448236,0,0,,
+absent,1002,spotlight,239627,0,0,,
+absent,1004,squirrel,19579,0,0,,
+absent,1006,stapler,239347,0,0,,
+absent,1007,starfish,206027,0,0,,
+absent,1008,statue,232692,0,0,,
+absent,1009,steak,76731,0,0,,
+absent,1011,steering wheel,239347,0,0,,
+absent,1012,stepladder,239627,0,0,,
+absent,1013,step stool,76731,0,0,,
+absent,1014,stereo,389566,0,0,,
+absent,1016,stirrer,488033,0,0,,
+absent,1017,stirrup,434279,0,0,,
+absent,1018,stool,491017,0,0,,
+absent,1019,stop sign,417055,0,0,,
+absent,1020,brake light,578922,0,0,,
+absent,1021,stove,191761,0,0,,
+absent,1022,strainer,561366,0,0,,
+absent,1023,strap,11813,0,0,,
+absent,1024,straw,344621,0,0,,
+absent,1025,strawberry,355325,0,0,,
+absent,1026,street sign,109055,0,0,,
+absent,1027,streetlight,412887,0,0,,
+absent,1028,string cheese,45070,0,0,,
+absent,1030,subwoofer,417055,0,0,,
+absent,1031,sugar bowl,481390,0,0,,
+absent,1033,suit,106266,0,0,,
+absent,1034,sunflower,501523,0,0,,
+absent,1035,sunglasses,127135,0,0,,
+absent,1036,sunhat,91654,0,0,,
+absent,1037,surfboard,50844,0,0,,
+absent,1038,sushi,91654,0,0,,
+absent,1039,mop,369757,0,0,,
+absent,1040,sweat pants,344875,0,0,,
+absent,1041,sweatband,117525,0,0,,
+absent,1042,sweater,96427,0,0,,
+absent,1043,sweatshirt,253171,0,0,,
+absent,1044,sweet potato,337222,0,0,,
+absent,1045,swimsuit,11813,0,0,,
+absent,1046,sword,526892,0,0,,
+absent,1047,syringe,197461,0,0,,
+absent,1048,Tabasco sauce,7873,0,0,,
+absent,1049,table-tennis table,535934,0,0,,
+absent,1050,table,132408,0,0,,
+absent,1051,table lamp,473237,0,0,,
+absent,1052,tablecloth,501523,0,0,,
+absent,1053,tachometer,431363,0,0,,
+absent,1055,tag,123321,0,0,,
+absent,1056,taillight,473237,0,0,,
+absent,1057,tambourine,106266,0,0,,
+absent,1059,tank,82180,0,0,,
+absent,1060,tank top,529528,0,0,,
+absent,1061,tape,93353,0,0,,
+absent,1062,tape measure,564091,0,0,,
+absent,1063,tapestry,535226,0,0,,
+absent,1064,tarp,7784,0,0,,
+absent,1065,tartan,403078,0,0,,
+absent,1066,tassel,239347,0,0,,
+absent,1067,tea bag,120853,0,0,,
+absent,1068,teacup,239347,0,0,,
+absent,1069,teakettle,466125,0,0,,
+absent,1070,teapot,314182,0,0,,
+absent,1071,teddy bear,289229,0,0,,
+absent,1072,telephone,32817,0,0,,
+absent,1073,telephone booth,144798,0,0,,
+absent,1074,telephone pole,409630,0,0,,
+absent,1076,television camera,403078,0,0,,
+absent,1077,television set,342128,0,0,,
+absent,1078,tennis ball,458768,0,0,,
+absent,1079,tennis racket,466567,0,0,,
+absent,1081,thermometer,307683,0,0,,
+absent,1082,thermos bottle,470121,0,0,,
+absent,1083,thermostat,479448,0,0,,
+absent,1085,thread,481390,0,0,,
+absent,1086,thumbtack,535506,0,0,,
+absent,1087,tiara,150638,0,0,,
+absent,1088,tiger,490084,0,0,,
+absent,1089,tights,303908,0,0,,
+absent,1090,timer,21167,0,0,,
+absent,1091,tinfoil,154213,0,0,,
+absent,1092,tinsel,186345,0,0,,
+absent,1093,tissue paper,73946,0,0,,
+absent,1094,toast,389566,0,0,,
+absent,1095,toaster,75393,0,0,,
+absent,1096,toaster oven,522156,0,0,,
+absent,1097,toilet,11813,0,0,,
+absent,1098,toilet tissue,473237,0,0,,
+absent,1099,tomato,184791,1,1,,
+absent,1100,tongs,498286,0,0,,
+absent,1101,toolbox,127135,0,0,,
+absent,1102,toothbrush,393569,0,0,,
+absent,1103,toothpaste,564301,0,0,,
+absent,1104,toothpick,26374,0,0,,
+absent,1105,cover,261732,0,0,,
+absent,1106,tortilla,481390,0,0,,
+absent,1107,tow truck,491017,0,0,,
+absent,1108,towel,496722,0,0,,
+absent,1109,towel rack,344621,0,0,,
+absent,1110,toy,138979,0,0,,
+absent,1111,tractor,159282,0,0,,
+absent,1112,traffic light,545826,0,0,,
+absent,1113,dirt bike,329542,0,0,,
+absent,1114,trailer truck,382030,0,0,,
+absent,1115,train,382030,0,0,,
+absent,1116,trampoline,489339,0,0,,
+absent,1117,tray,51326,0,0,,
+absent,1118,trench coat,403231,0,0,,
+absent,1120,tricycle,176446,0,0,,
+absent,1121,tripod,109916,0,0,,
+absent,1122,trousers,109916,0,0,,
+absent,1123,truck,221155,0,0,,
+absent,1125,trunk,180479,0,0,,
+absent,1127,turban,284282,0,0,,
+absent,1128,turkey,564091,0,0,,
+absent,1129,turnip,350051,0,0,,
+absent,1130,turtle,481390,0,0,,
+absent,1131,turtleneck,384523,0,0,,
+absent,1132,typewriter,300705,0,0,,
+absent,1133,umbrella,379842,0,0,,
+absent,1134,underwear,472282,0,0,,
+absent,1136,urinal,507575,0,0,,
+absent,1137,urn,374743,0,0,,
+absent,1138,vacuum cleaner,389566,0,0,,
+absent,1139,vase,259690,0,0,,
+absent,1140,vending machine,570169,0,0,,
+absent,1141,vent,436551,0,0,,
+absent,1142,vest,440529,0,0,,
+absent,1143,videotape,473237,0,0,,
+absent,1144,vinegar,7784,0,0,,
+absent,1145,violin,185265,0,0,,
+absent,1147,volleyball,257169,0,0,,
+absent,1148,vulture,466567,0,0,,
+absent,1149,waffle,545826,0,0,,
+absent,1150,waffle iron,472376,0,0,,
+absent,1151,wagon,570664,0,0,,
+absent,1152,wagon wheel,328030,0,0,,
+absent,1153,walking stick,315219,0,0,,
+absent,1154,wall clock,255912,0,0,,
+absent,1155,wall socket,308793,0,0,,
+absent,1156,wallet,120853,0,0,,
+absent,1159,washbasin,446409,0,0,,
+absent,1160,automatic washer,434279,0,0,,
+absent,1161,watch,91654,0,0,,
+absent,1162,water bottle,481390,0,0,,
+absent,1163,water cooler,266880,0,0,,
+absent,1164,water faucet,355325,0,0,,
+absent,1165,water heater,281924,0,0,,
+absent,1166,water jug,464130,0,0,,
+absent,1168,water scooter,227898,0,0,,
+absent,1169,water ski,109916,0,0,,
+absent,1170,water tower,301421,0,0,,
+absent,1171,watering can,132408,0,0,,
+absent,1172,watermelon,463618,0,0,,
+absent,1173,weathervane,561366,0,0,,
+absent,1174,webcam,131379,0,0,,
+absent,1175,wedding cake,561366,0,0,,
+absent,1176,wedding ring,324598,0,0,,
+absent,1177,wet suit,415727,0,0,,
+absent,1178,wheel,562989,0,0,,
+absent,1179,wheelchair,379842,0,0,,
+absent,1180,whipped cream,239347,0,0,,
+absent,1181,whistle,186345,0,0,,
+absent,1182,wig,123585,0,0,,
+absent,1183,wind chime,136772,0,0,,
+absent,1184,windmill,109916,0,0,,
+absent,1185,window box,66706,0,0,,
+absent,1186,windshield wiper,239347,0,0,,
+absent,1187,windsock,119452,0,0,,
+absent,1188,wine bottle,347335,0,0,,
+absent,1189,wine bucket,416256,0,0,,
+absent,1190,wineglass,314182,0,0,,
+absent,1191,blinder,443969,0,0,,
+absent,1192,wok,119452,0,0,,
+absent,1193,wolf,251344,0,0,,
+absent,1194,wooden spoon,120853,0,0,,
+absent,1195,wreath,501523,0,0,,
+absent,1196,wrench,120853,0,0,,
+absent,1197,wristband,21167,0,0,,
+absent,1198,wristlet,534639,0,0,,
+absent,1200,yogurt,370999,0,0,,
+absent,1201,yoke,369757,0,0,,
+absent,1202,zebra,199681,0,0,,
+absent,1203,zucchini,256518,0,0,,
+additional,3,airplane,81,1,1,0.98673,0.98673
+additional,3,airplane,2881,0,0,0,0
+additional,3,airplane,3035,1,1,0.87345,0.87345
+additional,3,airplane,5477,1,1,0.94588,0.94588
+additional,3,airplane,10342,1,1,0.68447,0.68447
+additional,3,airplane,13348,1,1,0.9801,0.9801
+additional,3,airplane,15236,1,1,0.88067,0.88067
+additional,3,airplane,15709,1,1,0.95107,0.95107
+additional,3,airplane,17147,1,1,0.98047,0.98047
+additional,3,airplane,22396,1,1,0.96754,0.96754
+additional,34,backpack,1000,0,0,0,0
+additional,34,backpack,12670,1,2,0.7927,0.91574
+additional,34,backpack,16837,1,1,0.55437,0.55437
+additional,34,backpack,20188,0,2,0,0.93736
+additional,34,backpack,24610,1,1,0.68906,0.68906
+additional,34,backpack,29833,0,0,0,0
+additional,34,backpack,30504,1,1,0.94416,0.94416
+additional,34,backpack,32887,2,2,0.59445,0.59445
+additional,34,backpack,39159,0,0,0,0
+additional,34,backpack,42855,0,0,0,0
+additional,94,bicycle,775,1,1,0.95569,0.95569
+additional,94,bicycle,2014,2,2,0.93326,0.93326
+additional,94,bicycle,3590,1,1,0.82653,0.82653
+additional,94,bicycle,4129,1,1,0.85355,0.85355
+additional,94,bicycle,6019,1,1,0.99176,0.99176
+additional,94,bicycle,6996,1,1,0.83792,0.83792
+additional,94,bicycle,7710,0,1,0,0.97106
+additional,94,bicycle,7819,1,1,0.96302,0.96302
+additional,94,bicycle,10363,0,0,0,0
+additional,94,bicycle,11361,1,1,0.87231,0.87231
+additional,118,boat,17570,1,1,0.42187,0.42187
+additional,118,boat,20571,0,1,0,0.45758
+additional,118,boat,23035,1,1,0.82952,0.82952
+additional,118,boat,27513,1,1,0.97647,0.97647
+additional,118,boat,31373,0,0,0,0
+additional,118,boat,36678,1,1,0.96472,0.96472
+additional,118,boat,43077,6,6,0.93408,0.93408
+additional,118,boat,46497,0,0,0,0
+additional,118,boat,47828,0,1,0,0.87492
+additional,118,boat,50006,4,4,0.9467,0.9467
+additional,127,book,2602,0,2,0,0.89722
+additional,127,book,3219,0,0,0,0
+additional,127,book,7753,2,2,0.97966,0.97966
+additional,127,book,20601,1,1,0.95464,0.95464
+additional,127,book,22879,1,1,0.97755,0.97755
+additional,127,book,30667,0,1,0,0.91722
+additional,127,book,35279,0,0,0,0
+additional,127,book,36022,1,1,0.74333,0.74333
+additional,127,book,37198,0,0,0,0
+additional,127,book,50794,0,0,0,0
+additional,133,bottle,7220,3,3,0.96635,0.96635
+additional,133,bottle,18819,0,0,0,0
+additional,133,bottle,19093,3,3,0.90139,0.90139
+additional,133,bottle,24072,0,1,0,0.9686
+additional,133,bottle,28287,1,2,0.93641,0.93641
+additional,133,bottle,29838,1,1,0.9455,0.9455
+additional,133,bottle,41110,0,0,0,0
+additional,133,bottle,44080,1,3,0.94765,0.94765
+additional,133,bottle,54218,1,2,0.95364,0.95364
+additional,133,bottle,59526,0,0,0,0
+additional,143,box,909,0,3,0,0.95435
+additional,143,box,4410,0,1,0,0.69575
+additional,143,box,5754,0,1,0,0.96656
+additional,143,box,20311,0,1,0,0.94188
+additional,143,box,21786,0,1,0,0.0
+additional,143,box,23025,0,1,0,0.825
+additional,143,box,26584,0,0,0,0
+additional,143,box,31625,0,0,0,0
+additional,143,box,35045,0,1,0,0.0
+additional,143,box,36693,0,0,0,0
+additional,173,bus,1584,3,3,0.94661,0.94661
+additional,173,bus,2006,1,1,0.9724,0.9724
+additional,173,bus,5037,1,1,0.97777,0.97777
+additional,173,bus,6148,1,1,0.9642,0.9642
+additional,173,bus,6811,1,1,0.90266,0.90266
+additional,173,bus,10056,2,2,0.97766,0.97766
+additional,173,bus,10244,1,1,0.98517,0.98517
+additional,173,bus,11494,1,1,0.80252,0.80252
+additional,173,bus,12155,1,1,0.98015,0.98015
+additional,173,bus,14886,1,1,0.95941,0.95941
+additional,207,car,1532,1,4,0.81135,0.91198
+additional,207,car,4426,1,1,0.98072,0.98072
+additional,207,car,7650,3,4,0.84118,0.84118
+additional,207,car,7713,2,2,0.91921,0.91921
+additional,207,car,12418,1,1,0.9258,0.9258
+additional,207,car,16180,0,1,0,0.63732
+additional,207,car,16838,1,1,0.92637,0.92637
+additional,207,car,17178,1,1,0.94989,0.94989
+additional,207,car,18661,0,2,0,0.77824
+additional,207,car,18837,0,0,0,0
+additional,225,cat,684,1,1,0.82518,0.82518
+additional,225,cat,825,1,1,0.98725,0.98725
+additional,225,cat,1323,1,1,0.96784,0.96784
+additional,225,cat,1675,1,1,0.96875,0.96875
+additional,225,cat,2295,1,1,0.99661,0.99661
+additional,225,cat,4795,1,1,0.96759,0.96759
+additional,225,cat,6945,0,0,0,0
+additional,225,cat,7319,1,1,0.9626,0.9626
+additional,225,cat,9830,1,1,0.98992,0.98992
+additional,225,cat,11244,1,1,0.89179,0.89179
+additional,230,cellular telephone,387,0,0,0,0
+additional,230,cellular telephone,1296,0,1,0,0.95709
+additional,230,cellular telephone,5430,0,0,0,0
+additional,230,cellular telephone,10130,0,0,0,0
+additional,230,cellular telephone,16598,1,1,0.96076,0.96076
+additional,230,cellular telephone,36660,3,3,0.9632,0.9632
+additional,230,cellular telephone,42528,1,1,0.95637,0.95637
+additional,230,cellular telephone,45989,1,1,0.87433,0.87433
+additional,230,cellular telephone,52902,1,1,0.97329,0.97329
+additional,230,cellular telephone,59972,1,1,0.9389,0.9389
+additional,232,chair,1993,1,1,0.94406,0.94406
+additional,232,chair,2752,2,3,0.9664,0.9664
+additional,232,chair,2988,1,1,0.99062,0.99062
+additional,232,chair,4108,1,1,0.94675,0.94675
+additional,232,chair,4180,0,0,0,0
+additional,232,chair,8114,3,3,0.93273,0.93273
+additional,232,chair,10092,0,0,0,0
+additional,232,chair,15382,0,0,0,0
+additional,232,chair,19131,0,0,0,0
+additional,232,chair,19994,1,1,0.95852,0.95852
+additional,344,cup,2157,0,2,0,0.80169
+additional,344,cup,3661,0,0,0,0
+additional,344,cup,13045,0,0,0,0
+additional,344,cup,17714,2,2,0.95979,0.95979
+additional,344,cup,20818,1,1,0.45243,0.45243
+additional,344,cup,22446,2,2,0.98151,0.98151
+additional,344,cup,22656,0,1,0,0.04538
+additional,344,cup,26828,0,0,0,0
+additional,344,cup,27717,1,1,0.96683,0.96683
+additional,344,cup,36034,1,1,0.97229,0.97229
+additional,378,dog,1025,1,1,0.96097,0.96097
+additional,378,dog,1622,1,1,0.96977,0.96977
+additional,378,dog,3862,0,0,0,0
+additional,378,dog,10219,1,1,0.94602,0.94602
+additional,378,dog,10276,2,2,0.97845,0.97845
+additional,378,dog,16950,4,4,0.94354,0.94354
+additional,378,dog,19528,1,1,0.98842,0.98842
+additional,378,dog,21048,0,1,0,0.97763
+additional,378,dog,22192,1,1,0.94835,0.94835
+additional,378,dog,22796,1,1,0.86119,0.86119
+additional,631,laptop computer,1503,1,1,0.96383,0.96383
+additional,631,laptop computer,2459,1,1,0.79518,0.79518
+additional,631,laptop computer,3483,0,0,0,0
+additional,631,laptop computer,4463,1,1,0.9245,0.9245
+additional,631,laptop computer,5804,1,1,0.97046,0.97046
+additional,631,laptop computer,8999,1,1,0.95951,0.95951
+additional,631,laptop computer,12991,1,1,0.9774,0.9774
+additional,631,laptop computer,14226,1,1,0.95883,0.95883
+additional,631,laptop computer,16322,1,1,0.95649,0.95649
+additional,631,laptop computer,19916,1,1,0.95074,0.95074
+additional,703,motorcycle,5018,1,1,0.50039,0.50039
+additional,703,motorcycle,7816,1,1,0.96211,0.96211
+additional,703,motorcycle,8181,1,1,0.99496,0.99496
+additional,703,motorcycle,14321,3,3,0.97417,0.97417
+additional,703,motorcycle,15596,2,2,0.94849,0.94849
+additional,703,motorcycle,15827,2,2,0.9781,0.9781
+additional,703,motorcycle,18317,3,3,0.9057,0.9057
+additional,703,motorcycle,18737,1,1,0.91742,0.91742
+additional,703,motorcycle,18866,2,2,0.98266,0.98266
+additional,703,motorcycle,19109,2,7,0.95966,0.95966
+additional,781,pen,35884,0,0,0,0
+additional,781,pen,561453,0,0,0,0
+additional,793,person,9891,1,2,0.94161,0.94161
+additional,793,person,11029,2,2,0.98477,0.98477
+additional,793,person,11511,5,5,0.92657,0.92657
+additional,793,person,11699,2,2,0.92638,0.92638
+additional,793,person,12224,2,2,0.94917,0.94917
+additional,793,person,14439,7,14,0.98017,0.98017
+additional,793,person,15335,3,3,0.95952,0.95952
+additional,793,person,15956,1,1,0.98728,0.98728
+additional,793,person,17582,2,3,0.97636,0.97636
+additional,793,person,17972,0,0,0,0
+additional,1115,train,1353,0,0,0,0
+additional,1115,train,6040,1,1,0.97282,0.97282
+additional,1115,train,9178,1,1,0.96886,0.96886
+additional,1115,train,9497,1,1,0.92651,0.92651
+additional,1115,train,10084,1,1,0.71998,0.71998
+additional,1115,train,13168,1,1,0.89745,0.89745
+additional,1115,train,14473,1,1,0.40257,0.40257
+additional,1115,train,15876,1,1,0.97557,0.97557
+additional,1115,train,21083,1,1,0.73254,0.73254
+additional,1115,train,22215,1,1,0.95286,0.95286
+additional,1123,truck,1523,2,2,0.95686,0.95686
+additional,1123,truck,7386,0,0,0,0
+additional,1123,truck,11673,0,0,0,0
+additional,1123,truck,16531,0,2,0,0.97984
+additional,1123,truck,26204,0,2,0,0.59852
+additional,1123,truck,29761,2,4,0.72218,0.9313
+additional,1123,truck,30328,2,2,0.86057,0.86057
+additional,1123,truck,31983,0,0,0,0
+additional,1123,truck,37857,0,0,0,0
+additional,1123,truck,48189,0,1,0,0.72029
+vehicle,3,vehicle,81,0,1,0,0.98673
+vehicle,3,vehicle,2881,0,0,0,0
+vehicle,3,vehicle,3035,3,5,0.0,0.87345
+vehicle,3,vehicle,5477,0,1,0,0.94588
+vehicle,3,vehicle,10342,3,5,0.0,0.68447
+vehicle,3,vehicle,13348,0,2,0,0.9801
+vehicle,3,vehicle,15236,0,1,0,0.88067
+vehicle,3,vehicle,15709,0,2,0,0.61249
+vehicle,3,vehicle,17147,0,1,0,0.98047
+vehicle,3,vehicle,22396,0,1,0,0.96754
+vehicle,94,vehicle,775,0,1,0,0.95569
+vehicle,94,vehicle,2014,2,3,0.0,0.93326
+vehicle,94,vehicle,3590,1,3,0.0,0.82653
+vehicle,94,vehicle,4129,0,2,0,0.85355
+vehicle,94,vehicle,6019,0,1,0,0.99176
+vehicle,94,vehicle,6996,0,1,0,0.83792
+vehicle,94,vehicle,7710,0,1,0,0.97106
+vehicle,94,vehicle,7819,1,4,0.03059,0.96302
+vehicle,94,vehicle,10363,0,1,0,0.0128
+vehicle,94,vehicle,11361,0,1,0,0.87231
+vehicle,118,vehicle,17570,0,1,0,0.42187
+vehicle,118,vehicle,20571,0,1,0,0.45758
+vehicle,118,vehicle,23035,0,1,0,0.82952
+vehicle,118,vehicle,27513,0,1,0,0.97647
+vehicle,118,vehicle,31373,0,0,0,0
+vehicle,118,vehicle,36678,0,1,0,0.96472
+vehicle,118,vehicle,43077,0,6,0,0.93408
+vehicle,118,vehicle,46497,0,0,0,0
+vehicle,118,vehicle,47828,0,2,0,0.87492
+vehicle,118,vehicle,50006,0,5,0,0.9467
+vehicle,173,vehicle,1584,1,3,0.94387,0.94661
+vehicle,173,vehicle,2006,0,1,0,0.9724
+vehicle,173,vehicle,5037,1,2,0.0,0.97777
+vehicle,173,vehicle,6148,0,1,0,0.9642
+vehicle,173,vehicle,6811,6,15,0.90266,0.90266
+vehicle,173,vehicle,10056,2,4,0.0,0.97766
+vehicle,173,vehicle,10244,1,1,0.98517,0.98517
+vehicle,173,vehicle,11494,0,1,0,0.80252
+vehicle,173,vehicle,12155,0,1,0,0.98015
+vehicle,173,vehicle,14886,1,3,0.00074,0.95941
+vehicle,207,vehicle,1532,2,5,0.91198,0.97259
+vehicle,207,vehicle,4426,1,1,0.98072,0.98072
+vehicle,207,vehicle,7650,2,5,0.74199,0.89482
+vehicle,207,vehicle,7713,1,2,0.836,0.91921
+vehicle,207,vehicle,12418,0,2,0,0.9258
+vehicle,207,vehicle,16180,0,1,0,0.71739
+vehicle,207,vehicle,16838,0,1,0,0.92637
+vehicle,207,vehicle,17178,0,1,0,0.94989
+vehicle,207,vehicle,18661,0,4,0,0.77824
+vehicle,207,vehicle,18837,0,2,0,0.88884
+vehicle,703,vehicle,5018,0,2,0,0.50039
+vehicle,703,vehicle,7816,0,1,0,0.96211
+vehicle,703,vehicle,8181,1,2,0.0,0.99496
+vehicle,703,vehicle,14321,0,3,0,0.97417
+vehicle,703,vehicle,15596,0,2,0,0.94849
+vehicle,703,vehicle,15827,1,6,0.01996,0.9781
+vehicle,703,vehicle,18317,0,5,0,0.9057
+vehicle,703,vehicle,18737,0,1,0,0.91742
+vehicle,703,vehicle,18866,1,3,0.0,0.88437
+vehicle,703,vehicle,19109,0,12,0,0.95966
+vehicle,1115,vehicle,1353,0,0,0,0
+vehicle,1115,vehicle,6040,0,2,0,0.97282
+vehicle,1115,vehicle,9178,0,1,0,0.96886
+vehicle,1115,vehicle,9497,0,1,0,0.92651
+vehicle,1115,vehicle,10084,0,1,0,0.71998
+vehicle,1115,vehicle,13168,0,1,0,0.89745
+vehicle,1115,vehicle,14473,0,1,0,0.40257
+vehicle,1115,vehicle,15876,0,1,0,0.97557
+vehicle,1115,vehicle,21083,0,1,0,0.73254
+vehicle,1115,vehicle,22215,0,1,0,0.95286
+vehicle,1123,vehicle,1523,2,3,0.04304,0.95686
+vehicle,1123,vehicle,7386,0,0,0,0
+vehicle,1123,vehicle,11673,0,0,0,0
+vehicle,1123,vehicle,16531,2,4,0.79283,0.97984
+vehicle,1123,vehicle,26204,3,8,0.11216,0.7449
+vehicle,1123,vehicle,29761,1,4,0.72218,0.9313
+vehicle,1123,vehicle,30328,1,14,0.0,0.86057
+vehicle,1123,vehicle,31983,0,1,0,0.0875
+vehicle,1123,vehicle,37857,0,0,0,0
+vehicle,1123,vehicle,48189,0,1,0,0.72029

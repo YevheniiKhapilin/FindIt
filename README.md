@@ -2,7 +2,7 @@
 
 Find an object in a live camera view by typing its name or selecting it in a photo. When the search matches, a green box follows the object. The camera keeps running when the object leaves.
 
-[Download FindIt](https://github.com/YevheniiKhapilin/FindIt/releases) · [Test results](docs/testing.md)
+[Download FindIt](https://github.com/YevheniiKhapilin/FindIt/releases) · [Recognition tests](docs/recognition.md) · [Earlier tests](docs/testing.md)
 
 ![FindIt locating headphones in the sample scene](docs/preview.png)
 
@@ -20,6 +20,10 @@ Try the three thumbnails below the picture before starting the camera. Each scen
 
 Enter an English name and press Return. Try a colour, relative size or shape. For example, “large white mug” checks the colour inside the segmented object and the size of its box. “Blue square” uses OpenCV contours. Small covers less than 5% of the frame, large covers at least 20%. These are apparent sizes, not physical measurements.
 
+- **Eyes and mouth** · Keep the whole face in view. Try “eyes”, “right eye”, “eyebrows”, “iris”, “nose”, “lips”, “chin” or “face”. Left and right follow the picture. The outline stays clear of text. Partial faces, glare, covered features and strong angles can give unreliable landmarks.
+- **Vehicles and boxes** · “Vehicle” includes cars, bicycles, boats, aircraft and trains. Narrow it to “bus” or “truck” for a specific type. “Box” includes cartons and crates.
+- **Anatomy drawings** · Show one illustration with a clear margin on a plain background. Try “brain”, “kidneys”, “lungs” or “heart diagram”. This experimental search often misses outline drawings. A camera cannot see internal organs through a body.
+
 For your own item, outline it in one or more reference photos. Match appearance compares DINOv2 features. It can confuse copies of the same item. Pattern, brand, material and text recognition are not supported. The interface flags known unsupported details and warns when several words are treated as a single name. Open vocabulary does not guarantee every name or description will work.
 
 ## Camera controls
@@ -36,6 +40,8 @@ If the view is blank, check permissions, close other camera apps and try a diffe
 The camera preview runs independently from inference. The client sends a single JPEG at a time with a sequence number and timestamp. FastAPI authenticates the WebSocket and runs the detector on one worker. The desktop uses loopback. The phone uses TLS with a separate random token. The frontend discards changed regions and results older than 500 ms. A match needs three of five processed frames. Two seconds of absence reset the search.
 
 YOLOE-26s proposes segmented regions using the published LVIS embeddings. A CLIP image and text comparison checks each candidate against the requested name and competing descriptions. The text encoder can score names outside the proposal vocabulary. Visual prompts use a second YOLOE instance. ByteTrack assigns target IDs. The green percentage is a detection score or contour fit, not a calibrated probability.
+
+Facial searches load YuNet and a 478-point landmark model on demand. These run on the CPU and skip the general object and crop models for each frame. The face score gates the whole landmark fit. Individual points can still be wrong, especially on covered features. FindIt does not identify people or save face templates. For isolated anatomy drawings, a foreground mask locates the illustration and CLIP compares it with other subjects. Facial and diagram searches only mark the requested target.
 
 ## Development
 
