@@ -17,6 +17,7 @@ class EngineTests(unittest.TestCase):
         region = [0.2, 0.2, 0.9, 0.9]
         part = [0.25, 0.25, 0.5, 0.5]
         self.assertTrue(part_of_other(part, "headphone", [(region, "headphone")]))
+        self.assertTrue(part_of_other(part, "headset", [(region, "headphone")]))
         self.assertFalse(part_of_other(part, "cup", [(region, "headphone")]))
         self.assertFalse(part_of_other(part, "headphone", [(part, "headphone")]))
         self.assertFalse(

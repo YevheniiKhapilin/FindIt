@@ -53,7 +53,10 @@ def nested(a, b):
 def part_of_other(box, alternative, regions):
     """Reject an ambiguous part when the whole supports the same competing name."""
     return any(
-        label == alternative and area(outer) > 1.8 * area(box) and nested(box, outer)
+        # A crop of an earpiece and the full pair can use different LVIS labels.
+        (label == alternative or {label, alternative} == {"headset", "headphone"})
+        and area(outer) > 1.8 * area(box)
+        and nested(box, outer)
         for outer, label in regions
     )
 
