@@ -33,3 +33,23 @@ class Categories(unittest.TestCase):
         self.assertEqual(proposals("glasses", self.aliases), ("glasses",))
         self.assertEqual(proposals("books", self.aliases), ("book",))
         self.assertEqual(proposals("unknown object", self.aliases), ())
+
+    def test_device_names(self):
+        names = {
+            "laptop computer",
+            "telephone",
+            "cellular telephone",
+            "headphone",
+            "earphone",
+            "headset",
+            "earpiece",
+        }
+        for label in ("laptop", "laptops", "laptop computer"):
+            self.assertEqual(proposals(label, names), ("laptop computer",))
+        for label in ("headphones", "headphone", "headset", "earphones", "earbuds"):
+            self.assertEqual(
+                set(proposals(label, names)),
+                {"headphone", "headset", "earphone", "earpiece"},
+            )
+        self.assertIn("cellular telephone", proposals("phone", names))
+        self.assertNotIn("telephone", proposals("smartphone", names))

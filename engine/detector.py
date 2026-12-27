@@ -12,7 +12,7 @@ from ultralytics import YOLOE
 from ultralytics.engine.results import Boxes
 from ultralytics.trackers.byte_tracker import BYTETracker
 
-from .categories import proposals
+from .categories import DESK_ITEMS, proposals
 from .details import flat_shapes, parse, verify
 from .facial import FacialFeatures, feature
 from .illustrations import Illustrations, illustration
@@ -194,10 +194,10 @@ class Detector:
         else:
             name = self.query.name
             words = proposals(name, self.aliases)
-            self.verifier.configure(name, words if len(words) > 1 else ())
+            self.verifier.configure(name, words)
             self.exact = bool(words)
             self.names_for_query = words
-            indices = [self.aliases[w] for w in words]
+            indices = list(dict.fromkeys(self.aliases[w] for w in words))
             if not indices:
                 indices = [self.verifier.nearest(self.aliases)]
             prompts = self.background[:, indices]
@@ -205,6 +205,35 @@ class Detector:
         vectors = torch.cat([prompts, self.background], dim=1)
         self.model.set_classes(
             [label] * self.count + self.names, vectors.to(self.device)
+        )
+
+    def _second_look(self, image, compact, pad, dims):
+        """Check only the best discarded proposal against the independent crop model."""
+        idx = compact[:, 4].argmax()
+        x, y, w, h, fg, bg, strongest = compact[idx]
+        if fg < 0.04 or (fg >= self.threshold and fg + 0.05 >= bg):
+            return None
+        box = np.clip(
+            (np.array([x - w / 2, y - h / 2, x + w / 2, y + h / 2]) - pad) / dims, 0, 1
+        )
+        if min(box[2:] - box[:2]) < 0.02:
+            return None
+        sim, gap, best = self.verifier.check(image, box, time.monotonic())
+        # Keep low scoring regions only with independent visual evidence.
+        agrees = self.names[int(strongest)] in self.names_for_query
+        margin = 0.028 if agrees and fg >= 0.15 else 0.018 if fg >= 0.08 else 0.008
+        if sim < 0.265 or gap > margin:
+            return None
+        score = min(0.60, float(fg) + max(0, sim - 0.23) * 3.2)
+        if score < self.threshold:
+            return None
+        return dict(
+            box=box.round(5).tolist(),
+            score=round(score, 3),
+            label=self.label,
+            is_target=True,
+            rank=sim - 0.65 * gap + 0.16 * float(fg),
+            alternative=best if gap > 0 else None,
         )
 
     @torch.inference_mode()
@@ -404,6 +433,16 @@ class Detector:
                 (hits if target else others).append(item)
                 if len(seen) >= 30:
                     break
+        if (
+            not self.photo
+            and self.threshold <= 0.60
+            and DESK_ITEMS.intersection(self.names_for_query)
+            and not (self.query.shape or self.query.colors or self.query.size)
+        ):
+            extra = self._second_look(image, compact, pad, dims)
+            if extra and not any(nested(extra["box"], hit["box"]) for hit in hits):
+                hits.append(extra)
+                others = [o for o in others if not nested(o["box"], extra["box"])]
         hits = [
             hit
             for hit in hits
