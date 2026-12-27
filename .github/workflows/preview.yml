@@ -1,0 +1,57 @@
+name: Prepare desktop preview
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: Numeric ID of an empty draft release pointing at this commit
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - run: bash scripts/build.sh
+      - name: Check signed Mac bundle and bundled models
+        run: |
+          codesign --verify --strict dist/FindIt.app
+          runtime="$PWD/dist/FindIt.app/Contents/Resources"
+          export YOLO_OFFLINE=true YOLO_AUTOINSTALL=false
+          "$runtime/runtime/bin/python3.12" -E -s -B "$runtime/app/server.py" > boot.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for i in {1..120}; do
+            if grep -q '^FINDIT ' boot.log; then break; fi
+            sleep 1
+          done
+          url=$(awk '/^FINDIT /{print $2}' boot.log)
+          test -n "$url"
+          .build/python/cpython-3.12.16-macos-aarch64-none/bin/python3 tests/stream.py "$url"
+          (cd dist && shasum -a 256 -c SHA256SUMS)
+      - name: Upload verified archives to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ inputs.release_id }}
+        run: |
+          [[ "$RELEASE_ID" =~ ^[0-9]+$ ]]
+          path="repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID"
+          gh api "$path" | jq -e --arg sha "$GITHUB_SHA" '.draft and .target_commitish == $sha and (.assets | length == 0)'
+          for file in dist/FindIt-Mac.zip dist/FindIt-Windows-CPU.zip dist/SHA256SUMS; do
+            name=$(basename "$file")
+            digest="sha256:$(shasum -a 256 "$file" | cut -d" " -f1)"
+            curl --fail-with-body --silent --show-error \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/octet-stream" \
+              --data-binary "@$file" \
+              "https://uploads.github.com/$path/assets?name=$name" |
+              jq -e --arg digest "$digest" '.state == "uploaded" and .digest == $digest'
+          done
