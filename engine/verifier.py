@@ -73,6 +73,7 @@ class Verifier:
         self.synonyms = {
             word: group.split("/") for group in groups for word in group.split("/")
         }
+        self.word_index = {word: i for i, word in enumerate(self.words)}
         self.cache = []
 
     def encode(self, rgb):
@@ -86,8 +87,13 @@ class Verifier:
             )[0]
         )[0]
 
-    def configure(self, name):
+    def configure(self, name, variants=()):
         self.prompts = embed(self.text, self.synonyms.get(name, [name]))
+        extra = [
+            self.word_index[w] for w in variants if w != name and w in self.word_index
+        ]
+        if extra:
+            self.prompts = np.concatenate([self.prompts, self.bg[extra]])
         scores = (self.bg @ self.prompts.T).max(axis=1)
         self.affinities = dict(zip(self.words, scores))
         self.cache.clear()

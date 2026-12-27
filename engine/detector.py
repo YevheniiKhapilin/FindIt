@@ -12,6 +12,7 @@ from ultralytics import YOLOE
 from ultralytics.engine.results import Boxes
 from ultralytics.trackers.byte_tracker import BYTETracker
 
+from .categories import proposals
 from .details import flat_shapes, parse, verify
 from .facial import FacialFeatures, feature
 from .state import SearchState, compete
@@ -180,13 +181,14 @@ class Detector:
                 self.references = np.stack(refs)
         else:
             name = self.query.name
-            self.verifier.configure(name)
-            idx = self.aliases.get(name, self.aliases.get(name.removesuffix("s")))
-            self.exact = idx is not None
-            if idx is None:
-                # The text model still scores any new name against all region crops.
-                idx = self.verifier.nearest(self.aliases)
-            prompts = self.background[:, idx : idx + 1]
+            words = proposals(name, self.aliases)
+            self.verifier.configure(name, words if len(words) > 1 else ())
+            self.exact = bool(words)
+            self.names_for_query = words
+            indices = [self.aliases[w] for w in words]
+            if not indices:
+                indices = [self.verifier.nearest(self.aliases)]
+            prompts = self.background[:, indices]
         self.count = prompts.shape[1]
         vectors = torch.cat([prompts, self.background], dim=1)
         self.model.set_classes(
@@ -211,10 +213,7 @@ class Detector:
         fg = raw[4 : 4 + self.count].amax(0)
         bg, ids = raw[4 + self.count : 4 + self.count + len(self.names)].max(0)
         compact = (
-            torch.cat([raw[:4], fg[None], bg[None], ids.float()[None], raw[4:5]])
-            .cpu()
-            .numpy()
-            .T
+            torch.cat([raw[:4], fg[None], bg[None], ids.float()[None]]).cpu().numpy().T
         )
         indices = np.flatnonzero(
             np.maximum(compact[:, 4], compact[:, 5]) >= self.threshold
@@ -245,13 +244,12 @@ class Detector:
                 if not len(group):
                     continue
                 fg = float(group[:, 4].max())
-                _, _, _, _, _, bg, idx, _ = group[group[:, 5].argmax()]
+                _, _, _, _, _, bg, idx = group[group[:, 5].argmax()]
                 target = compete(fg, float(bg), self.threshold, self.photo)
                 if (
                     not self.photo
-                    and group[:, 7].max() >= 0.48
-                    and fg >= max(0.62, self.threshold)
-                    and fg + 0.17 >= bg
+                    and fg >= max(0.40, self.threshold)
+                    and fg + (0.17 if fg >= 0.62 else 0.11) >= bg
                 ):
                     target = True
                 other_label = self.names[int(idx)]
@@ -299,6 +297,18 @@ class Detector:
                             margin = max(margin, 0.045)
                         if (direct or fg > 0.15) and bg > 0.80:
                             margin = max(margin, 0.028)
+                        # A box and its contents often share the crop. When the
+                        # region model independently agrees on the category,
+                        # allow a stronger competing description in the crop.
+                        if direct and other_label in self.names_for_query:
+                            if fg >= 0.85:
+                                margin = max(margin, 0.08)
+                            elif fg >= 0.65:
+                                margin = max(margin, 0.055)
+                            elif fg >= 0.40:
+                                margin = max(margin, 0.04)
+                        elif direct and fg >= 0.72 and fg + 0.035 >= bg:
+                            margin = max(margin, 0.055 if fg < 0.85 else 0.08)
                         target = (
                             sim >= (0.20 if direct else 0.251) and deficit <= margin
                         )
