@@ -251,7 +251,7 @@ category,291,coloring material,69884,0,0,0,0
 category,293,pacifier,317365,0,0,0,0
 category,294,comic book,520077,0,0,0,0
 category,295,compass,202070,0,0,0,0
-category,296,computer keyboard,406366,0,0,0,0
+category,296,computer keyboard,406366,0,1,0,0.19866
 category,297,condiment,485506,1,1,0.95912,0.95912
 category,298,cone,439423,3,3,0.97828,0.97828
 category,299,control,402765,1,1,0.99454,0.99454
@@ -347,7 +347,7 @@ category,405,dumbbell,420515,0,0,0,0
 category,406,dumpster,220310,1,1,0.96645,0.96645
 category,407,dustpan,30357,0,0,0,0
 category,408,eagle,191014,1,1,0.9782,0.9782
-category,409,earphone,163692,1,1,0.006,0.006
+category,409,earphone,163692,1,2,0.006,0.97089
 category,410,earplug,514241,0,0,0,0
 category,411,earring,473237,0,0,0,0
 category,412,easel,545826,0,0,0,0
@@ -879,7 +879,7 @@ category,1030,subwoofer,406303,0,0,0,0
 category,1031,sugar bowl,528664,0,0,0,0
 category,1033,suit,242789,0,0,0,0
 category,1034,sunflower,377651,1,1,0.81505,0.81505
-category,1035,sunglasses,311922,0,0,0,0
+category,1035,sunglasses,311922,0,1,0,0.9488
 category,1036,sunhat,491857,3,3,0.96154,0.96154
 category,1037,surfboard,489339,1,1,0.99636,0.99636
 category,1038,sushi,470121,4,8,0.92924,0.96544
@@ -2210,7 +2210,7 @@ additional,378,dog,22192,1,1,0.94835,0.94835
 additional,378,dog,22796,1,1,0.86119,0.86119
 additional,631,laptop computer,1503,1,1,0.96383,0.96383
 additional,631,laptop computer,2459,1,1,0.79518,0.79518
-additional,631,laptop computer,3483,0,0,0,0
+additional,631,laptop computer,3483,0,1,0,0.98454
 additional,631,laptop computer,4463,1,1,0.9245,0.9245
 additional,631,laptop computer,5804,1,1,0.97046,0.97046
 additional,631,laptop computer,8999,1,1,0.95951,0.95951

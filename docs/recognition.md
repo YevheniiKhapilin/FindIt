@@ -23,9 +23,9 @@ Landmark estimates can drift behind glasses, masks or hands. Side views and crop
 
 | Search set | Searches | 0.1.1 | 0.2.0 |
 | --- | ---: | ---: | ---: |
-| Categories located | 1,035 | 337 | 351 |
+| Categories located | 1,035 | 337 | 353 |
 | False alarms on absent targets | 1,034 | 4 | 4 |
-| Extra everyday examples located | 192 | 126 | 145 |
+| Extra everyday examples located | 192 | 126 | 146 |
 | Broad “vehicle” searches located | 80 | 9 | 68 |
 
 The extra set uses separate images in ascending ID order, with up to ten per category and a labeled box covering more than 2.5% of the frame. “Vehicle” reuses 80 of those images. It must match the annotated vehicle type in each picture. On the additional examples, “box” rose from 0 to 5 of 10, “car” from 7 to 9 and “truck” from 3 to 6. Both pen examples were missed. These small groups are useful for catching regressions. They cannot establish accuracy for all boxes, pens or vehicles.
@@ -33,6 +33,26 @@ The extra set uses separate images in ascending ID order, with up to ten per cat
 Each object probe uses a single JPEG with a 640-pixel long edge at quality 78. When the parser flags an unsupported detail, the test retries the literal name. A positive image needs one correct box. Extra incorrect boxes on the same image do not count against this measure. Family names may cover multiple labels. The results include development examples and depend on the platform and runtime. They do not measure live frame rate, every instance, or performance in an arbitrary room.
 
 The four absent searches that still produced matches were “kitchen sink”, “mixer”, “runner” and “tomato”. For a separate regression check, the moving headphones sample produced zero green frames in a 60-frame mouse search. The [two mouse examples](testing.md) each produced 58 green frames out of 60. The first two frames are used to confirm the match.
+
+## Everyday search names
+
+We also tested the [short names](devices.csv) used in the search bar against the [first 0.2.0 candidate](https://github.com/YevheniiKhapilin/FindIt/tree/97eba6b). “Laptop” previously missed a direct proposal for “laptop computer”. “Headphones” now checks headset, headphone and earphone descriptions together. When regions overlap, ranking uses the requested object's score so a high score for a computer mouse on an earcup does not outweigh the full pair.
+
+| Search | Photos | Earlier candidate | Final |
+| --- | ---: | ---: | ---: |
+| Headphones | 43 | 4 | 23 |
+| Laptop | 40 | 16 | 32 |
+| Phone | 12 | 7 | 10 |
+| Monitor | 12 | 2 | 7 |
+| Sunglasses | 12 | 4 | 9 |
+| Camera | 12 | 3 | 4 |
+| Keyboard | 12 | 10 | 10 |
+| Mouse | 12 | 10 | 10 |
+| Remote | 12 | 11 | 11 |
+
+This focused set uses LVIS boxes over 0.1% of the image area. It includes the 40 largest earphone examples and three headset examples, 20 large and 20 middle-ranked laptops, and the 12 largest examples per other category. Some photos overlap the category checks. We used these examples to guide development. Small earbuds, partial objects and clutter remain difficult.
+
+Across these 167 probes the number located went from 67 to 116. An additional 180 searches used 30 absent examples each for headphones, laptops, phones, monitors, cameras and sunglasses. The earlier candidate returned no boxes. The final candidate returned one phone match in an image labeled as missing a cellular phone.
 
 ## Drawings
 
@@ -50,6 +70,8 @@ python scripts/benchmark.py --subset jobs --output categories.csv
 python scripts/benchmark.py --subset negative --output absent.csv
 python scripts/benchmark.py --subset extra --output everyday.csv
 python scripts/benchmark.py --subset vehicles --output vehicles.csv
+python scripts/benchmark.py --subset tech --output devices.csv
+python scripts/benchmark.py --subset techneg --output devices-absent.csv
 ```
 
 Add `--resume` to continue an interrupted run with the same subset and output file. Use `--size 416` or `--size 512` with the face benchmark for smaller inputs. To try the browser test with a simulated face, set `FACE_SAMPLE` to a local JPEG of a single, fully visible face and run `node tests/camera.cjs`. The test expects two eyes and one mouth. It also checks camera cancellation, access errors, a disconnected track, frozen video and track release.

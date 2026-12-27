@@ -22,6 +22,59 @@ ARCHIVE = "https://dl.fbaipublicfiles.com/LVIS/lvis_v1_val.json.zip"
 DIGEST = "5cae9a3c79aadb667550c2b5dcf7f4d86e059a41ec91ef690225b667e28e9ba5"
 
 
+def electronics(images, boxes):
+    """Test the short names someone might type at a desk."""
+    names = {
+        409: "headphones",
+        551: "headphones",
+        631: "laptop",
+        230: "phone",
+        296: "keyboard",
+        705: "mouse",
+        698: "monitor",
+        189: "camera",
+        1035: "sunglasses",
+        881: "remote",
+    }
+    cases = {key: {} for key in names}
+    for (key, image), regions in boxes.items():
+        if key in cases:
+            cases[key][image] = max((r - x) * (b - y) for x, y, r, b in regions)
+
+    def job(key, image, regions):
+        return dict(
+            category=key,
+            name=names[key],
+            image=image,
+            split=images[image]["coco_url"].split("/")[-2],
+            boxes=regions,
+        )
+
+    positive = []
+    for key, areas in cases.items():
+        order = [
+            i for i in sorted(areas, key=lambda i: (-areas[i], i)) if areas[i] > 0.001
+        ]
+        if key == 631 and len(order) > 40:
+            middle = len(order) // 2
+            order = order[:20] + order[middle : middle + 20]
+        else:
+            order = order[: 40 if names[key] == "headphones" else 12]
+        positive.extend(job(key, i, boxes[key, i]) for i in order)
+    known = {j["image"] for j in positive}
+    negative = []
+    for key in (409, 631, 230, 698, 189, 1035):
+        ids = [
+            i
+            for i, im in images.items()
+            if key in im["neg_category_ids"]
+            and i not in known
+            and not (key == 409 and i in cases[551])
+        ]
+        negative.extend(job(key, i, []) for i in ids[:30])
+    return {"tech": positive, "techneg": negative}
+
+
 def dataset():
     archive = CACHE / "val.zip"
     if not archive.exists():
@@ -147,7 +200,13 @@ def dataset():
         "airplane",
     }
     vehicles = [dict(j, name="vehicle") for j in extra if j["name"] in transport]
-    return {"jobs": jobs, "extra": extra, "negative": neg, "vehicles": vehicles}
+    return {
+        "jobs": jobs,
+        "extra": extra,
+        "negative": neg,
+        "vehicles": vehicles,
+        **electronics(images, boxes),
+    }
 
 
 def fetch(job):
@@ -258,7 +317,9 @@ if __name__ == "__main__":
     parser.add_argument("--download", action="store_true")
     parser.add_argument("--output", type=Path)
     parser.add_argument(
-        "--subset", choices=("jobs", "negative", "extra", "vehicles"), default="jobs"
+        "--subset",
+        choices=("jobs", "negative", "extra", "vehicles", "tech", "techneg"),
+        default="jobs",
     )
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()

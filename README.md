@@ -21,6 +21,7 @@ Try the three thumbnails below the picture before starting the camera. Each scen
 Enter an English name and press Return. Try a colour, relative size or shape. For example, “large white mug” checks the colour inside the segmented object and the size of its box. “Blue square” uses OpenCV contours. Small covers less than 5% of the frame, large covers at least 20%. These are apparent sizes, not physical measurements.
 
 - **Eyes and mouth** · Keep the whole face in view. Try “eyes”, “right eye”, “eyebrows”, “iris”, “nose”, “lips”, “chin” or “face”. Left and right follow the picture. The outline stays clear of text. Partial faces, glare, covered features and strong angles can give unreliable landmarks.
+- **Desk items** · Try “headphones”, “laptop”, “phone” or “monitor”. Keep the full outline in view, including the headband or the keyboard. Use Detail for small earbuds.
 - **Vehicles and boxes** · “Vehicle” includes cars, bicycles, boats, aircraft and trains. Narrow it to “bus” or “truck” for a specific type. “Box” includes cartons and crates.
 - **Anatomy drawings** · Show one illustration with a clear margin on a plain background. Try “brain”, “kidneys”, “lungs” or “heart diagram”. This experimental search often misses outline drawings. A camera cannot see internal organs through a body.
 
