@@ -279,6 +279,13 @@ function describe(info) {
     box.hidden = true;
     return;
   }
+  if (info.diagram) {
+    box.hidden = false;
+    box.classList.remove("warn");
+    box.textContent =
+      "Show one drawing on a plain background. The camera can’t see inside a body.";
+    return;
+  }
   if (info.facial) {
     box.hidden = false;
     box.classList.remove("warn");

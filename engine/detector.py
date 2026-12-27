@@ -15,6 +15,7 @@ from ultralytics.trackers.byte_tracker import BYTETracker
 from .categories import proposals
 from .details import flat_shapes, parse, verify
 from .facial import FacialFeatures, feature
+from .illustrations import Illustrations, illustration
 from .state import SearchState, compete
 from .verifier import Verifier
 
@@ -103,6 +104,7 @@ class Detector:
             }
             self.background = torch.from_numpy(data["vectors"])
         self.facial = None
+        self.illustrations = None
         self.identity = None
         self.verifier = Verifier()
         self.clear()
@@ -156,6 +158,13 @@ class Detector:
         if self.query.unsupported or not self.query.name:
             raise ValueError("Unverified details. Simplify the name or use photos.")
         self.face_search = not self.photo and feature(self.query.name) is not None
+        self.diagram = None
+        if not (self.photo or self.query.shape or self.query.colors or self.query.size):
+            self.diagram = illustration(self.query.name)
+        if self.diagram:
+            if self.illustrations is None:
+                self.illustrations = Illustrations(self.verifier)
+            return
         if self.face_search:
             if self.facial is None:
                 self.facial = FacialFeatures()
@@ -197,6 +206,10 @@ class Detector:
 
     @torch.inference_mode()
     def detect(self, image):
+        if self.diagram:
+            return self.illustrations.detect(
+                image, self.diagram, self.label, self.threshold
+            )
         if self.face_search:
             return self.facial.detect(
                 image, self.query, self.label, self.threshold, self.size

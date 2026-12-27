@@ -64,7 +64,12 @@ def configure(data):
         return dict(details=vars(q), blocked=True)
     model = detector.result()
     model.configure(*config)
-    return dict(details=vars(q), configured=True, facial=model.face_search)
+    return dict(
+        details=vars(q),
+        configured=True,
+        facial=model.face_search,
+        diagram=bool(model.diagram),
+    )
 
 
 def process(data):
