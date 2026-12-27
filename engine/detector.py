@@ -197,6 +197,7 @@ class Detector:
             self.verifier.configure(name, words)
             self.exact = bool(words)
             self.names_for_query = words
+            self.desk_item = bool(DESK_ITEMS.intersection(words))
             indices = list(dict.fromkeys(self.aliases[w] for w in words))
             if not indices:
                 indices = [self.verifier.nearest(self.aliases)]
@@ -321,6 +322,7 @@ class Detector:
                         and not related
                     ):
                         continue
+                    evidence = fg
                     if direct or (
                         len(seen) <= 12 and bg >= max(self.threshold, minimum)
                     ):
@@ -379,7 +381,15 @@ class Detector:
                                 )
                             ):
                                 continue
-                            fg = float(bg)
+                            # A high score for a different object (such as
+                            # a mouse on an earcup) must not outrank a whole
+                            # device with independent proposal support.
+                            if self.desk_item:
+                                fg = max(evidence, min(float(bg), sim))
+                                if fg < self.threshold:
+                                    continue
+                            else:
+                                fg = float(bg)
                         if not target:
                             if (
                                 best == self.query.name
@@ -428,7 +438,10 @@ class Detector:
                     item["rank"] = (
                         fg
                         if self.photo
-                        else sim - 0.65 * deficit + 0.16 * fg + (0.04 if direct else 0)
+                        else sim
+                        - 0.65 * deficit
+                        + 0.16 * (evidence if self.desk_item else fg)
+                        + (0.04 if direct else 0)
                     )
                 (hits if target else others).append(item)
                 if len(seen) >= 30:
@@ -436,7 +449,7 @@ class Detector:
         if (
             not self.photo
             and self.threshold <= 0.60
-            and DESK_ITEMS.intersection(self.names_for_query)
+            and self.desk_item
             and not (self.query.shape or self.query.colors or self.query.size)
         ):
             extra = self._second_look(image, compact, pad, dims)

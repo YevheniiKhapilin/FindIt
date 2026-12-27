@@ -109,10 +109,22 @@ with connect(endpoint, origin=origin, proxy=None) as ws:
         data = cv2.imencode(".jpg", frame, [1, 78])[1].tobytes()
         set_target("mouse", size=size)
         assert not any(send(i, data)["detections"] for i in range(3)), size
+        set_target("laptop", size=size)
+        result = [send(i, data) for i in range(3)][-1]
+        assert any(
+            d["is_target"] and d["box"][0] < 0.1 and 0.18 < d["box"][2] < 0.4
+            for d in result["detections"]
+        ), (size, result)
         set_target("headphones", size=size)
         for i in range(3):
             result = send(i, data)
         assert result["state"] == "found", result
+        targets = [d["box"] for d in result["detections"] if d["is_target"]]
+        assert (
+            len(targets) == 1
+            and 0.25 < targets[0][0] < 0.36
+            and 0.62 < targets[0][2] < 0.76
+        ), (size, targets)
         start = time.monotonic()
         for i in range(30):
             send(i + 3, data)
