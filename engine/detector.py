@@ -322,6 +322,15 @@ class Detector:
                                 margin = max(margin, 0.04)
                         elif direct and fg >= 0.72 and fg + 0.035 >= bg:
                             margin = max(margin, 0.055 if fg < 0.85 else 0.08)
+                        # A confident, unrelated crop description can expose a
+                        # misleading part even when the parent box flickers out.
+                        if (
+                            direct
+                            and sim + deficit >= 0.31
+                            and not self.verifier.related(best)
+                            and self.query.name not in best.split()
+                        ):
+                            margin = min(margin, 0.035)
                         target = (
                             sim >= (0.20 if direct else 0.251) and deficit <= margin
                         )

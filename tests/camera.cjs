@@ -24,6 +24,18 @@ async function test(b, url) {
         }
         context.fillStyle = "white";
         context.fillRect(0, 0, 640, 480);
+        if (window.testPhoto) {
+          const pic = window.testPhoto;
+          const scale = Math.min(640 / pic.width, 480 / pic.height);
+          context.drawImage(
+            pic,
+            (640 - pic.width * scale) / 2,
+            (480 - pic.height * scale) / 2,
+            pic.width * scale,
+            pic.height * scale,
+          );
+          return;
+        }
         context.fillStyle = "blue";
         context.fillRect(120, 120, 160, 160);
       }, 1000 / 30);
@@ -91,6 +103,36 @@ async function test(b, url) {
     await p.waitForSelector(".box");
   };
   await open();
+  assert.deepEqual(await p.locator(".chips button").allTextContents(), [
+    "Eyes",
+    "Mouth",
+    "Box",
+    "Vehicle",
+  ]);
+  if (process.env.FACE_SAMPLE) {
+    await p.evaluate(async (data) => {
+      const photo = new Image();
+      photo.src = "data:image/jpeg;base64," + data;
+      await photo.decode();
+      window.testPhoto = photo;
+    }, require("node:fs").readFileSync(process.env.FACE_SAMPLE).toString("base64"));
+    for (const [part, count] of [
+      ["Eyes", 2],
+      ["Mouth", 1],
+    ]) {
+      await p.locator(".chips button", { hasText: part }).click();
+      await p.waitForFunction(
+        (n) => document.querySelectorAll(".box.feature").length === n,
+        count,
+      );
+      assert.equal(await p.locator(".box.feature span").count(), 0);
+      console.log(await p.locator("#status").textContent());
+    }
+    await p.evaluate(() => (window.testPhoto = null));
+    await p.fill("#label", "blue square");
+    await p.press("#label", "Enter");
+    await p.waitForSelector(".box:not(.feature)");
+  }
   await p.click("summary");
   for (const value of ["416", "512", "640"]) {
     await p.selectOption("#speed", value);

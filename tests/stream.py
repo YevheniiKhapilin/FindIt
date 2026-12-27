@@ -107,6 +107,8 @@ with connect(endpoint, origin=origin, proxy=None) as ws:
             cv2.imread(str(root / "web/desk.png")), (size, round(size * 2 / 3))
         )
         data = cv2.imencode(".jpg", frame, [1, 78])[1].tobytes()
+        set_target("mouse", size=size)
+        assert not any(send(i, data)["detections"] for i in range(3)), size
         set_target("headphones", size=size)
         for i in range(3):
             result = send(i, data)
