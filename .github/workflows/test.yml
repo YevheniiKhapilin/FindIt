@@ -20,6 +20,7 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: python scripts/models.py
       - run: python tests/tls.py
+      - run: python scripts/face_benchmark.py --check
   packages:
     if: github.event_name == 'workflow_dispatch'
     needs: test

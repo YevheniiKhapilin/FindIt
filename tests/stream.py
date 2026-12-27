@@ -36,6 +36,10 @@ with connect(endpoint, origin=origin, proxy=None) as ws:
         assert res["seq"] == seq and res["client_time_ms"] == 20.5, res
         return res
 
+    for part in ("eyes", "mouth", "right eyebrow"):
+        set_target(part)
+        assert not any(send(i)["detections"] for i in range(3)), part
+
     for name in [
         "headphones",
         "laptop",
