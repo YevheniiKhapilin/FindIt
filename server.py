@@ -62,8 +62,9 @@ def configure(data):
     q = parse(config[0], config[4] or bool(config[2]))
     if q.unsupported or not q.name:
         return dict(details=vars(q), blocked=True)
-    detector.result().configure(*config)
-    return dict(details=vars(q), configured=True)
+    model = detector.result()
+    model.configure(*config)
+    return dict(details=vars(q), configured=True, facial=model.face_search)
 
 
 def process(data):

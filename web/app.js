@@ -147,6 +147,11 @@ function draw(detections) {
       width: (r - x) * 100 + "%",
       height: (b - y) * 100 + "%",
     });
+    if (d.feature) {
+      el.classList.add("feature");
+      overlay.append(el);
+      continue;
+    }
     tag.textContent = d.label[0].toUpperCase() + d.label.slice(1);
     if (d.is_target) {
       const score = document.createElement("b");
@@ -255,6 +260,7 @@ function closeCamera() {
   $("choose").hidden = !$("restore").hidden;
   $("badge").classList.remove("live");
   stage.classList.remove("cameraOn");
+  setSuggestions(selected.suggestions);
   $("mode").textContent = sample.src.startsWith("blob:")
     ? "Your image"
     : "Sample scene";
@@ -271,6 +277,13 @@ function describe(info) {
     box = $("parsed");
   if (!q || photoMode) {
     box.hidden = true;
+    return;
+  }
+  if (info.facial) {
+    box.hidden = false;
+    box.classList.remove("warn");
+    box.textContent =
+      "Keep the whole face in view. Left and right follow the picture.";
     return;
   }
   const parts = [
@@ -519,7 +532,10 @@ async function search(attempt = 0) {
     draw(valid);
     const hits = valid.filter((d) => d.is_target).length;
     if (hits) {
-      status(hits > 1 ? hits + " matches found" : "Object found", true);
+      const part = valid.find((d) => d.is_target)?.feature;
+      const match = part ? part[0].toUpperCase() + part.slice(1) : "Object";
+      const plural = part === "iris" ? "irises" : part ? part + "s" : "matches";
+      status((hits > 1 ? hits + " " + plural : match) + " found", true);
       if (!alerted) beep();
       alerted = true;
     } else {
@@ -680,6 +696,7 @@ async function start() {
     $("start").classList.add("stop");
     $("badge").classList.add("live");
     stage.classList.add("cameraOn");
+    setSuggestions(["Eyes", "Mouth", "Box", "Vehicle"]);
     $("mode").textContent = "Live camera";
     $("choose").hidden = $("restore").hidden = true;
     fit();
@@ -793,6 +810,15 @@ const scenes = [
 ];
 let selected = scenes[0];
 const chips = document.querySelectorAll(".chips button");
+function setSuggestions(words) {
+  chips.forEach((chip, i) => {
+    chip.textContent = words[i];
+    chip.classList.toggle(
+      "active",
+      words[i].toLowerCase() === $("label").value.trim().toLowerCase(),
+    );
+  });
+}
 for (const scene of scenes) {
   const button = document.createElement("button");
   button.title = "Try " + scene.name.toLowerCase();
@@ -806,8 +832,8 @@ for (const scene of scenes) {
     selected = scene;
     for (const other of $("samples").children)
       other.setAttribute("aria-pressed", other === button);
-    chips.forEach((chip, i) => (chip.textContent = scene.suggestions[i]));
     $("label").value = scene.name;
+    setSuggestions(scene.suggestions);
     literal = false;
     loadStill(scene.file);
   };

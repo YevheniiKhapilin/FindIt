@@ -75,4 +75,5 @@ FindIt is released under [AGPL-3.0](LICENSE). The app includes source for the ru
 - [Ultralytics YOLOE](https://docs.ultralytics.com/models/yoloe/) and its [tokenizer](https://github.com/ultralytics/CLIP) provide region proposals, masks and visual prompts.
 - [CLIP ViT-B/32](https://huggingface.co/Xenova/clip-vit-base-patch32) checks cropped regions. See the [CLIP license](licenses/CLIP.txt).
 - [DINOv2 Small](https://huggingface.co/Xenova/dinov2-small) compares reference photos. See the [DINOv2 license](licenses/DINOv2.txt).
+- [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) locates faces. Google MediaPipe [Face Mesh V2 converted to ONNX](https://huggingface.co/naklitechie/face-landmarks-onnx) locates visible facial features. See the [YuNet](licenses/YuNet.txt) and [Face Mesh](licenses/FaceMesh.txt) licenses.
 - The model download script verifies [pinned checksums](models/SHA256SUMS). Weights and personal test footage are excluded from Git.

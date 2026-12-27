@@ -2,17 +2,19 @@
 
 import hashlib
 import os
-from pathlib import Path
+import shutil
 import subprocess
 import sys
 import urllib.request
-import shutil
+from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 Path(".build").mkdir(exist_ok=True)
 clip = "https://huggingface.co/Xenova/clip-vit-base-patch32/resolve/6b7c523703ae26e39be4b03774966f8571c7f523/onnx/"
 urls = {
+    "yunet.onnx": "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/face_detection_yunet_2026may.onnx",
+    "mesh.onnx": "https://huggingface.co/naklitechie/face-landmarks-onnx/resolve/575c33816c840c5b156398adb485e4f8d138adc2/face_landmarks.onnx",
     "clip_text.onnx": clip + "text_model_quantized.onnx",
     "clip_vision.onnx": clip + "vision_model_quantized.onnx",
     "dinov2.onnx": "https://huggingface.co/Xenova/dinov2-small/resolve/c2bb04a51fab207c420665f1946016107bffc701/onnx/model_quantized.onnx",
